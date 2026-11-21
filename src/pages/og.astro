@@ -1,0 +1,62 @@
+---
+// The picture a shared link shows (docs/plans/website.md, Part 5): the mark
+// and the description, one frame the size of the window it is opened in.
+// `e2e/og.spec.ts` opens it at 1200 × 630 and saves `public/og.png`, by hand,
+// when the mark or the description changes. Kept out of search engines.
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import '../styles/tokens.css'
+import '../styles/site.css'
+import { SITE_NAME } from '../../site.config.ts'
+import Mark from '../components/Mark.astro'
+import { cms, pagesOf } from '../lib/cms.ts'
+
+const [first] = pagesOf(cms)
+const description = first!.note
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>{SITE_NAME}</title>
+  </head>
+  <body>
+    <main class="og">
+      <Mark size="hero" />
+      <div class="og-text">
+        <h1 class="display">{SITE_NAME}</h1>
+        <p class="og-line">{description}</p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html),
+  :global(body) {
+    height: 100%;
+  }
+  .og {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--site-space-8);
+    width: 100%;
+    height: 100%;
+    padding-inline: var(--site-space-8);
+  }
+  .og-text {
+    display: grid;
+    row-gap: var(--site-space-4);
+  }
+  .og-line {
+    color: var(--ink-muted);
+    font-size: var(--site-type-h3);
+    line-height: var(--site-leading-h3);
+    letter-spacing: var(--site-tracking-h3);
+  }
+</style>
