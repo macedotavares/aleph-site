@@ -1,0 +1,32 @@
+---
+// The app's bullet (BulletShape.tsx): a glyph in a 16 × 16 box in the
+// current colour, and, when `halo` is set, the disc behind it that says the
+// node holds more inside. An illustration: no data, no behaviour.
+import { DOT, HALO, SEARCH, TAG, type Glyph } from '../lib/glyphs.ts'
+
+interface Props {
+  glyph?: Glyph
+  halo?: boolean
+  class?: string
+}
+const { glyph = 'dot', halo = false, class: className } = Astro.props
+---
+
+<svg class:list={['bullet', className]} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+  {halo && <circle class="bullet-halo" cx={HALO.cx} cy={HALO.cy} r={HALO.r} />}
+  {glyph === 'dot' && <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} />}
+  {glyph === 'tag' && <path d={TAG} />}
+  {glyph === 'search' && <path d={SEARCH} />}
+</svg>
+
+<style>
+  .bullet {
+    display: block;
+    flex: none;
+    width: var(--site-bullet-size);
+    height: var(--site-bullet-size);
+  }
+  .bullet-halo {
+    opacity: var(--site-halo-opacity);
+  }
+</style>

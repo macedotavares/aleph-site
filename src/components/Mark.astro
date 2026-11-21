@@ -1,0 +1,86 @@
+---
+// The mark: the icon's halo, bullet and caret, the site's logo. Its geometry
+// and colours are tokens (tokens.css, The mark), measured from the icon; the
+// shapes take them through CSS's SVG geometry properties.
+import { SITE_NAME } from '../../site.config.ts'
+import { uniqueId } from '../lib/ids.ts'
+
+interface Props {
+  size?: 'header' | 'hero'
+}
+const { size = 'header' } = Astro.props
+const halo = uniqueId('mark-halo')
+const caret = uniqueId('mark-caret')
+---
+
+<svg class:list={['mark', `mark--${size}`]} viewBox="186 200 620 622" role="img" aria-label={SITE_NAME}>
+  <defs>
+    <!-- From the halo's top-left edge to its bottom-right one: (1 - 1/√2) / 2
+         of its box in from each corner. -->
+    <linearGradient id={halo} x1="0.1464" y1="0.1464" x2="0.8536" y2="0.8536">
+      <stop offset="0" class="mark-halo-start"></stop>
+      <stop offset="1" class="mark-halo-end"></stop>
+    </linearGradient>
+    <linearGradient id={caret} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="mark-caret-start"></stop>
+      <stop offset="1" class="mark-caret-end"></stop>
+    </linearGradient>
+  </defs>
+  <g class="mark-group">
+    <circle class="mark-halo" fill={`url(#${halo})`}></circle>
+    <circle class="mark-bullet"></circle>
+    <rect class="mark-caret" fill={`url(#${caret})`}></rect>
+  </g>
+</svg>
+
+<style>
+  .mark {
+    display: block;
+    overflow: visible;
+    flex: none;
+  }
+  .mark--header {
+    width: var(--mark-size-header);
+    height: var(--mark-size-header);
+  }
+  .mark--hero {
+    width: var(--mark-size-hero);
+    height: var(--mark-size-hero);
+  }
+  /* The caret blends with the halo alone, as in the icon's group; over the
+     page it keeps its own colour. */
+  .mark-group {
+    isolation: isolate;
+  }
+  .mark-halo {
+    cx: calc(var(--mark-cx) * 1px);
+    cy: calc(var(--mark-cy) * 1px);
+    r: calc(var(--mark-halo-r) * 1px);
+  }
+  .mark-bullet {
+    cx: calc(var(--mark-cx) * 1px);
+    cy: calc(var(--mark-cy) * 1px);
+    r: calc(var(--mark-bullet-r) * 1px);
+    fill: var(--mark-bullet);
+  }
+  .mark-caret {
+    x: calc(var(--mark-caret-x) * 1px);
+    y: calc(var(--mark-caret-y) * 1px);
+    width: calc(var(--mark-caret-w) * 1px);
+    height: calc(var(--mark-caret-h) * 1px);
+    rx: calc(var(--mark-caret-r) * 1px);
+    mix-blend-mode: var(--mark-overlap-blend);
+  }
+  .mark-halo-start {
+    stop-color: var(--mark-halo-start);
+  }
+  .mark-halo-end {
+    stop-color: var(--mark-halo-end);
+  }
+  .mark-caret-start {
+    stop-color: var(--mark-caret-start);
+  }
+  .mark-caret-end {
+    stop-color: var(--mark-caret-end);
+  }
+</style>

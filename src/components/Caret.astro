@@ -1,0 +1,52 @@
+---
+// The app's drawn caret: a rounded bar as tall as its line, in the accent.
+// `breathe` gives it the app's breath (global.css, `aleph-caret-breathe`,
+// copied), the site's one loop (decision 27); under reduced motion it blinks
+// at the system's rate, as the app's does. Without it the caret stands still.
+interface Props {
+  breathe?: boolean
+  class?: string
+}
+const { breathe = false, class: className } = Astro.props
+---
+
+<span class:list={['caret', { 'caret--breathe': breathe }, className]} aria-hidden="true"></span>
+
+<style>
+  .caret {
+    display: inline-block;
+    vertical-align: top;
+    width: var(--caret-width);
+    height: var(--site-line);
+    border-radius: var(--radius-full);
+    background: var(--caret-color);
+  }
+  .caret--breathe {
+    animation: aleph-caret-breathe var(--caret-breath) ease-in-out infinite;
+  }
+  @keyframes aleph-caret-breathe {
+    0%,
+    48%,
+    100% {
+      opacity: 1;
+    }
+    13%,
+    35% {
+      opacity: var(--caret-floor);
+    }
+  }
+  @keyframes aleph-caret-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret--breathe {
+      animation: aleph-caret-blink var(--site-caret-blink) step-end infinite;
+    }
+  }
+</style>

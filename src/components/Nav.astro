@@ -1,0 +1,67 @@
+---
+// The pages, in the CMS's order. The current page carries the caret, where
+// you are; every other page a bullet with its halo, since a link to a page
+// leads to more inside (decision 23).
+import { strings } from '../strings.ts'
+import Bullet from './Bullet.astro'
+import Caret from './Caret.astro'
+import type { NavItem } from '../lib/nav.ts'
+interface Props {
+  items: NavItem[]
+  label?: string
+}
+const { items, label = strings.navLabel } = Astro.props
+---
+
+{
+  items.length > 0 && (
+    <nav class="nav" aria-label={label}>
+      <ul class="nav-list">
+        {items.map((item) => (
+          <li>
+            <a class="nav-link" href={item.href} aria-current={item.current ? 'page' : undefined}>
+              <span class="nav-mark">{item.current ? <Caret /> : <Bullet halo />}</span>
+              <span>{item.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--site-space-5);
+    row-gap: var(--site-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-link {
+    display: inline-flex;
+    column-gap: var(--site-bullet-gap);
+    color: var(--ink-muted);
+    font-size: var(--site-type-small);
+    line-height: var(--site-leading-small);
+    letter-spacing: var(--site-tracking-small);
+    font-weight: var(--site-weight-medium);
+    text-decoration: none;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+  }
+  .nav-link[aria-current='page'] {
+    color: var(--ink);
+  }
+  .nav-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--site-bullet-size);
+    height: var(--site-line);
+    color: var(--ink-faint);
+  }
+</style>

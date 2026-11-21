@@ -1,0 +1,98 @@
+---
+// Every page's frame: its title and description, the faces (bundled, served
+// from the site's own address), the header with the mark and the pages, the
+// main column and the footer, and a skip link for the keyboard.
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist/wght-italic.css'
+import '@fontsource-variable/geist-mono'
+import '../styles/tokens.css'
+import '../styles/site.css'
+import { SITE_NAME } from '../../site.config.ts'
+import { strings } from '../strings.ts'
+import Footer from './Footer.astro'
+import Mark from './Mark.astro'
+import Nav from './Nav.astro'
+import type { NavItem } from '../lib/nav.ts'
+
+interface Props {
+  title: string
+  description: string
+  noindex?: boolean
+  nav?: NavItem[]
+}
+const { title, description, noindex = false, nav = [] } = Astro.props
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{strings.pageTitle(title)}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{strings.skipToContent}</a>
+    <header class="header">
+      <div class="header-inner">
+        <a class="header-home" href={home} aria-label={strings.homeLink}>
+          <Mark />
+          <span class="header-name">{SITE_NAME}</span>
+        </a>
+        <Nav items={nav} />
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 1;
+    top: var(--site-space-3);
+    left: var(--site-gutter);
+    padding: var(--site-space-2) var(--site-space-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--site-space-4) var(--site-space-6);
+    max-width: var(--site-wide);
+    margin-inline: auto;
+    padding: var(--site-space-5) var(--site-gutter);
+  }
+  .header-home {
+    display: inline-flex;
+    align-items: center;
+    column-gap: var(--site-space-3);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .header-name {
+    font-size: var(--site-type-lead);
+    line-height: var(--site-leading-h3);
+    letter-spacing: var(--site-tracking-h3);
+    font-weight: var(--site-weight-semibold);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>
