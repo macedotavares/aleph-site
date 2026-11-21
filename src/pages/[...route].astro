@@ -1,77 +1,69 @@
 ---
-// The site's pages, one per page of the map, the first at `/`. Their words
-// come from `src/lib/stub-pages.ts` until Part 5 reads them from the CMS
-// (`content/cms.json`); every line is a draft, marked as one.
+// The site's pages, one for each page of the CMS (`content/cms.json`, which
+// `pnpm --filter @aleph/site content` writes from the workspace), the first at
+// `/` (docs/plans/website.md, Part 5). A page opens with its title and its
+// description; its sections follow, each with its blocks.
 //
-// The home page opens with its hero: the mark large, its description as the
-// display line with the site's one breathing caret at its end (decision 23),
-// and a lead line. Every other page opens with its title and description.
+// The home page opens with its hero instead: the mark large, and its
+// description as the display line, with the site's one breathing caret at its
+// end (decision 23). That line is the page's `h1`. The hero holds no other
+// text: what the CMS holds under the page is its sections.
+//
+// A page that states a number ends with the date the numbers are as of.
 import BaseLayout from '../components/BaseLayout.astro'
 import Caret from '../components/Caret.astro'
-import Draft from '../components/Draft.astro'
 import Mark from '../components/Mark.astro'
-import Section from '../components/Section.astro'
-import OutlineWindow from '../inserts/drawings/OutlineWindow.astro'
+import Sections from '../components/Sections.astro'
+import { cms, pagesOf, routeParam } from '../lib/cms.ts'
+import { FACTS, formatDay, pageUsesFacts } from '../lib/facts.ts'
 import { navFor } from '../lib/nav.ts'
-import { PAGES, type StubPage } from '../lib/stub-pages.ts'
+import { strings } from '../strings.ts'
 
 export function getStaticPaths() {
-  return PAGES.map((page) => ({
-    params: { route: page.route === '/' ? undefined : page.route.replace(/^\//, '') },
-    props: { page },
-  }))
+  const pages = pagesOf(cms)
+  return pages.map((page) => ({ params: { route: routeParam(page.route) }, props: { page, pages } }))
 }
 
-interface Props {
-  page: StubPage
-}
-const { page } = Astro.props
+const { page, pages } = Astro.props
 const home = page.route === '/'
-const nav = navFor(PAGES, page.route)
+const nav = navFor(pages, page.route)
+const asOf = pageUsesFacts(page) ? strings.numbersAsOf(formatDay(String(FACTS.asOf))) : undefined
 // The display line's last word and the caret after it stay together.
 const words = page.note.split(' ')
 const lastWord = words.pop()
 const firstWords = words.length > 0 ? `${words.join(' ')} ` : ''
 ---
 
-<BaseLayout title={page.title} description={page.note} nav={nav} heading={home ? undefined : page.title} draft>
+<BaseLayout title={page.title} description={page.note} nav={nav} heading={home ? undefined : page.title}>
   {
     home && (
       <div class="column home">
         <div class="home-hero">
           <Mark size="hero" />
-          <div class="home-hero-text">
-            <h1 class="display home-display">
-              {firstWords}
-              <span class="home-tail">
-                {lastWord}<span class="home-caret"><Caret breathe /></span>
+          <h1 class="display home-display">
+            {firstWords}
+            <span class="home-tail">
+              {lastWord}
+              <span class="home-caret">
+                <Caret breathe />
               </span>
-            </h1>
-            {page.lead !== undefined && (
-              <p class="lead measure">
-                <Draft />
-                {page.lead}
-              </p>
-            )}
-          </div>
+            </span>
+          </h1>
         </div>
         <div class="home-sections">
-          {page.sections.map((section) => (
-            <Section title={section.title} slug={section.slug} note={section.note} draft>
-              {section.blocks.map((block) => block.name === 'Outline window' && <OutlineWindow alt={block.alt} />)}
-            </Section>
-          ))}
+          <Sections sections={page.sections} />
+          {asOf !== undefined && <p class="note measure">{asOf}</p>}
         </div>
       </div>
     )
   }
   {
-    !home &&
-      page.sections.map((section) => (
-        <Section title={section.title} slug={section.slug} note={section.note} draft>
-          {section.blocks.map((block) => block.name === 'Outline window' && <OutlineWindow alt={block.alt} />)}
-        </Section>
-      ))
+    !home && (
+      <>
+        <Sections sections={page.sections} />
+        {asOf !== undefined && <p class="note measure">{asOf}</p>}
+      </>
+    )
   }
 </BaseLayout>
 
@@ -85,10 +77,6 @@ const firstWords = words.length > 0 ? `${words.join(' ')} ` : ''
     display: grid;
     justify-items: start;
     row-gap: var(--site-space-7);
-  }
-  .home-hero-text {
-    display: grid;
-    row-gap: var(--site-space-5);
   }
   .home-display {
     max-width: var(--site-measure);

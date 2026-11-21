@@ -88,6 +88,13 @@ pre {
   letter-spacing: 0;
 }
 
+/* Code in a line of text keeps the line its own height: a face of another
+   size would otherwise stretch the line box in Safari, and every line under
+   it would sit off the pixel grid. */
+:not(pre) > code {
+  line-height: 0;
+}
+
 a {
   color: var(--accent);
   text-decoration-line: underline;
@@ -145,6 +152,10 @@ a:active {
    Every list draws the app's bullet, centred on its first line; a list
    inside an item sits under the item's text, as the outline indents. */
 .list {
+  /* A line a whole number of pixels tall, so the lines of a list fall on whole
+     pixels and the bullet, which the browser places by its box, keeps the
+     capitals' centre as the text snaps to the pixel grid. */
+  line-height: var(--site-leading-whole);
   display: grid;
   row-gap: var(--site-space-2);
   margin: 0;
@@ -168,4 +179,22 @@ a:active {
   align-items: center;
   height: var(--site-line);
   color: var(--ink-faint);
+}
+
+/* A row's note: the quieter line under its text. */
+.note {
+  color: var(--ink-muted);
+  font-size: var(--site-type-small);
+  line-height: var(--site-leading-small);
+  letter-spacing: var(--site-tracking-small);
+}
+
+/* Read aloud, not seen: a text table behind a drawing. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

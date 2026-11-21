@@ -164,6 +164,9 @@
   --site-leading-h3: 1.3;
   --site-leading-lead: 1.5;
   --site-leading-body: 1.6;
+  /* The body's leading as a whole number of pixels at the element's own size,
+     for lines that must fall on the pixel grid (a list's). */
+  --site-leading-whole: round(nearest, calc(var(--site-leading-body) * 1em), 1px);
   --site-leading-small: 1.5;
 
   --site-tracking-display: -0.03em;
@@ -245,6 +248,15 @@
   --site-window-light: 14px;
   --site-window-light-gap: 9px;
   --site-window-min-height: 320px;
+
+  /* ── What a page draws from the CMS ─────────────────────────────────────
+     A table's columns, the first naming each row, and the frame a drawing
+     takes before it is drawn; the chart of commits by month. */
+  --site-table-col: 9rem;
+  --site-table-head: 9rem;
+  --site-placeholder-height: 240px;
+  --site-chart-height: 220px;
+  --site-chart-gap: var(--site-space-2);
 
   /* ── The mark ───────────────────────────────────────────────────────────
      The icon's halo, bullet and caret, measured from the reference image's

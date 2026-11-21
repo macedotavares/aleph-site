@@ -1,0 +1,39 @@
+---
+// The rows under a row, as a list (decision 15): each item drawn with the
+// app's bullet beside its text, centred on the text's first line, and the
+// rows under it nested beneath, indented by a bullet and its gap as the
+// outline indents a level. The list styles are site.css's (`.list`).
+import type { Block } from '../lib/cms-types.ts'
+import Bullet from './Bullet.astro'
+import Inline from './Inline.astro'
+
+interface Props {
+  rows: Block[]
+  class?: string
+}
+const { rows, class: className } = Astro.props
+---
+
+<ul class:list={['list', className]}>
+  {
+    rows.map((row) =>
+      row.kind === 'row' ? (
+        <li>
+          <span class="list-mark"><Bullet /></span>
+          <div class="list-body">
+            <p><Inline pieces={row.pieces} /></p>
+            {row.note !== '' && <p class="note">{row.note}</p>}
+          </div>
+          {row.children.length > 0 && <Astro.self rows={row.children} />}
+        </li>
+      ) : null,
+    )
+  }
+</ul>
+
+<style>
+  .list-body {
+    display: grid;
+    row-gap: var(--site-space-1);
+  }
+</style>

@@ -22,7 +22,6 @@ import '../styles/tokens.css'
 import '../styles/site.css'
 import { SITE_NAME } from '../../site.config.ts'
 import { strings } from '../strings.ts'
-import Draft from './Draft.astro'
 import Footer from './Footer.astro'
 import Mark from './Mark.astro'
 import Nav from './Nav.astro'
@@ -35,11 +34,15 @@ interface Props {
   nav?: NavItem[]
   /** The page's title on the page, its description under it. */
   heading?: string
-  /** The description is written ahead of the real words. */
-  draft?: boolean
 }
-const { title, description, noindex = false, nav = [], heading, draft = false } = Astro.props
-const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`
+const { title, description, noindex = false, nav = [], heading } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const home = `${base}/`
+const fullTitle = strings.pageTitle(title)
+// A link shared elsewhere shows the page's title and description and the
+// picture `og.png` (e2e/og.spec.ts makes it), named by absolute addresses.
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const picture = new URL(`${base}/og.png`, Astro.site)
 ---
 
 <!doctype html>
@@ -48,9 +51,19 @@ const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>{strings.pageTitle(title)}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={picture} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip-link" href="#main">{strings.skipToContent}</a>
@@ -71,10 +84,7 @@ const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`
           <div class="column page">
             <div class="page-head">
               <h1 class="page-title">{heading}</h1>
-              <p class="lead measure page-description">
-                {draft && <Draft />}
-                {description}
-              </p>
+              <p class="lead measure page-description">{description}</p>
             </div>
             <div class="page-sections">
               <slot />

@@ -1,0 +1,24 @@
+---
+// A row's text, piece by piece (decision 17): plain text, inline code and
+// links, each with its emphasis. A number named by a macro is filled from the
+// facts. Links to a page of the site are drawn as such; the rest go where they
+// say. Every piece is text, escaped by Astro, and nothing is written as HTML.
+import type { Piece } from '../lib/cms-types.ts'
+import { fillMacros } from '../lib/facts.ts'
+import { linkHref } from '../lib/routes.ts'
+import Emphasised from './Emphasised.astro'
+
+interface Props {
+  pieces: readonly Piece[]
+}
+const { pieces } = Astro.props
+---
+{pieces.map((piece) =>
+  piece.kind === 'link' ? (
+    <a href={linkHref(piece.to, piece.internal)}><Emphasised em={piece.em}>{fillMacros(piece.label)}</Emphasised></a>
+  ) : piece.kind === 'code' ? (
+    <code><Emphasised em={piece.em}>{piece.text}</Emphasised></code>
+  ) : (
+    <Emphasised em={piece.em}>{fillMacros(piece.text)}</Emphasised>
+  ),
+)}

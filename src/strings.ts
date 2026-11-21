@@ -14,7 +14,9 @@ export const strings = {
   /** The button that opens the pages on a narrow screen. */
   menuButton: 'Pages',
   homeLink: `${SITE_NAME}, home`,
-  /** The quiet mark before a line written ahead of the real words. */
-  draft: 'Draft',
+  /** A table's frame, where its row of notes gives it no caption. */
+  tableLabel: 'Table',
+  /** The home page's description when the CMS holds no page yet. */
+  siteDescription: 'A tool for thought.',
   pageTitle: (title: string) => (title === SITE_NAME ? title : `${title} · ${SITE_NAME}`),
 } as const

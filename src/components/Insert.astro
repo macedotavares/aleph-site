@@ -1,0 +1,17 @@
+---
+// An insert: something the CMS names and the site draws in code, by the name
+// of its `#insert` row (decision 15). `src/inserts/index.ts` maps each name to
+// its drawing; a name it lacks stops the build.
+import { inserts } from '../inserts/index.ts'
+
+interface Props {
+  name: string
+  /** What it shows, from the row's note. */
+  alt: string
+}
+const { name, alt } = Astro.props
+const Drawing = inserts[name as keyof typeof inserts]
+if (Drawing === undefined) throw new Error(`The CMS names the insert "${name}", which src/inserts/index.ts doesn't draw.`)
+---
+
+<Drawing name={name} alt={alt} />

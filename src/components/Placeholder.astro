@@ -1,0 +1,32 @@
+---
+// A drawing the site doesn't have yet: a frame that names it, in the place
+// it will take. Its text is its name, and it is one picture to a screen
+// reader, labelled with what the real drawing will show.
+interface Props {
+  /** The insert's name, as the CMS gives it. */
+  name: string
+  /** What the drawing shows, from the insert's note. */
+  alt: string
+}
+const { name, alt } = Astro.props
+---
+
+<figure class="placeholder" role="img" aria-label={alt}>
+  <span class="placeholder-name">{name}</span>
+</figure>
+
+<style>
+  .placeholder {
+    display: grid;
+    place-items: center;
+    min-height: var(--site-placeholder-height);
+    padding: var(--site-space-5);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+    color: var(--ink-muted);
+    font-size: var(--site-type-small);
+    line-height: var(--site-leading-small);
+    letter-spacing: var(--site-tracking-small);
+    text-align: center;
+  }
+</style>
