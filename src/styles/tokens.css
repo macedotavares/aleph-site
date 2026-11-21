@@ -228,13 +228,15 @@
   --mark-caret-end: #e7446e;
   --mark-bullet: #f1eff1;
   /* Where the caret crosses the halo it darkens in light and lightens in
-     dark, as the icon's layers blend. `light-dark()` takes colours alone, so
-     the dark side is in the block below. */
-  --mark-overlap-blend: darken;
+     dark, as the icon's layers blend. Multiply comes closest to the icon's
+     glass (Miguel's pick, 2026-11-21) and screen is its mirror in dark.
+     `light-dark()` takes colours alone, so the dark side is in the block
+     below. */
+  --mark-overlap-blend: multiply;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --mark-overlap-blend: lighten;
+    --mark-overlap-blend: screen;
   }
 }
