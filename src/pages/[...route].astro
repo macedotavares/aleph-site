@@ -1,0 +1,107 @@
+---
+// The site's pages, one per page of the map, the first at `/`. Their words
+// come from `src/lib/stub-pages.ts` until Part 5 reads them from the CMS
+// (`content/cms.json`); every line is a draft, marked as one.
+//
+// The home page opens with its hero: the mark large, its description as the
+// display line with the site's one breathing caret at its end (decision 23),
+// and a lead line. Every other page opens with its title and description.
+import BaseLayout from '../components/BaseLayout.astro'
+import Caret from '../components/Caret.astro'
+import Draft from '../components/Draft.astro'
+import Mark from '../components/Mark.astro'
+import Section from '../components/Section.astro'
+import OutlineWindow from '../inserts/drawings/OutlineWindow.astro'
+import { navFor } from '../lib/nav.ts'
+import { PAGES, type StubPage } from '../lib/stub-pages.ts'
+
+export function getStaticPaths() {
+  return PAGES.map((page) => ({
+    params: { route: page.route === '/' ? undefined : page.route.replace(/^\//, '') },
+    props: { page },
+  }))
+}
+
+interface Props {
+  page: StubPage
+}
+const { page } = Astro.props
+const home = page.route === '/'
+const nav = navFor(PAGES, page.route)
+// The display line's last word and the caret after it stay together.
+const words = page.note.split(' ')
+const lastWord = words.pop()
+const firstWords = words.length > 0 ? `${words.join(' ')} ` : ''
+---
+
+<BaseLayout title={page.title} description={page.note} nav={nav} heading={home ? undefined : page.title} draft>
+  {
+    home && (
+      <div class="column home">
+        <div class="home-hero">
+          <Mark size="hero" />
+          <div class="home-hero-text">
+            <h1 class="display home-display">
+              {firstWords}
+              <span class="home-tail">
+                {lastWord}<span class="home-caret"><Caret breathe /></span>
+              </span>
+            </h1>
+            {page.lead !== undefined && (
+              <p class="lead measure">
+                <Draft />
+                {page.lead}
+              </p>
+            )}
+          </div>
+        </div>
+        <div class="home-sections">
+          {page.sections.map((section) => (
+            <Section title={section.title} slug={section.slug} note={section.note} draft>
+              {section.blocks.map((block) => block.name === 'Outline window' && <OutlineWindow alt={block.alt} />)}
+            </Section>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  {
+    !home &&
+      page.sections.map((section) => (
+        <Section title={section.title} slug={section.slug} note={section.note} draft>
+          {section.blocks.map((block) => block.name === 'Outline window' && <OutlineWindow alt={block.alt} />)}
+        </Section>
+      ))
+  }
+</BaseLayout>
+
+<style>
+  .home {
+    display: grid;
+    row-gap: var(--site-space-9);
+    padding-block: var(--site-space-8) 0;
+  }
+  .home-hero {
+    display: grid;
+    justify-items: start;
+    row-gap: var(--site-space-7);
+  }
+  .home-hero-text {
+    display: grid;
+    row-gap: var(--site-space-5);
+  }
+  .home-display {
+    max-width: var(--site-measure);
+  }
+  /* The caret sits a little after the line's last word, and wraps with it. */
+  .home-tail {
+    white-space: nowrap;
+  }
+  .home-caret {
+    margin-inline-start: var(--site-space-2);
+  }
+  .home-sections {
+    display: grid;
+    row-gap: var(--site-space-8);
+  }
+</style>

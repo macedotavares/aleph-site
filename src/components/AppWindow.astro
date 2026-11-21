@@ -1,0 +1,135 @@
+---
+// The Mac app's window, drawn (decision 22): the window's lights, a sidebar
+// of the app's material with its places, and a page, its title over its
+// outline. A first stub of the drawing; Part 6 refines it and gives it its
+// demo. The rows come in as props, so each drawing that holds a window
+// passes its own.
+//
+// It is one picture to a screen reader: `label` says what it shows, and
+// nothing inside it is read. It holds still: nothing moves until a demo is
+// pressed (decision 27), and it has none yet. Below the breakpoint the
+// sidebar folds to the strip that holds the lights, as the app's window
+// with its sidebar hidden.
+import OutlineRow from './OutlineRow.astro'
+import type { OutlineRowData } from '../lib/outline.ts'
+
+interface Props {
+  /** What the window shows, for people who can't see it. */
+  label: string
+  /** The page's title. */
+  title: string
+  rows: OutlineRowData[]
+  /** The sidebar's places, top to bottom. */
+  sidebar?: string[]
+}
+const { label, title, rows, sidebar = [] } = Astro.props
+---
+
+<div class="app-window" role="img" aria-label={label}>
+  <div class="app-window-sidebar">
+    <span class="app-window-lights">
+      <span class="app-window-light app-window-light--close"></span>
+      <span class="app-window-light"></span>
+      <span class="app-window-light"></span>
+    </span>
+    {
+      sidebar.length > 0 && (
+        <ul class="app-window-places">
+          {sidebar.map((place) => (
+            <li>{place}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <div class="app-window-page">
+    <p class="app-window-title">{title}</p>
+    <ul class="app-window-outline">
+      {rows.map((row) => <OutlineRow row={row} />)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .app-window {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: var(--site-window-min-height);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    color: var(--ink);
+    font-size: var(--site-window-type);
+    line-height: var(--site-leading-body);
+    letter-spacing: var(--site-tracking-body);
+  }
+
+  .app-window-sidebar {
+    display: grid;
+    align-content: start;
+    row-gap: var(--site-space-5);
+    padding: var(--site-space-4);
+    background: var(--sidebar-material);
+  }
+  .app-window-lights {
+    display: flex;
+    align-items: center;
+    column-gap: var(--site-window-light-gap);
+  }
+  .app-window-light {
+    flex: none;
+    width: var(--site-window-light);
+    height: var(--site-window-light);
+    border-radius: var(--radius-full);
+    background: var(--window-light-off);
+  }
+  .app-window-light--close {
+    background: var(--window-light-close);
+    box-shadow: inset 0 0 0 var(--site-hairline) var(--window-light-close-edge);
+  }
+  .app-window-places {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* The muted ink reads under 4.5:1 on the dark material. */
+    color: var(--ink);
+    font-weight: var(--site-weight-medium);
+  }
+  .app-window-places li {
+    padding: var(--site-space-1) var(--site-space-2);
+  }
+
+  .app-window-page {
+    display: grid;
+    align-content: start;
+    row-gap: var(--site-space-4);
+    min-width: 0;
+    padding: var(--site-space-5) var(--site-space-5) var(--site-space-6);
+  }
+  .app-window-title {
+    font-size: var(--site-type-h3);
+    line-height: var(--site-leading-h3);
+    letter-spacing: var(--site-tracking-h3);
+    font-weight: var(--site-weight-semibold);
+  }
+  .app-window-outline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 720px) {
+    .app-window {
+      grid-template-columns: var(--site-window-sidebar) minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    .app-window-places {
+      display: grid;
+    }
+    .app-window-page {
+      padding: var(--site-space-8) var(--site-space-7) var(--site-space-7);
+    }
+  }
+</style>

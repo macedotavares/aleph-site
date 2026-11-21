@@ -2,6 +2,29 @@
 // The pages, in the CMS's order. The current page carries the caret, where
 // you are; every other page a bullet with its halo, since a link to a page
 // leads to more inside (decision 23).
+//
+// The links sit in the header's bar, in one row, wherever they fit. Where
+// they don't they fold into a menu: a button, "Pages", with a halo on its
+// bullet, as more waits inside, opens them in a panel on the same glass.
+// Below the breakpoint they are always folded. Above it the eight links
+// need about 1,000px, more than the bar has on a window narrower than about
+// 1,100px, so a few lines of script measure them (`fit`, below): with the
+// last link on a row of its own, the nav folds (`is-folded`). Without the
+// script they wrap in the bar.
+//
+// The panel is an HTML popover, so opening and closing it needs no script:
+// the button opens and closes it, Esc and a press outside it close it, Tab
+// goes from the button into its links, and a screen reader hears the
+// button's expanded state.
+//
+// States and motion (design-system, Motion):
+// - a link's hover: its ink tweens to `--ink` over `quick` (rule 6);
+// - focus and press: at once (rule 6);
+// - the panel opening: it fades in and grows from a shade smaller over
+//   `base` (rule 4, the app's pop); closing: it fades out over `quick`;
+// - under reduced motion it fades alone, over `quick` (rule 7);
+// - the button's fill on hover tweens over `quick`; while the panel is open
+//   it holds the pressed fill.
 import { strings } from '../strings.ts'
 import Bullet from './Bullet.astro'
 import Caret from './Caret.astro'
@@ -11,57 +34,220 @@ interface Props {
   label?: string
 }
 const { items, label = strings.navLabel } = Astro.props
+const panel = 'site-pages'
 ---
 
 {
   items.length > 0 && (
     <nav class="nav" aria-label={label}>
-      <ul class="nav-list">
-        {items.map((item) => (
-          <li>
-            <a class="nav-link" href={item.href} aria-current={item.current ? 'page' : undefined}>
-              <span class="nav-mark">{item.current ? <Caret /> : <Bullet halo />}</span>
-              <span>{item.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <button class="nav-button" type="button" popovertarget={panel}>
+        <span class="nav-mark nav-button-mark">
+          <Bullet halo />
+        </span>
+        <span>{strings.menuButton}</span>
+      </button>
+      <div class="nav-panel" id={panel} popover>
+        <ul class="nav-list">
+          {items.map((item) => (
+            <li class="nav-item">
+              <a class="nav-link" href={item.href} aria-current={item.current ? 'page' : undefined}>
+                <span class="nav-mark">{item.current ? <Caret /> : <Bullet halo />}</span>
+                <span>{item.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   )
 }
 
+<script is:inline>
+  // Fold the links into the menu where they don't fit the bar in one row.
+  // Inline, so it runs before the page's first paint; again once the faces
+  // have loaded and as the window resizes.
+  ;(() => {
+    const nav = document.currentScript?.previousElementSibling
+    if (!(nav instanceof HTMLElement) || !nav.classList.contains('nav')) return
+    const button = nav.querySelector('.nav-button')
+    const panel = nav.querySelector('.nav-panel')
+    const items = nav.querySelectorAll('.nav-item')
+    const fit = () => {
+      nav.classList.remove('is-folded')
+      // Below the breakpoint the button shows and the links are a menu.
+      if (getComputedStyle(button).display !== 'none') return
+      if (items[items.length - 1].offsetTop > items[0].offsetTop) {
+        nav.classList.add('is-folded')
+      } else if (panel.matches(':popover-open')) {
+        panel.hidePopover()
+      }
+    }
+    fit()
+    addEventListener('resize', fit)
+    document.fonts.ready.then(fit)
+  })()
+</script>
+
 <style>
-  .nav-list {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--site-space-5);
-    row-gap: var(--site-space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .nav-link {
+  /* ── Below the breakpoint: a button, and the pages in a panel ─────────── */
+  .nav-button {
     display: inline-flex;
+    align-items: center;
     column-gap: var(--site-bullet-gap);
-    color: var(--ink-muted);
+    min-height: var(--site-tap);
+    margin: 0;
+    padding-inline: var(--site-space-3);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
     font-size: var(--site-type-small);
     line-height: var(--site-leading-small);
     letter-spacing: var(--site-tracking-small);
     font-weight: var(--site-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--motion-quick) var(--ease-out);
+  }
+  .nav-button:hover {
+    background: var(--surface-hover);
+  }
+  .nav-button:active,
+  .nav:has(.nav-panel:popover-open) .nav-button {
+    background: var(--surface-active);
+    transition: none;
+  }
+  .nav-button-mark {
+    color: var(--ink-faint);
+  }
+
+  .nav-panel {
+    position: fixed;
+    inset: calc(var(--site-header-top) + var(--site-header-bar) + var(--site-space-2)) var(--site-gutter) auto;
+    width: auto;
+    height: auto;
+    max-height: var(--site-menu-max-height);
+    margin: 0;
+    padding: var(--site-space-2);
+    overflow: auto;
+    border: var(--site-hairline) solid var(--rule);
+    border-radius: var(--site-header-radius);
+    background: var(--overlay-glass);
+    -webkit-backdrop-filter: var(--overlay-blur);
+    backdrop-filter: var(--overlay-blur);
+    box-shadow: var(--shadow-md);
+    color: var(--ink);
+    transform-origin: top right;
+    opacity: 1;
+    transform: none;
+    /* Leaving, at quick; `display` and the top layer stay until the fade
+       ends. Arriving takes base, below. */
+    transition:
+      opacity var(--motion-quick) var(--ease-out),
+      transform var(--motion-quick) var(--ease-out),
+      display var(--motion-quick) allow-discrete,
+      overlay var(--motion-quick) allow-discrete;
+  }
+  .nav-panel:not(:popover-open) {
+    opacity: 0;
+    transform: scale(var(--site-pop-scale)) translateY(var(--site-pop-rise));
+  }
+  .nav-panel:popover-open {
+    transition-duration: var(--motion-base);
+  }
+  @starting-style {
+    .nav-panel:popover-open {
+      opacity: 0;
+      transform: scale(var(--site-pop-scale)) translateY(var(--site-pop-rise));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel:not(:popover-open) {
+      transform: none;
+    }
+    @starting-style {
+      .nav-panel:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  .nav-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Hairlines on glass are glass (design-system D96). */
+  .nav-item + .nav-item {
+    border-top: var(--site-hairline) solid var(--rule-glass);
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    column-gap: var(--site-bullet-gap);
+    min-height: var(--site-tap);
+    padding-inline: var(--site-space-3);
+    color: var(--ink-muted);
+    font-weight: var(--site-weight-medium);
     text-decoration: none;
   }
-  .nav-link:hover {
-    color: var(--ink);
-  }
+  .nav-link:hover,
   .nav-link[aria-current='page'] {
     color: var(--ink);
   }
+  /* A box one line tall and a bullet wide: the bullet, or the caret, centred
+     in it sits on the middle of the line's capitals. */
   .nav-mark {
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     width: var(--site-bullet-size);
     height: var(--site-line);
     color: var(--ink-faint);
+  }
+
+  /* ── From the breakpoint up, where they fit: the links in the bar ──────── */
+  @media (min-width: 720px) {
+    .nav:not(.is-folded) .nav-button {
+      display: none;
+    }
+    /* The popover shown in place, as part of the bar: none of its own
+       material, no motion. */
+    .nav:not(.is-folded) .nav-panel {
+      display: block;
+      position: static;
+      inset: auto;
+      max-height: none;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .nav:not(.is-folded) .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      column-gap: var(--site-space-4);
+      row-gap: var(--site-space-1);
+    }
+    .nav:not(.is-folded) .nav-item + .nav-item {
+      border-top: 0;
+    }
+    .nav:not(.is-folded) .nav-link {
+      min-height: 0;
+      padding-inline: 0;
+      font-size: var(--site-type-small);
+      line-height: var(--site-leading-small);
+      letter-spacing: var(--site-tracking-small);
+    }
   }
 </style>

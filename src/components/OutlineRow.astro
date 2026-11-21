@@ -1,0 +1,50 @@
+---
+// A row of a drawn outline (decision 22): the app's bullet beside the row's
+// text, centred on its first line, and the rows under it, indented by a
+// bullet and its gap, as the app indents a level. A row with the halo is
+// closed: it holds more, and shows none of it. An illustration: no data,
+// no behaviour.
+import Bullet from './Bullet.astro'
+import type { OutlineRowData } from '../lib/outline.ts'
+
+interface Props {
+  row: OutlineRowData
+}
+const { row } = Astro.props
+const shown = row.halo ? [] : (row.children ?? [])
+---
+
+<li class="outline-row">
+  <span class="outline-mark"><Bullet glyph={row.glyph} halo={row.halo} /></span>
+  <span class="outline-text">{row.text}</span>
+  {
+    shown.length > 0 && (
+      <ul class="outline-rows">
+        {shown.map((child) => (
+          <Astro.self row={child} />
+        ))}
+      </ul>
+    )
+  }
+</li>
+
+<style>
+  .outline-row {
+    display: grid;
+    grid-template-columns: var(--site-bullet-size) minmax(0, 1fr);
+    column-gap: var(--site-bullet-gap);
+  }
+  /* The app's bullet rests in its faintest ink (outliner.css, `--bullet-rest`). */
+  .outline-mark {
+    display: flex;
+    align-items: center;
+    height: var(--site-line);
+    color: var(--ink-ghost);
+  }
+  .outline-rows {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

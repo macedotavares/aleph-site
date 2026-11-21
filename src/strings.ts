@@ -9,6 +9,12 @@ export const strings = {
   codeOnGitHub: 'The code is on GitHub',
   licence: 'GPL-3.0',
   navLabel: 'Pages',
+  /** The first page's link among the pages: its title is the product's name, which the mark beside it already says. */
+  navHome: 'Home',
+  /** The button that opens the pages on a narrow screen. */
+  menuButton: 'Pages',
   homeLink: `${SITE_NAME}, home`,
+  /** The quiet mark before a line written ahead of the real words. */
+  draft: 'Draft',
   pageTitle: (title: string) => (title === SITE_NAME ? title : `${title} · ${SITE_NAME}`),
 } as const

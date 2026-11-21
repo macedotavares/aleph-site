@@ -1,0 +1,25 @@
+---
+// The insert "Outline window" (docs/plans/website.md, The page map; Part 6):
+// the app's window holding a page of rows, one of them closed with its halo.
+// A first stub, with books in the public domain for its rows; Part 6 adds a
+// tagged row and the demo.
+import AppWindow from '../../components/AppWindow.astro'
+import type { OutlineRowData } from '../../lib/outline.ts'
+
+interface Props {
+  /** The insert's description, from its note. */
+  alt: string
+}
+const { alt } = Astro.props
+
+const rows: OutlineRowData[] = [
+  { text: 'Middlemarch', halo: true },
+  {
+    text: 'Walden',
+    children: [{ text: 'Economy' }, { text: 'Where I Lived, and What I Lived For' }],
+  },
+  { text: 'On the Origin of Species' },
+]
+---
+
+<AppWindow label={alt} title="Reading list" rows={rows} sidebar={['Home', 'Calendar', 'Library', 'Tags']} />

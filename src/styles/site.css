@@ -5,6 +5,8 @@
 
 :root {
   color-scheme: light dark;
+  /* A heading a link jumps to stops clear of the floating header. */
+  scroll-padding-top: var(--site-header-clear);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
