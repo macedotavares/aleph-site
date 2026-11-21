@@ -1,0 +1,59 @@
+{
+  "asOf": "2026-11-21",
+  "commits": 2027,
+  "firstCommit": "2026-03-12",
+  "activeDays": 88,
+  "fixCommits": 640,
+  "featCommits": 587,
+  "perfCommits": 79,
+  "plans": 144,
+  "itemsFiled": 930,
+  "bugsFixed": 354,
+  "improvementsShipped": 319,
+  "featuresShipped": 93,
+  "answers": 467,
+  "prompts": 699,
+  "promptsSince": "2026-10-01",
+  "unitTestFiles": 352,
+  "e2eSpecs": 223,
+  "codeLines": 164905,
+  "testLines": 102863,
+  "commitsByMonth": [
+    {
+      "month": "2026-03",
+      "commits": 46
+    },
+    {
+      "month": "2026-04",
+      "commits": 55
+    },
+    {
+      "month": "2026-05",
+      "commits": 158
+    },
+    {
+      "month": "2026-06",
+      "commits": 4
+    },
+    {
+      "month": "2026-07",
+      "commits": 0
+    },
+    {
+      "month": "2026-08",
+      "commits": 10
+    },
+    {
+      "month": "2026-09",
+      "commits": 359
+    },
+    {
+      "month": "2026-10",
+      "commits": 904
+    },
+    {
+      "month": "2026-11",
+      "commits": 491
+    }
+  ]
+}

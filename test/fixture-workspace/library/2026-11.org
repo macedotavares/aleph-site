@@ -1,0 +1,193 @@
+* Website
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000001
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+** CMS
+:PROPERTIES:
+:ID: 01a1fe92-758f-7446-beaa-9f7aa6a123dc
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Harbour Notes
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000010
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+A notebook for the harbour, kept in plain text.
+**** What it is
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000011
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+The short answer first.
+***** A *bold* claim, an /italic/ aside, ~a_code~, a [[https://example.org/tide][tide table]], [[id:01a1f000-0000-7000-8000-000000000051][where it starts]], and [[id:01a1f000-0000-7000-8000-000000000090][a note kept elsewhere]].
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000012
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+A quieter line under it.
+****** A child item
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000013
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+******* A grandchild item
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000014
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+***** [[id:01a1f000-0000-7000-8000-000000000060][Gulls follow the boats in]]
+***** [[ref:01a1f000-0000-7000-8000-000000000052][The first boat left at dawn.]]
+***** The chart is in [[file:assets/chart.pdf][the harbour chart]].
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000015
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+**** Pieces of the page
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000020
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+***** [[id:01a1f000-0000-7000-8000-000000000070][Boats compared]]
+***** [[id:01a1f000-0000-7000-8000-000000000080][Outline window]]
+***** [[file:assets/pic.png][pic.png]]
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000021
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+A small grey square.
+**** Kinds of rows
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000030
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*****   
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000031
+:CREATED: [2026-11-01 Sun 10:00]
+:KIND: code
+:END:
+#+begin_src python :results output
+def tide(hour):
+    return hour % 12
+#+end_src
+***** 
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000032
+:CREATED: [2026-11-01 Sun 10:00]
+:KIND: quote
+:END:
+#+begin_quote
+The sea keeps its own hours.
+#+end_quote
+***** Every row about gulls
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000033
+:CREATED: [2026-11-01 Sun 10:00]
+:KIND: search
+:QUERY: {"filter":{"kind":"text","text":"gull","exact":false}}
+:END:
+***** [[id:01a1f000-0000-7000-8000-000000000030][Kinds of rows]]
+**** [[id:01a1f000-0000-7000-8000-000000000040][Notes not ready]]
+*** About the Harbour
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000050
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+**** Where it starts
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000051
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+***** The first boat left at dawn.
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000052
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+**** Where it starts
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000053
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+* Gulls follow the boats in  :idea:
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000060
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+* Boats compared  :table:
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000070
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+Checked on 1 November 2026.
+** Header
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000071
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Boat
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000072
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Crew
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000073
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+** First
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000074
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Heron
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000075
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** *Four*
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000076
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+** Second
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000077
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Petrel
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000078
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+*** Unclear
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000079
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+* Outline window  :insert:
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000080
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+A window with a page of rows.
+* Marsh ledger for Quillon Brandt
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000090
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+** Owes the harbour master forty shillings.
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000091
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+* Notes not ready  :rascunho:
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000040
+:CREATED: [2026-11-01 Sun 10:00]
+:END:
+** The lighthouse keeper's diary stays in the workspace.
+:PROPERTIES:
+:ID: 01a1f000-0000-7000-8000-000000000041
+:CREATED: [2026-11-01 Sun 10:00]
+:END:

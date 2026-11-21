@@ -6,6 +6,8 @@ import { join, relative, resolve } from 'node:path'
 export const SITE = resolve(import.meta.dirname, '..')
 export const SRC = join(SITE, 'src')
 export const TOKENS_PATH = join(SRC, 'styles/tokens.css')
+/** A synthetic workspace for the export's tests, with the corpus's invented names. */
+export const FIXTURE = join(SITE, 'test/fixture-workspace')
 export const APP_TOKENS_PATH = resolve(SITE, '../desktop/src/styles/tokens.css')
 
 export interface SourceFile {
