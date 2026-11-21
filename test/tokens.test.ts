@@ -11,10 +11,11 @@ const SITE_TOKENS = readFileSync(TOKENS_PATH, 'utf8')
 const APP_TOKENS = readFileSync(APP_TOKENS_PATH, 'utf8')
 const MARKER = '/* ══ Part 2'
 
-/** The four blocks the site copies, by where they sit in the app. */
+/** The five blocks the site copies, by where they sit in the app. */
 const BLOCKS = {
   root: (path: string[]) => path.length === 1 && path[0] === ':root',
   dark: (path: string[]) => path[0] === '@media (prefers-color-scheme: dark)',
+  reducedTransparency: (path: string[]) => path[0] === '@media (prefers-reduced-transparency: reduce)',
   hidpi: (path: string[]) => path[0] === '@media (min-resolution: 2dppx)',
   reducedMotion: (path: string[]) => path[0] === '@media (prefers-reduced-motion: reduce)',
 }
@@ -49,9 +50,9 @@ describe('the shared part', () => {
     })
   }
 
-  it('copies the dark, 2× and reduced-motion values of every name it shares', () => {
+  it('copies the dark, reduced-transparency, 2× and reduced-motion values of every name it shares', () => {
     const root = declarations(shared, 'root')
-    for (const block of ['dark', 'hidpi', 'reducedMotion'] as const) {
+    for (const block of ['dark', 'reducedTransparency', 'hidpi', 'reducedMotion'] as const) {
       const theirs = declarations(app, block)
       const site = declarations(shared, block)
       for (const name of root.keys()) {
