@@ -7,7 +7,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { centreBelow, elementInk, textInk } from '../../desktop/e2e/ink.ts'
-import { PAGES } from '../src/lib/stub-pages.ts'
+import { PAGES } from './cms.ts'
 
 /** A page's path under the site's base, as `pageHref` writes it. */
 const path = (route: string) => (route === '/' ? '' : `${route.slice(1)}/`)
@@ -38,6 +38,9 @@ for (const p of PAGES) {
     await open(page, p.route)
     await page.waitForLoadState('networkidle')
     await expect(page.locator('h1')).toHaveCount(1)
+    // A page's h1 is its title; the home page's is its description, the
+    // display line of its hero.
+    await expect(page.locator('h1')).toHaveText(p.route === '/' ? p.note : p.title)
     await expect(page.locator('h2')).toHaveCount(p.sections.length)
     for (const s of p.sections) await expect(page.locator(`h2#${s.slug}`)).toHaveText(s.title)
     expect(outside).toEqual([])
@@ -209,4 +212,15 @@ for (const scheme of ['light', 'dark'] as const) {
       }
     })
   }
+}
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`screenshots of every page, desktop, ${scheme}`, async ({ page }, info) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const p of PAGES) {
+      await open(page, p.route, scheme)
+      const name = p.route === '/' ? 'home' : p.route.slice(1)
+      await page.screenshot({ path: info.outputPath(`page-${name}-${scheme}.png`), fullPage: true, animations: 'disabled' })
+    }
+  })
 }

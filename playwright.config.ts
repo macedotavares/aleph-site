@@ -23,7 +23,7 @@ export default defineConfig({
   ...(live === undefined && {
     webServer: {
       command: `pnpm build && pnpm preview --port ${PORT} --ignore-lock`,
-      // Ready once a page answers; the site has no home page until Part 5.
+      // Ready once a page answers.
       url: `${baseURL}specimen/`,
       reuseExistingServer: false,
       timeout: 120_000,

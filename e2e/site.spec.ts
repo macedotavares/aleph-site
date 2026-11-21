@@ -3,8 +3,9 @@
 // for review, and the mark draws the icon's colours.
 
 import { expect, test, type Page } from '@playwright/test'
-import { colourDistance, mainColour, type Rgb } from '../../desktop/e2e/ink.ts'
+import { centreBelow, colourDistance, elementInk, mainColour, textInk, type Rgb } from '../../desktop/e2e/ink.ts'
 import { SITE_NAME } from '../site.config.ts'
+import { FACTS, PAGES } from './cms.ts'
 
 const hex = (h: string): Rgb => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
 
@@ -114,4 +115,148 @@ test('the mark draws the icon’s colours, dark', async ({ page }) => {
   const overlap = lightness(await colourAt(page, POINTS.overlap.at))
   expect(overlap).toBeGreaterThan(lightness(await colourAt(page, HALO_BESIDE)))
   expect(overlap).toBeGreaterThanOrEqual(lightness(await colourAt(page, CARET_BESIDE)) - 0.005)
+})
+
+// ── Pages from the CMS (docs/plans/website.md, Part 5) ─────────────────────
+
+/** A page's path under the site's base, as `pageHref` writes it. */
+const path = (route: string) => (route === '/' ? '' : `${route.slice(1)}/`)
+
+async function openPage(page: Page, route: string, reducedMotion: 'reduce' | 'no-preference' = 'reduce') {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion })
+  const response = await page.goto(path(route))
+  expect(response?.status(), route).toBe(200)
+  await page.evaluate(() => document.fonts.ready)
+}
+
+test('every internal link and anchor resolves', async ({ page, request, baseURL }) => {
+  const origin = new URL(baseURL!).origin
+  const html = new Map<string, string>()
+  const failures: string[] = []
+  const read = async (url: URL) => {
+    const key = url.origin + url.pathname
+    if (!html.has(key)) {
+      const response = await request.get(key)
+      if (response.status() !== 200) failures.push(`${key}: ${response.status()}`)
+      html.set(key, response.status() === 200 ? await response.text() : '')
+    }
+    return html.get(key)!
+  }
+  for (const p of PAGES) {
+    await openPage(page, p.route)
+    const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href))
+    for (const href of new Set(hrefs)) {
+      const url = new URL(href)
+      if (url.origin !== origin) continue
+      const body = await read(url)
+      if (url.hash !== '' && !body.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`)) failures.push(`${p.route}: ${href} has no such anchor`)
+    }
+  }
+  expect(failures).toEqual([])
+})
+
+test('every page links its icons and its picture, and they answer', async ({ page, request, baseURL }) => {
+  const origin = new URL(baseURL!).origin
+  await openPage(page, '/')
+  const icons = await page.evaluate(() =>
+    ['link[rel="icon"]', 'link[rel="apple-touch-icon"]', 'meta[property="og:image"]'].map((selector) => {
+      const el = document.querySelector(selector)
+      return el?.getAttribute('href') ?? el?.getAttribute('content') ?? null
+    }),
+  )
+  for (const address of icons) {
+    expect(address).not.toBeNull()
+    // The picture's address is the published one; it is served here at the same path.
+    const response = await request.get(origin + new URL(address!, origin).pathname)
+    expect(response.status(), address!).toBe(200)
+  }
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', SITE_NAME)
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
+})
+
+test('the caret breathes, and blinks under reduced motion', async ({ page }) => {
+  await openPage(page, '/', 'no-preference')
+  const caret = page.locator('.home-caret .caret')
+  await expect(caret).toHaveCSS('animation-name', /breathe/)
+  await openPage(page, '/', 'reduce')
+  await expect(caret).toHaveCSS('animation-name', /blink/)
+  await expect(caret).toHaveCSS('animation-timing-function', /steps/)
+})
+
+test.describe('list bullets', () => {
+  // Measured at a Retina display's scale, where a pixel is half a CSS pixel.
+  test.use({ deviceScaleFactor: 2 })
+
+  test('each list bullet sits on its line’s capitals', async ({ page }, info) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    const offs: Record<string, number> = {}
+    for (const p of PAGES) {
+      await openPage(page, p.route)
+      const items = page.locator('main .list > li')
+      const starting: number[] = []
+      // A capital with flat top and bottom is the line's reference. A round one
+      // overshoots; an O in WebKit read a whole pixel off while the C and S
+      // beside it read true, so the round letters are left out.
+      // The line starts in plain text: a link's underline draws under the capital's ink.
+      const flags = await items.evaluateAll((lis) =>
+        lis.map((li) => {
+          const text = li.querySelector(':scope > .list-body > p')
+          return text?.firstChild?.nodeType === Node.TEXT_NODE && /^[ABDEFHIKLMNPRTVWXYZ]/.test(text.textContent ?? '')
+        }),
+      )
+      flags.forEach((ok, i) => ok && starting.push(i))
+      // A few on each page, spread down it, nested items among them.
+      const step = Math.max(1, Math.floor(starting.length / 5))
+      for (const i of starting.filter((_, k) => k % step === 0).slice(0, 5)) {
+        const item = items.nth(i)
+        await item.scrollIntoViewIfNeeded()
+        const text = item.locator(':scope > .list-body > p')
+        const capital = (await text.innerText()).trim()[0]!
+        const off = centreBelow(await elementInk(page, item.locator(':scope > .list-mark > .bullet')), await textInk(page, text, capital))
+        offs[`${p.route} #${i} ${capital}`] = Math.abs(off)
+      }
+    }
+    info.annotations.push({ type: 'offsets', description: JSON.stringify(offs) })
+    expect(Object.keys(offs).length).toBeGreaterThan(10)
+    for (const [name, off] of Object.entries(offs)) expect(off, name).toBeLessThanOrEqual(0.75)
+  })
+})
+
+test('the compared table: a header row, a name for each row, and its caption', async ({ page }) => {
+  const compared = PAGES.find((p) => p.route === '/compared')!
+  const table = compared.sections.flatMap((s) => s.blocks).find((b) => b.kind === 'table')!
+  if (table.kind !== 'table') throw new Error('no table')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openPage(page, '/compared')
+  await expect(page.locator('.table thead th[scope="col"]')).toHaveCount(table.header.filter((cell) => cell.length > 0).length)
+  await expect(page.locator('.table tbody tr')).toHaveCount(table.rows.length)
+  await expect(page.locator('.table tbody th[scope="row"]')).toHaveCount(table.rows.length)
+  await expect(page.locator('.table caption')).toHaveText(table.note)
+  // Wider than the screen, it scrolls inside its frame, not the page.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  const frame = page.locator('.table-frame')
+  expect(await frame.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+  await frame.focus()
+  await expect(frame).toBeFocused()
+})
+
+test('the commits by month: a bar and a figure for each month, and a text table behind them', async ({ page }) => {
+  await openPage(page, '/how-its-made')
+  const months = FACTS.commitsByMonth
+  await expect(page.locator('.chart-column')).toHaveCount(months.length)
+  await expect(page.locator('.chart .visually-hidden tbody tr')).toHaveCount(months.length)
+  const heights = await page.locator('.chart-bar').evaluateAll((bars) => bars.map((b) => b.getBoundingClientRect().height))
+  const busiest = Math.max(...months.map((m) => m.commits))
+  months.forEach((m, i) => {
+    const expected = (m.commits / busiest) * heights[months.findIndex((x) => x.commits === busiest)]!
+    expect(heights[i]!, m.month).toBeCloseTo(expected, 0)
+  })
+})
+
+test('a page that states numbers ends with the day they are as of', async ({ page }) => {
+  await openPage(page, '/how-its-made')
+  await expect(page.locator('main .note').last()).toHaveText(/^Numbers as of \d{1,2} [A-Z][a-z]+ 20\d\d\.$/)
+  await expect(page.locator('main')).not.toContainText('{{{')
+  await openPage(page, '/roadmap')
+  await expect(page.locator('main')).not.toContainText('Numbers as of')
 })
