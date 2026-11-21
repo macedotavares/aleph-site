@@ -1,10 +1,10 @@
 {
   "asOf": "2026-11-21",
-  "commits": 2027,
+  "commits": 2029,
   "firstCommit": "2026-03-12",
   "activeDays": 88,
   "fixCommits": 640,
-  "featCommits": 587,
+  "featCommits": 588,
   "perfCommits": 79,
   "plans": 144,
   "itemsFiled": 930,
@@ -14,10 +14,10 @@
   "answers": 467,
   "prompts": 699,
   "promptsSince": "2026-10-01",
-  "unitTestFiles": 352,
+  "unitTestFiles": 356,
   "e2eSpecs": 223,
-  "codeLines": 164905,
-  "testLines": 102863,
+  "codeLines": 165791,
+  "testLines": 103343,
   "commitsByMonth": [
     {
       "month": "2026-03",
@@ -53,7 +53,7 @@
     },
     {
       "month": "2026-11",
-      "commits": 491
+      "commits": 493
     }
   ]
 }
