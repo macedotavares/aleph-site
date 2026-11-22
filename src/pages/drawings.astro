@@ -1,0 +1,47 @@
+---
+// The drawings, each once, in the order the page map shows them: the visual
+// reference beside the specimen, and the page the specs measure and play
+// them on, whatever the CMS's pages hold. Kept out of search engines.
+import BaseLayout from '../components/BaseLayout.astro'
+import Insert from '../components/Insert.astro'
+import { INSERT_NAMES } from '../inserts/names.ts'
+import { SITE_NAME } from '../../site.config.ts'
+
+const here = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/drawings`
+const drawn = INSERT_NAMES.filter((name) => name !== 'Network table' && name !== 'Commits by month')
+---
+
+<BaseLayout
+  title="Drawings"
+  description={`The drawings of the ${SITE_NAME} website.`}
+  noindex
+  nav={[{ title: 'Drawings', href: here, current: true }]}
+  heading="Drawings"
+>
+  <div class="drawings">
+    {
+      drawn.map((name) => (
+        <section class="drawings-part" aria-label={name}>
+          <h2 class="drawings-name">{name}</h2>
+          <Insert name={name} alt={name} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .drawings {
+    display: grid;
+    row-gap: var(--site-space-8);
+  }
+  .drawings-part {
+    display: grid;
+    row-gap: var(--site-space-5);
+  }
+  .drawings-name {
+    font-size: var(--site-type-h3);
+    line-height: var(--site-leading-h3);
+    letter-spacing: var(--site-tracking-h3);
+  }
+</style>

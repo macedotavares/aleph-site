@@ -1,0 +1,164 @@
+---
+// The insert "Graph" (docs/plans/website.md, Part 6): nodes and the links
+// between them, as the app's Graph draws them: links in hairlines, a node's
+// disc growing with its links, a tag as a ring in its colour, names beside
+// the nodes. Books in the public domain, their authors and places, the tags
+// that file them, and two pages that name them. The places are a seeded
+// force layout computed when the site builds (`lib/graph-layout.ts`), one
+// for a wide frame and one for a narrow one, each drawn near its own size
+// so the names read at theirs; the narrow one names only the nodes with the
+// most links. It holds still.
+import Drawing from '../../components/Drawing.astro'
+import { labelText, layoutGraph, type GraphInput, type GraphLayout } from '../../lib/graph-layout.ts'
+
+interface Props {
+  /** The insert's description, from its note. */
+  alt: string
+}
+const { alt } = Astro.props
+
+const tag = (id: string) => ({ id, name: id, kind: 'tag' as const })
+const node = (id: string, name = id) => ({ id, name, kind: 'node' as const })
+
+const graph: GraphInput = {
+  nodes: [
+    tag('book'),
+    tag('person'),
+    tag('place'),
+    node('Middlemarch'),
+    node('Daniel Deronda'),
+    node('Far from the Madding Crowd'),
+    node('Tess of the d’Urbervilles'),
+    node('Walden'),
+    node('Leaves of Grass'),
+    node('On the Origin of Species'),
+    node('Frankenstein'),
+    node('Moby-Dick'),
+    node('George Eliot'),
+    node('Thomas Hardy'),
+    node('Henry David Thoreau'),
+    node('Walt Whitman'),
+    node('Charles Darwin'),
+    node('Mary Shelley'),
+    node('Herman Melville'),
+    node('Concord'),
+    node('Wessex'),
+    node('Geneva'),
+    node('Nantucket'),
+    node('Brooklyn'),
+    node('Reading list'),
+    node('Quotes to keep'),
+  ],
+  links: [
+    ['Middlemarch', 'George Eliot'],
+    ['Daniel Deronda', 'George Eliot'],
+    ['Far from the Madding Crowd', 'Thomas Hardy'],
+    ['Tess of the d’Urbervilles', 'Thomas Hardy'],
+    ['Walden', 'Henry David Thoreau'],
+    ['Leaves of Grass', 'Walt Whitman'],
+    ['On the Origin of Species', 'Charles Darwin'],
+    ['Frankenstein', 'Mary Shelley'],
+    ['Moby-Dick', 'Herman Melville'],
+    ['Walden', 'Concord'],
+    ['Far from the Madding Crowd', 'Wessex'],
+    ['Tess of the d’Urbervilles', 'Wessex'],
+    ['Frankenstein', 'Geneva'],
+    ['Moby-Dick', 'Nantucket'],
+    ['Leaves of Grass', 'Brooklyn'],
+    ...['Middlemarch', 'Daniel Deronda', 'Far from the Madding Crowd', 'Tess of the d’Urbervilles', 'Walden', 'Leaves of Grass', 'On the Origin of Species', 'Frankenstein', 'Moby-Dick'].map(
+      (b) => [b, 'book'] as [string, string],
+    ),
+    ...['George Eliot', 'Thomas Hardy', 'Henry David Thoreau', 'Walt Whitman', 'Charles Darwin', 'Mary Shelley', 'Herman Melville'].map(
+      (p) => [p, 'person'] as [string, string],
+    ),
+    ...['Concord', 'Wessex', 'Geneva', 'Nantucket', 'Brooklyn'].map((p) => [p, 'place'] as [string, string]),
+    ['Reading list', 'Middlemarch'],
+    ['Reading list', 'Walden'],
+    ['Reading list', 'Moby-Dick'],
+    ['Reading list', 'Frankenstein'],
+    ['Quotes to keep', 'Walden'],
+    ['Quotes to keep', 'Leaves of Grass'],
+    ['Quotes to keep', 'On the Origin of Species'],
+  ],
+}
+
+const LABEL = 12
+const layouts: { name: 'wide' | 'narrow'; layout: GraphLayout }[] = [
+  { name: 'wide', layout: layoutGraph(graph, { width: 960, height: 520, seed: 7, margin: 24, labelSize: LABEL }) },
+  {
+    name: 'narrow',
+    layout: layoutGraph(graph, { width: 340, height: 440, seed: 7, margin: 14, labelSize: LABEL, labelled: (n) => n.kind === 'tag' || n.degree >= 3 }),
+  },
+]
+---
+
+<Drawing name="graph" label={alt} panel>
+  {
+    layouts.map(({ name, layout }) => (
+      <svg class={`graph graph--${name}`} viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true" focusable="false">
+        <g class="graph-links">
+          {layout.links.map((l) => (
+            <line x1={l.from.x} y1={l.from.y} x2={l.to.x} y2={l.to.y} />
+          ))}
+        </g>
+        <g class="graph-nodes">
+          {layout.nodes.map((n) => (
+            <circle class:list={['graph-node', { 'graph-node--tag': n.kind === 'tag' }]} cx={n.x} cy={n.y} r={n.r} />
+          ))}
+        </g>
+        <g class="graph-labels">
+          {layout.nodes.map((n) =>
+            n.label === null ? null : (
+              <text class:list={['graph-label', { 'graph-label--tag': n.kind === 'tag' }]} x={n.label.x} y={n.label.y}>
+                {labelText(n)}
+              </text>
+            ),
+          )}
+        </g>
+      </svg>
+    ))
+  }
+</Drawing>
+
+<style>
+  .graph {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .graph--wide {
+    display: none;
+  }
+  @media (min-width: 720px) {
+    .graph--wide {
+      display: block;
+    }
+    .graph--narrow {
+      display: none;
+    }
+  }
+  .graph-links line {
+    stroke: var(--rule-strong);
+    stroke-width: var(--site-hairline);
+    vector-effect: non-scaling-stroke;
+  }
+  .graph-node {
+    fill: var(--ink-faint);
+  }
+  .graph-node--tag {
+    fill: var(--surface-sunken);
+    stroke: var(--accent);
+    stroke-width: var(--site-graph-ring);
+  }
+  .graph-label {
+    fill: var(--ink-muted);
+    font-size: var(--site-graph-label);
+    letter-spacing: var(--site-tracking-small);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .graph-label--tag {
+    fill: var(--accent);
+    font-weight: var(--site-weight-medium);
+  }
+</style>

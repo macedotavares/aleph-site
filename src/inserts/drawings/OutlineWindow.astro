@@ -1,9 +1,12 @@
 ---
 // The insert "Outline window" (docs/plans/website.md, The page map; Part 6):
-// the app's window holding a page of rows, one of them closed with its halo.
-// A first stub, with books in the public domain for its rows; Part 6 adds a
-// tagged row and the demo.
+// the app's window, its sidebar with its places and a page of rows, books in
+// the public domain. One row carries a tag, one is closed with more inside
+// (its halo), and the caret stands at the end of the last. Its demo is Tab:
+// the last row goes under the one above it, travelling there on the row
+// spring.
 import AppWindow from '../../components/AppWindow.astro'
+import Drawing from '../../components/Drawing.astro'
 import type { OutlineRowData } from '../../lib/outline.ts'
 
 interface Props {
@@ -13,13 +16,13 @@ interface Props {
 const { alt } = Astro.props
 
 const rows: OutlineRowData[] = [
-  { text: 'Middlemarch', halo: true },
-  {
-    text: 'Walden',
-    children: [{ text: 'Economy' }, { text: 'Where I Lived, and What I Lived For' }],
-  },
-  { text: 'On the Origin of Species' },
+  { text: 'Middlemarch', tags: ['book'] },
+  { text: 'Walden', halo: true, children: [{ text: 'Economy' }] },
+  { text: 'Leaves of Grass', name: 'parent', children: [{ text: 'Song of Myself' }] },
+  { text: 'Crossing Brooklyn Ferry', name: 'move', caret: true },
 ]
 ---
 
-<AppWindow label={alt} title="Reading list" rows={rows} sidebar={['Home', 'Calendar', 'Library', 'Tags']} />
+<Drawing name="outline-window" label={alt} demo="tab">
+  <AppWindow title="Reading list" rows={rows} sidebar={['Home', 'Calendar', 'Library', 'Tags']} />
+</Drawing>

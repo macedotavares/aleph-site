@@ -1,0 +1,30 @@
+---
+// The insert "Tags and properties" (docs/plans/website.md, Part 6): a row
+// tagged #book, its chip after its text and its bullet in the tag's colour,
+// and under it the fields the tag brings, Author and Year, in the app's
+// property table: each field's glyph and name beside its value.
+import AppWindow from '../../components/AppWindow.astro'
+import Drawing from '../../components/Drawing.astro'
+import type { OutlineRowData } from '../../lib/outline.ts'
+
+interface Props {
+  /** The insert's description, from its note. */
+  alt: string
+}
+const { alt } = Astro.props
+
+const rows: OutlineRowData[] = [
+  {
+    text: 'Middlemarch',
+    tags: ['book'],
+    fields: [
+      { name: 'Author', glyph: 'field-free', values: ['George Eliot'] },
+      { name: 'Year', glyph: 'field-number', values: ['1871'] },
+    ],
+  },
+]
+---
+
+<Drawing name="tags-and-properties" label={alt} width="measure">
+  <AppWindow title="Reading list" rows={rows} fit />
+</Drawing>

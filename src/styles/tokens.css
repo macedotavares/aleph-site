@@ -168,6 +168,9 @@
      for lines that must fall on the pixel grid (a list's). */
   --site-leading-whole: round(nearest, calc(var(--site-leading-body) * 1em), 1px);
   --site-leading-small: 1.5;
+  /* An h3's leading as a whole number of pixels, for a title a drawing's
+     rows fall under on the pixel grid. */
+  --site-leading-h3-whole: round(nearest, calc(var(--site-leading-h3) * 1em), 1px);
 
   --site-tracking-display: -0.03em;
   --site-tracking-h1: -0.025em;
@@ -248,6 +251,91 @@
   --site-window-light: 14px;
   --site-window-light-gap: 9px;
   --site-window-min-height: 320px;
+  /* A window that shows one feature keeps to the column of text. */
+  --site-window-narrow: var(--site-measure);
+  /* Each row's own padding above and below its line, the app's
+     `--row-text-pad`. */
+  --site-window-row-pad: 2px;
+
+  /* ── The drawings (Part 6) ──────────────────────────────────────────────
+     A tag's chip as the app draws it on a row (outliner.css `.block-tag`,
+     over primitives.css D1): 20px tall on a caption's 12px, its tag in a
+     13px slot 4px from its start, the name 4px after it, 6px to its end,
+     and the tag nudged a pixel down, as the app sets it beside a lowercase
+     name. It stands 8px after its row's text, centred on the line: 20px in
+     the window's 24px line keeps it on whole pixels (19px set it on a half,
+     which Chromium paints a pixel off). */
+  --site-chip-height: 20px;
+  --site-chip-type: 12px;
+  --site-chip-pad-start: 4px;
+  --site-chip-pad-end: 6px;
+  --site-chip-gap: 4px;
+  --site-chip-slot: 13px;
+  --site-chip-icon: 12px;
+  --site-chip-nudge: 1px;
+  --site-chip-space: 8px;
+
+  /* A tagged row's bullet takes its tag's colour at the ghost ink's
+     lightness, as the app's does (outliner.css, `--bullet-rest`); a tag with
+     no colour of its own takes the accent. Lightness from the app's
+     `--ink-ghost-l`, hue and chroma from `--accent`, both schemes. */
+  --site-bullet-tagged: light-dark(
+    oklch(0.7797 var(--accent-c) var(--accent-h)),
+    oklch(0.436 calc(var(--accent-c) * 0.749) calc(var(--accent-h) + 6))
+  );
+
+  /* A row's fields, as the app's property table draws them: a frame of
+     hairlines, the field's name in a column of its own, each cell inset. */
+  --site-fields-key: 128px;
+  --site-fields-inset: 4px;
+
+  /* The plain editor beside the window (the drawing "The file"): Org text
+     in the code face, a size under the window's. */
+  --site-editor-type: 13px;
+  --site-editor-leading: 1.6;
+
+  /* The phone, drawn at about three quarters of an iPhone's 393 points:
+     the frame round it, the island at the top of its screen, the system's
+     text sizes scaled with it (body 17, title 22, footnote 13 points), the
+     round glass buttons of its bars, and a capture's fade while it waits
+     for the Mac to file it (RowView.swift, 0.6). */
+  --site-phone-width: 300px;
+  --site-phone-ratio: 9 / 19.5;
+  --site-phone-frame: 10px;
+  --site-phone-radius: 48px;
+  --site-phone-screen-radius: calc(var(--site-phone-radius) - var(--site-phone-frame));
+  --site-phone-island-width: 86px;
+  --site-phone-island-height: 25px;
+  --site-phone-type: 13px;
+  --site-phone-title: 17px;
+  --site-phone-small: 10px;
+  --site-phone-button: 36px;
+  --site-phone-icon: 17px;
+  --site-phone-stroke: 1.5px;
+  --site-phone-battery: 70%;
+  --site-pending-opacity: 0.6;
+  /* Its frame: dark titanium in both schemes, an edge of light round it in dark. */
+  --site-phone-body: light-dark(oklch(0.27 0.008 var(--chrome-h)), oklch(0.3 0.008 var(--chrome-h)));
+  --site-phone-edge: light-dark(oklch(0.27 0.008 var(--chrome-h)), oklch(0.42 0.01 var(--chrome-h)));
+  --site-phone-island: oklch(0.12 0 0);
+
+  /* The graph: links a hairline, a node's disc growing with its links, a
+     tag drawn as a ring, as the app's graph draws them. Its two layouts are
+     drawn near these sizes, so its labels read at about their own size. */
+  --site-graph-label: 12px;
+  --site-graph-ring: 1.5px;
+
+  /* The panel a drawing without a window of its own stands on. */
+  --site-panel-pad: var(--site-space-6);
+
+  /* The Play button under a drawing with a demo. */
+  --site-play-height: 32px;
+  --site-play-icon: 14px;
+
+  /* A demo's pace: a beat before its gesture, and the app's 120ms a
+     character while it types (docs/plans/website.md, Part 6). */
+  --site-demo-beat: 400ms;
+  --site-typing-step: 120ms;
 
   /* ── What a page draws from the CMS ─────────────────────────────────────
      A table's columns, the first naming each row, and the frame a drawing

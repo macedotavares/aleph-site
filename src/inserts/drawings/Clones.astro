@@ -1,0 +1,28 @@
+---
+// The insert "Clones" (docs/plans/website.md, Part 6): one node in two
+// places, a line from Walden kept under the book and under a list of lines.
+// Each place draws the diamond, the app's bullet for a node with more than
+// one place. Its demo types in the first place, a character a step, and the
+// same text appears in the second at the same step. Typing is still: the
+// text appears, nothing moves (Motion, rule 1).
+import AppWindow from '../../components/AppWindow.astro'
+import Drawing from '../../components/Drawing.astro'
+import type { OutlineRowData } from '../../lib/outline.ts'
+
+interface Props {
+  /** The insert's description, from its note. */
+  alt: string
+}
+const { alt } = Astro.props
+
+const line = 'Heaven is under our feet as well as'
+const typed = ' over our heads.'
+const rows: OutlineRowData[] = [
+  { text: 'Walden', children: [{ text: line, glyph: 'diamond', typed, caret: true, name: 'first' }] },
+  { text: 'Lines to keep', children: [{ text: line, glyph: 'diamond', typed, name: 'second' }] },
+]
+---
+
+<Drawing name="clones" label={alt} demo="type" width="measure">
+  <AppWindow title="Reading notes" rows={rows} fit />
+</Drawing>

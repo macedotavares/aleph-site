@@ -1,37 +1,45 @@
 ---
 // The Mac app's window, drawn (decision 22): the window's lights, a sidebar
 // of the app's material with its places, and a page, its title over its
-// outline. A first stub of the drawing; Part 6 refines it and gives it its
-// demo. The rows come in as props, so each drawing that holds a window
-// passes its own.
+// outline. The rows come in as props, so each drawing that holds a window
+// passes its own. A window with no places has its sidebar hidden, as the
+// app's can: the lights stand in a strip above the page. `fit` lets it be as
+// tall as its rows, and `narrow` keeps it to the column of text.
 //
-// It is one picture to a screen reader: `label` says what it shows, and
-// nothing inside it is read. It holds still: nothing moves until a demo is
-// pressed (decision 27), and it has none yet. Below the breakpoint the
+// Given a `label`, it is one picture to a screen reader, which says what it
+// shows, and nothing inside it is read; a drawing that frames it (with its
+// Play button beside it) labels the frame instead. It holds still: nothing
+// moves until a demo is pressed (decision 27). Below the breakpoint the
 // sidebar folds to the strip that holds the lights, as the app's window
 // with its sidebar hidden.
 import OutlineRow from './OutlineRow.astro'
+import WindowLights from './WindowLights.astro'
 import type { OutlineRowData } from '../lib/outline.ts'
 
 interface Props {
-  /** What the window shows, for people who can't see it. */
-  label: string
+  /** What the window shows, for people who can't see it; left out where the drawing round it says. */
+  label?: string
   /** The page's title. */
   title: string
   rows: OutlineRowData[]
   /** The sidebar's places, top to bottom. */
   sidebar?: string[]
+  /** As tall as its rows. */
+  fit?: boolean
+  /** Kept to the column of text. */
+  narrow?: boolean
 }
-const { label, title, rows, sidebar = [] } = Astro.props
+const { label, title, rows, sidebar = [], fit = false, narrow = false } = Astro.props
+const bare = sidebar.length === 0
 ---
 
-<div class="app-window" role="img" aria-label={label}>
+<div
+  class:list={['app-window', { 'app-window--bare': bare, 'app-window--fit': fit, 'app-window--narrow': narrow }]}
+  role={label === undefined ? undefined : 'img'}
+  aria-label={label}
+>
   <div class="app-window-sidebar">
-    <span class="app-window-lights">
-      <span class="app-window-light app-window-light--close"></span>
-      <span class="app-window-light"></span>
-      <span class="app-window-light"></span>
-    </span>
+    <WindowLights />
     {
       sidebar.length > 0 && (
         <ul class="app-window-places">
@@ -72,22 +80,6 @@ const { label, title, rows, sidebar = [] } = Astro.props
     padding: var(--site-space-4);
     background: var(--sidebar-material);
   }
-  .app-window-lights {
-    display: flex;
-    align-items: center;
-    column-gap: var(--site-window-light-gap);
-  }
-  .app-window-light {
-    flex: none;
-    width: var(--site-window-light);
-    height: var(--site-window-light);
-    border-radius: var(--radius-full);
-    background: var(--window-light-off);
-  }
-  .app-window-light--close {
-    background: var(--window-light-close);
-    box-shadow: inset 0 0 0 var(--site-hairline) var(--window-light-close-edge);
-  }
   .app-window-places {
     display: none;
     margin: 0;
@@ -101,6 +93,17 @@ const { label, title, rows, sidebar = [] } = Astro.props
     padding: var(--site-space-1) var(--site-space-2);
   }
 
+  .app-window--fit {
+    min-height: 0;
+  }
+  .app-window--narrow {
+    max-width: var(--site-window-narrow);
+  }
+  .app-window--bare .app-window-sidebar {
+    background: none;
+    padding-block-end: 0;
+  }
+
   .app-window-page {
     display: grid;
     align-content: start;
@@ -110,7 +113,8 @@ const { label, title, rows, sidebar = [] } = Astro.props
   }
   .app-window-title {
     font-size: var(--site-type-h3);
-    line-height: var(--site-leading-h3);
+    /* Whole pixels, so the rows under it fall on the pixel grid. */
+    line-height: var(--site-leading-h3-whole);
     letter-spacing: var(--site-tracking-h3);
     font-weight: var(--site-weight-semibold);
   }
@@ -121,15 +125,18 @@ const { label, title, rows, sidebar = [] } = Astro.props
   }
 
   @media (min-width: 720px) {
-    .app-window {
+    .app-window:not(.app-window--bare) {
       grid-template-columns: var(--site-window-sidebar) minmax(0, 1fr);
       grid-template-rows: none;
     }
     .app-window-places {
       display: grid;
     }
-    .app-window-page {
+    .app-window:not(.app-window--bare) .app-window-page {
       padding: var(--site-space-8) var(--site-space-7) var(--site-space-7);
+    }
+    .app-window--bare .app-window-page {
+      padding: var(--site-space-5) var(--site-space-7) var(--site-space-6);
     }
   }
 </style>

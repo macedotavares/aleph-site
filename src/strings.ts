@@ -19,4 +19,11 @@ export const strings = {
   /** The home page's description when the CMS holds no page yet. */
   siteDescription: 'A tool for thought.',
   pageTitle: (title: string) => (title === SITE_NAME ? title : `${title} · ${SITE_NAME}`),
+  /** The button under a drawing with a demo. */
+  play: 'Play',
+  /** Its name to a screen reader: the word it shows, then what the demo does. */
+  playDemo: {
+    tab: 'Play: Tab moves a row under the one above it',
+    type: 'Play: what you type in one place shows in the other',
+  },
 } as const

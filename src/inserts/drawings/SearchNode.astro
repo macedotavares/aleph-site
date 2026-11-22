@@ -1,0 +1,32 @@
+---
+// The insert "Search node" (docs/plans/website.md, Part 6): a search node on
+// a page, its magnifier for a bullet and its name for its text, with the
+// rows it finds listed under it: the books tagged #book from the 1870s,
+// each with its chip.
+import AppWindow from '../../components/AppWindow.astro'
+import Drawing from '../../components/Drawing.astro'
+import type { OutlineRowData } from '../../lib/outline.ts'
+
+interface Props {
+  /** The insert's description, from its note. */
+  alt: string
+}
+const { alt } = Astro.props
+
+const rows: OutlineRowData[] = [
+  {
+    text: 'Books from the 1870s',
+    glyph: 'search',
+    children: [
+      { text: 'Middlemarch', tags: ['book'] },
+      { text: 'Far from the Madding Crowd', tags: ['book'] },
+      { text: 'Daniel Deronda', tags: ['book'] },
+      { text: 'The Way We Live Now', tags: ['book'] },
+    ],
+  },
+]
+---
+
+<Drawing name="search-node" label={alt} width="measure">
+  <AppWindow title="Reading list" rows={rows} fit />
+</Drawing>

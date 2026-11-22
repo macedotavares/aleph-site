@@ -1,8 +1,9 @@
 ---
 // The app's bullet (BulletShape.tsx): a glyph in a 16 × 16 box in the
 // current colour, and, when `halo` is set, the disc behind it that says the
-// node holds more inside. An illustration: no data, no behaviour.
-import { DOT, HALO, SEARCH, TAG, type Glyph } from '../lib/glyphs.ts'
+// node holds more inside. The line glyphs (a field's, the phone's clock) draw
+// in 1px strokes. An illustration: no data, no behaviour.
+import { DIAMOND, DOT, FIELD_FREE, FIELD_NUMBER, HALO, PENDING, SEARCH, TAG, type Glyph } from '../lib/glyphs.ts'
 
 interface Props {
   glyph?: Glyph
@@ -15,8 +16,26 @@ const { glyph = 'dot', halo = false, class: className } = Astro.props
 <svg class:list={['bullet', className]} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
   {halo && <circle class="bullet-halo" cx={HALO.cx} cy={HALO.cy} r={HALO.r} />}
   {glyph === 'dot' && <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} />}
+  {glyph === 'diamond' && <rect x={DIAMOND.x} y={DIAMOND.y} width={DIAMOND.width} height={DIAMOND.height} transform={DIAMOND.transform} />}
   {glyph === 'tag' && <path d={TAG} />}
   {glyph === 'search' && <path d={SEARCH} />}
+  {
+    glyph === 'field-free' && (
+      <g class="bullet-lines">
+        <path d={FIELD_FREE.arc} />
+        <rect x={FIELD_FREE.square.x} y={FIELD_FREE.square.y} width={FIELD_FREE.square.width} height={FIELD_FREE.square.height} rx={FIELD_FREE.square.rx} />
+      </g>
+    )
+  }
+  {glyph === 'field-number' && <path class="bullet-lines" d={FIELD_NUMBER} />}
+  {
+    glyph === 'pending' && (
+      <g class="bullet-lines">
+        <circle cx={PENDING.cx} cy={PENDING.cy} r={PENDING.r} />
+        <path d={PENDING.hands} />
+      </g>
+    )
+  }
 </svg>
 
 <style>
@@ -28,5 +47,12 @@ const { glyph = 'dot', halo = false, class: className } = Astro.props
   }
   .bullet-halo {
     opacity: var(--site-halo-opacity);
+  }
+  .bullet-lines {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--site-hairline);
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>
