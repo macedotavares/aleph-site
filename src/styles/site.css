@@ -17,6 +17,13 @@
   box-sizing: border-box;
 }
 
+/* Every corner follows the squircle, as the app's do (design-system D137);
+   not inherited, so it is set on every box at no weight, and a round thing
+   says `round`. */
+:where(*, *::before, *::after) {
+  corner-shape: squircle;
+}
+
 body {
   margin: 0;
   background: var(--ground);

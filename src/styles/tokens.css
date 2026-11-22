@@ -85,10 +85,10 @@
   --type-scale: 1;
 
   /* Radii. */
-  --radius-xs: 4px;   /* chips, inline pills */
-  --radius-sm: 6px;   /* buttons, inputs, rows */
-  --radius-md: 10px;  /* popovers, menus */
-  --radius-lg: 14px;  /* panels, sidebar */
+  --radius-xs: 7px;   /* chips, inline pills; squircle (D137): today's corner × 1.84, the same cut on the diagonal */
+  --radius-sm: 11px;  /* buttons, inputs, rows; squircle (D137): today's corner × 1.84, the same cut on the diagonal */
+  --radius-md: 18px;  /* popovers, menus; squircle (D137): today's corner × 1.84, the same cut on the diagonal */
+  --radius-lg: 26px;  /* panels, sidebar; squircle (D137): today's corner × 1.84, the same cut on the diagonal */
   --radius-full: 999px;
 
   /* Motion. */
