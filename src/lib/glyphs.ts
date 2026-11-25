@@ -8,8 +8,8 @@ export const DOT = { cx: 8, cy: 8, r: 3 } as const
 /** The diamond: a node's bullet on each of its places, once it has two or more. */
 export const DIAMOND = { x: 8, y: 4, width: 5.657, height: 5.657, transform: 'rotate(45 8 4)' } as const
 
-/** The disc behind a bullet whose node holds more inside. */
-export const HALO = { cx: 8, cy: 8, r: 8 } as const
+/** The disc behind a bullet whose node holds more inside: a round element the size of the glyph's box, as the app draws it (`BulletShape`, `outliner.css`). */
+export const HALO = { size: 16, opacity: 0.3 } as const
 
 /** A tag's bullet, and its chip's glyph. */
 export const TAG =

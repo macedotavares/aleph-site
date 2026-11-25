@@ -11,6 +11,7 @@ import { EDIT, PLAY, SEARCH_ICON, type IconDrawing } from '../src/lib/icons.ts'
 import { SITE } from './source.ts'
 
 const SHAPE = readFileSync(resolve(SITE, '../desktop/src/components/BulletShape.tsx'), 'utf8')
+const OUTLINER_CSS = readFileSync(resolve(SITE, '../desktop/src/styles/outliner.css'), 'utf8')
 const FLUENT = readFileSync(resolve(SITE, '../desktop/src/assets/icons/fluent-icons.ts'), 'utf8')
 
 function circle(pattern: RegExp) {
@@ -47,7 +48,12 @@ describe("the app's glyphs", () => {
     expect(DOT).toEqual(circle(/dot: <circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/))
   })
   it('draws the halo as the app does', () => {
-    expect(HALO).toEqual(circle(/bullet-halo" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/))
+    expect(SHAPE).toContain('<span className="outline-item-bullet-halo"')
+    const css = /\.outline-item-bullet-halo \{([^}]*)\}/.exec(OUTLINER_CSS)
+    expect(css).not.toBeNull()
+    expect(css![1]).toContain(`width: ${HALO.size}px`)
+    expect(css![1]).toContain('border-radius: 50%')
+    expect(css![1]).toContain(`opacity: ${HALO.opacity}`)
   })
   it('draws the tag as the app does', () => {
     expect(TAG).toBe(path('tag'))

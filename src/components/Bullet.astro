@@ -3,7 +3,7 @@
 // current colour, and, when `halo` is set, the disc behind it that says the
 // node holds more inside. The line glyphs (a field's, the phone's clock) draw
 // in 1px strokes. An illustration: no data, no behaviour.
-import { DIAMOND, DOT, FIELD_FREE, FIELD_NUMBER, HALO, PENDING, SEARCH, TAG, type Glyph } from '../lib/glyphs.ts'
+import { DIAMOND, DOT, FIELD_FREE, FIELD_NUMBER, PENDING, SEARCH, TAG, type Glyph } from '../lib/glyphs.ts'
 
 interface Props {
   glyph?: Glyph
@@ -13,8 +13,9 @@ interface Props {
 const { glyph = 'dot', halo = false, class: className } = Astro.props
 ---
 
-<svg class:list={['bullet', className]} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
-  {halo && <circle class="bullet-halo" cx={HALO.cx} cy={HALO.cy} r={HALO.r} />}
+<span class:list={['bullet', className]}>
+{halo && <span class="bullet-halo"></span>}
+<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
   {glyph === 'dot' && <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} />}
   {glyph === 'diamond' && <rect x={DIAMOND.x} y={DIAMOND.y} width={DIAMOND.width} height={DIAMOND.height} transform={DIAMOND.transform} />}
   {glyph === 'tag' && <path d={TAG} />}
@@ -37,15 +38,28 @@ const { glyph = 'dot', halo = false, class: className } = Astro.props
     )
   }
 </svg>
+</span>
 
 <style>
   .bullet {
+    position: relative;
     display: block;
     flex: none;
     width: var(--site-bullet-size);
     height: var(--site-bullet-size);
   }
+  .bullet svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* A round element of its own, as the app's, behind the glyph. */
   .bullet-halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
     opacity: var(--site-halo-opacity);
   }
   .bullet-lines {
