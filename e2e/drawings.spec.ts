@@ -97,7 +97,7 @@ test.describe('marks beside text', () => {
           if (!(await row.isVisible())) continue
           const text = row.locator(':scope > .outline-text')
           const label = `${name}: ${(await text.innerText()).trim()}`
-          offs[`${label} bullet`] = await offText(page, await bulletInk(page, row.locator(':scope > .outline-mark > svg')), text)
+          offs[`${label} bullet`] = await offText(page, await bulletInk(page, row.locator(':scope > .outline-mark > .bullet > svg')), text)
           for (const [i, chip] of (await text.locator('.tag-chip').all()).entries()) {
             offs[`${label} chip ${i}`] = await offText(page, await chipInk(page, chip), text)
           }
@@ -106,7 +106,7 @@ test.describe('marks beside text', () => {
         }
         for (const cell of await figure.locator('.outline-field-key, .outline-field-value').all()) {
           const text = cell.locator(':scope > :last-child')
-          offs[`${name}: field ${(await text.innerText()).trim()}`] = await offText(page, await elementInk(page, cell.locator(':scope > .outline-mark > svg')), text)
+          offs[`${name}: field ${(await text.innerText()).trim()}`] = await offText(page, await elementInk(page, cell.locator(':scope > .outline-mark > .bullet > svg')), text)
         }
       }
       info.annotations.push({ type: 'offsets', description: JSON.stringify(offs) })
