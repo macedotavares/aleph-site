@@ -14,9 +14,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { sourceFiles, stripComments, TOKENS_PATH } from './source.ts'
+import { present } from '@aleph/shared'
 
 const files = sourceFiles().filter((f) => f.name !== 'styles/tokens.css')
-const BREAK = /--site-break:\s*([^;]+);/.exec(readFileSync(TOKENS_PATH, 'utf8'))![1]!.trim()
+const BREAK = present(present(/--site-break:\s*([^;]+);/.exec(readFileSync(TOKENS_PATH, 'utf8')))[1]).trim()
 
 const NAMED_COLOURS = [
   'aqua', 'beige', 'black', 'blue', 'brown', 'chocolate', 'coral', 'crimson', 'cyan', 'fuchsia', 'gold',
@@ -37,8 +38,8 @@ const withoutGeometry = (text: string) => text.replace(/\s(?:d|viewBox)=(?:"[^"]
 function styles(name: string, text: string): string[] {
   if (name.endsWith('.css')) return [text]
   if (!name.endsWith('.astro')) return []
-  const out = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]!)
-  for (const m of text.matchAll(/\sstyle=(?:"([^"]*)"|\{`([^`]*)`\})/g)) out.push(m[1] ?? m[2]!)
+  const out = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => present(m[1]))
+  for (const m of text.matchAll(/\sstyle=(?:"([^"]*)"|\{`([^`]*)`\})/g)) out.push(m[1] ?? present(m[2]))
   return out
 }
 
@@ -55,7 +56,7 @@ describe('literals outside tokens.css', () => {
       for (const m of text.matchAll(COLOUR)) found.push(`${f.name}: ${m[0]}`)
       for (const style of styles(f.name, text)) {
         for (const m of style.matchAll(/:\s*([^;{}]*)/g)) {
-          for (const colour of NAMED_COLOURS) if (new RegExp(`\\b${colour}\\b`).test(m[1]!)) found.push(`${f.name}: ${colour}`)
+          for (const colour of NAMED_COLOURS) if (new RegExp(`\\b${colour}\\b`).test(present(m[1]))) found.push(`${f.name}: ${colour}`)
         }
       }
     }
@@ -83,9 +84,9 @@ describe('literals outside tokens.css', () => {
     for (const f of files) {
       for (const style of styles(f.name, stripComments(f.text))) {
         for (const m of style.matchAll(MEDIA)) {
-          for (const length of m[1]!.matchAll(LENGTH)) {
+          for (const length of present(m[1]).matchAll(LENGTH)) {
             sized++
-            if (length[0] !== BREAK) found.push(`${f.name}: @media ${m[1]!.trim()}`)
+            if (length[0] !== BREAK) found.push(`${f.name}: @media ${present(m[1]).trim()}`)
           }
         }
       }

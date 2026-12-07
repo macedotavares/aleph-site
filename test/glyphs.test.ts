@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest'
 import { CALENDAR, DIAMOND, DOT, FIELD_FREE, FIELD_NUMBER, HALO, SEARCH, TAG, TAG_CROP } from '../src/lib/glyphs.ts'
 import { EDIT, PLAY, SEARCH_ICON, type IconDrawing } from '../src/lib/icons.ts'
 import { SITE } from './source.ts'
+import { present } from '@aleph/shared'
 
 const SHAPE = readFileSync(resolve(SITE, '../desktop/src/components/BulletShape.tsx'), 'utf8')
 const OUTLINER_CSS = readFileSync(resolve(SITE, '../desktop/src/styles/outliner.css'), 'utf8')
@@ -17,13 +18,13 @@ const FLUENT = readFileSync(resolve(SITE, '../desktop/src/assets/icons/fluent-ic
 function circle(pattern: RegExp) {
   const match = pattern.exec(SHAPE)
   expect(match, String(pattern)).not.toBeNull()
-  return { cx: Number(match![1]), cy: Number(match![2]), r: Number(match![3]) }
+  return { cx: Number(present(match)[1]), cy: Number(present(match)[2]), r: Number(present(match)[3]) }
 }
 
 function path(glyph: string): string {
   const match = new RegExp(`\\n\\s*${glyph}: <path d="([^"]+)"`).exec(SHAPE)
   expect(match, glyph).not.toBeNull()
-  return match![1]!
+  return present(present(match)[1])
 }
 
 /** The text of a glyph's entry in `GLYPHS`, up to the next entry's comment or key. */
@@ -37,10 +38,10 @@ function entry(glyph: string): string {
 function fluent(name: string, icon: IconDrawing, variant: 'regular' | 'filled'): string {
   const at = FLUENT.indexOf(`\n  ${name}: {`)
   expect(at, name).toBeGreaterThan(0)
-  const line = FLUENT.slice(at).split('\n').find((l) => l.trimStart().startsWith(`${icon.size}: {`))!
+  const line = present(FLUENT.slice(at).split('\n').find((l) => l.trimStart().startsWith(`${icon.size}: {`)))
   const match = new RegExp(`${variant}: \\['([^']+)'`).exec(line)
   expect(match, `${name} ${icon.size} ${variant}`).not.toBeNull()
-  return match![1]!
+  return present(present(match)[1])
 }
 
 describe("the app's glyphs", () => {
@@ -51,9 +52,9 @@ describe("the app's glyphs", () => {
     expect(SHAPE).toContain('<span className="outline-item-bullet-halo"')
     const css = /\.outline-item-bullet-halo \{([^}]*)\}/.exec(OUTLINER_CSS)
     expect(css).not.toBeNull()
-    expect(css![1]).toContain(`width: ${HALO.size}px`)
-    expect(css![1]).toContain('border-radius: 50%')
-    expect(css![1]).toContain(`opacity: ${HALO.opacity}`)
+    expect(present(css)[1]).toContain(`width: ${HALO.size}px`)
+    expect(present(css)[1]).toContain('border-radius: 50%')
+    expect(present(css)[1]).toContain(`opacity: ${HALO.opacity}`)
   })
   it('draws the tag as the app does', () => {
     expect(TAG).toBe(path('tag'))
@@ -64,7 +65,7 @@ describe("the app's glyphs", () => {
   it('draws the diamond as the app does', () => {
     const match = /diamond: <rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" transform="([^"]+)"/.exec(SHAPE)
     expect(match).not.toBeNull()
-    expect(DIAMOND).toEqual({ x: Number(match![1]), y: Number(match![2]), width: Number(match![3]), height: Number(match![4]), transform: match![5] })
+    expect(DIAMOND).toEqual({ x: Number(present(match)[1]), y: Number(present(match)[2]), width: Number(present(match)[3]), height: Number(present(match)[4]), transform: present(match)[5] })
   })
   it('draws the Free field as the app does', () => {
     const free = entry('field-free')

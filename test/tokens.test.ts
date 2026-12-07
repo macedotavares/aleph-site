@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { APP_TOKENS_PATH, rules, sourceFiles, TOKENS_PATH, type Rule } from './source.ts'
+import { present } from '@aleph/shared'
 
 const SITE_TOKENS = readFileSync(TOKENS_PATH, 'utf8')
 const APP_TOKENS = readFileSync(APP_TOKENS_PATH, 'utf8')
@@ -74,7 +75,7 @@ describe('every token the site reads', () => {
     const missing: string[] = []
     for (const file of sourceFiles()) {
       for (const match of file.text.matchAll(/var\(\s*(--[\w-]+)/g)) {
-        if (!declared.has(match[1]!)) missing.push(`${file.name}: ${match[1]}`)
+        if (!declared.has(present(match[1]))) missing.push(`${file.name}: ${match[1]}`)
       }
     }
     expect(missing).toEqual([])

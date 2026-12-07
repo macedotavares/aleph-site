@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { centreBelow, colourDistance, elementInk, mainColour, textInk, type Rgb } from '../../desktop/e2e/ink.ts'
 import { SITE_NAME } from '../site.config.ts'
 import { FACTS, PAGES } from './cms.ts'
+import { present } from '@aleph/shared'
 
 const hex = (h: string): Rgb => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
 
@@ -41,7 +42,7 @@ const CARET_BESIDE: readonly [number, number] = [785, 511]
 
 /** The colour the page draws at a point of the mark's 1024 grid. */
 async function colourAt(page: Page, [gx, gy]: readonly [number, number]): Promise<Rgb> {
-  const box = (await page.locator('.hero .mark').boundingBox())!
+  const box = present(await page.locator('.hero .mark').boundingBox())
   // viewBox 186 200 620 622, centred in its box as SVG's default places it.
   const scale = Math.min(box.width / 620, box.height / 622)
   const x = box.x + (box.width - 620 * scale) / 2 + (gx - 186) * scale
@@ -64,7 +65,7 @@ test('the specimen loads', async ({ page }) => {
 })
 
 test('no request leaves the site’s address', async ({ page, baseURL }) => {
-  const origin = new URL(baseURL!).origin
+  const origin = new URL(present(baseURL)).origin
   const outside: string[] = []
   page.on('request', (request) => {
     const url = new URL(request.url())
@@ -130,7 +131,7 @@ async function openPage(page: Page, route: string, reducedMotion: 'reduce' | 'no
 }
 
 test('every internal link and anchor resolves', async ({ page, request, baseURL }) => {
-  const origin = new URL(baseURL!).origin
+  const origin = new URL(present(baseURL)).origin
   const html = new Map<string, string>()
   const failures: string[] = []
   const read = async (url: URL) => {
@@ -156,7 +157,7 @@ test('every internal link and anchor resolves', async ({ page, request, baseURL 
 })
 
 test('every page links its icons and its picture, and they answer', async ({ page, request, baseURL }) => {
-  const origin = new URL(baseURL!).origin
+  const origin = new URL(present(baseURL)).origin
   await openPage(page, '/')
   const icons = await page.evaluate(() =>
     ['link[rel="icon"]', 'link[rel="apple-touch-icon"]', 'meta[property="og:image"]'].map((selector) => {
@@ -167,8 +168,8 @@ test('every page links its icons and its picture, and they answer', async ({ pag
   for (const address of icons) {
     expect(address).not.toBeNull()
     // The picture's address is the published one; it is served here at the same path.
-    const response = await request.get(origin + new URL(address!, origin).pathname)
-    expect(response.status(), address!).toBe(200)
+    const response = await request.get(origin + new URL(present(address), origin).pathname)
+    expect(response.status(), present(address)).toBe(200)
   }
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', SITE_NAME)
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
@@ -211,7 +212,7 @@ test.describe('list bullets', () => {
         const item = items.nth(i)
         await item.scrollIntoViewIfNeeded()
         const text = item.locator(':scope > .list-body > p')
-        const capital = (await text.innerText()).trim()[0]!
+        const capital = present((await text.innerText()).trim()[0])
         const off = centreBelow(await elementInk(page, item.locator(':scope > .list-mark > .bullet')), await textInk(page, text, capital))
         offs[`${p.route} #${i} ${capital}`] = Math.abs(off)
       }
@@ -223,8 +224,8 @@ test.describe('list bullets', () => {
 })
 
 test('the compared table: a header row, a name for each row, and its caption', async ({ page }) => {
-  const compared = PAGES.find((p) => p.route === '/compared')!
-  const table = compared.sections.flatMap((s) => s.blocks).find((b) => b.kind === 'table')!
+  const compared = present(PAGES.find((p) => p.route === '/compared'))
+  const table = present(compared.sections.flatMap((s) => s.blocks).find((b) => b.kind === 'table'))
   if (table.kind !== 'table') throw new Error('no table')
   await page.setViewportSize({ width: 390, height: 844 })
   await openPage(page, '/compared')
@@ -248,8 +249,8 @@ test('the commits by month: a bar and a figure for each month, and a text table 
   const heights = await page.locator('.chart-bar').evaluateAll((bars) => bars.map((b) => b.getBoundingClientRect().height))
   const busiest = Math.max(...months.map((m) => m.commits))
   months.forEach((m, i) => {
-    const expected = (m.commits / busiest) * heights[months.findIndex((x) => x.commits === busiest)]!
-    expect(heights[i]!, m.month).toBeCloseTo(expected, 0)
+    const expected = (m.commits / busiest) * present(heights[months.findIndex((x) => x.commits === busiest)])
+    expect(present(heights[i]), m.month).toBeCloseTo(expected, 0)
   })
 })
 

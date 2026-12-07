@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { parse } from '@aleph/org'
 import { afterAll, describe, expect, it } from 'vitest'
 import { backlogFacts, countPrompts, gitFacts, mergeLedger, promptRecord, promptsIn, transcriptFolders } from '../scripts/facts.ts'
+import { present } from '@aleph/shared'
 
 const root = mkdtempSync(join(tmpdir(), 'aleph-site-facts-'))
 afterAll(() => rmSync(root, { recursive: true, force: true }))
@@ -70,9 +71,9 @@ describe('the prompt counter', () => {
 
   it('keeps no more of a record than the counter needs', () => {
     const r = promptRecord(user('A long prompt that goes on well past forty characters, with detail.', DAY, { cwd: '/x', sessionId: 's' }))
-    expect(Object.keys(r!).sort()).toEqual(['day', 'head', 'isMeta', 'isSidechain', 'kinds', 'type'])
-    expect(r!.head).toHaveLength(40)
-    expect(r!.day).toBe('2026-10-02')
+    expect(Object.keys(present(r)).sort()).toEqual(['day', 'head', 'isMeta', 'isSidechain', 'kinds', 'type'])
+    expect(present(r).head).toHaveLength(40)
+    expect(present(r).day).toBe('2026-10-02')
   })
 })
 

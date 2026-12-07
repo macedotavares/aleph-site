@@ -16,6 +16,7 @@ import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { centreBelow, elementInk, inkIn, textInk, type Ink } from '../../desktop/e2e/ink.ts'
 import { SEARCH } from '../src/lib/glyphs.ts'
+import { present } from '@aleph/shared'
 
 const DEMOS = ['outline-window', 'clones'] as const
 const DRAWINGS = ['outline-window', 'the-file', 'clones', 'tags-and-properties', 'search-node', 'graph', 'phone'] as const
@@ -51,7 +52,7 @@ async function offText(page: Page, mark: Ink, text: Locator): Promise<number> {
 async function bulletInk(page: Page, svg: Locator): Promise<Ink> {
   const d = await svg.evaluate((el) => el.querySelector('path')?.getAttribute('d') ?? '')
   if (d !== SEARCH) return elementInk(page, svg)
-  const b = (await svg.boundingBox())!
+  const b = present(await svg.boundingBox())
   const ink = await inkIn(page, { x: b.x - 2, y: b.y - 2, width: b.width * (10 / 16) + 2, height: b.height + 4 })
   if (ink === null) throw new Error('the lens draws nothing')
   return ink
@@ -75,7 +76,7 @@ async function onWholePixel(figure: Locator) {
 
 /** A chip's ink: its wash, which differs from the page by less than text does. */
 async function chipInk(page: Page, chip: Locator): Promise<Ink> {
-  const b = (await chip.boundingBox())!
+  const b = present(await chip.boundingBox())
   const ink = await inkIn(page, { x: b.x - 2, y: b.y - 2, width: b.width + 4, height: b.height + 4 }, 12)
   if (ink === null) throw new Error('the chip draws nothing')
   return ink
@@ -256,7 +257,7 @@ test('at a phone’s width each drawing fits, and the page doesn’t scroll side
   await open(page, 'light')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   for (const name of DRAWINGS) {
-    const box = (await drawing(page, name).boundingBox())!
+    const box = present(await drawing(page, name).boundingBox())
     expect(box.x, name).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width, name).toBeLessThanOrEqual(390)
   }
@@ -290,7 +291,7 @@ test.describe('for review', () => {
         await open(page, scheme)
         const figure = drawing(page, name)
         await figure.scrollIntoViewIfNeeded()
-        const box = (await figure.boundingBox())!
+        const box = present(await figure.boundingBox())
         const dir = info.outputPath(`recording-${name}-${scheme}`)
         mkdirSync(dir, { recursive: true })
         const cdp = await page.context().newCDPSession(page)

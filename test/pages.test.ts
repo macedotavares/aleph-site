@@ -10,6 +10,7 @@ import { INSERT_NAMES } from '../src/inserts/names.ts'
 import type { Block, Page, Piece } from '../src/lib/cms-types.ts'
 import { cms, pagesOf, routeParam } from '../src/lib/cms.ts'
 import { FACTS, fillMacros } from '../src/lib/facts.ts'
+import { present } from '@aleph/shared'
 
 function walk(blocks: Block[], visit: (block: Block) => void) {
   for (const block of blocks) {
@@ -23,7 +24,7 @@ const textOf = (pieces: Piece[]) => pieces.map((p) => (p.kind === 'link' ? p.lab
 describe('the CMS’s pages', () => {
   it('has the first at `/` and a route to each, none twice', () => {
     expect(cms.pages.length).toBeGreaterThan(0)
-    expect(cms.pages[0]!.route).toBe('/')
+    expect(present(cms.pages[0]).route).toBe('/')
     const routes = cms.pages.map((p) => p.route)
     expect(new Set(routes).size).toBe(routes.length)
     expect(cms.pages.slice(1).every((p) => /^\/[a-z0-9-]+$/.test(p.route))).toBe(true)
@@ -61,7 +62,7 @@ describe('an empty CMS', () => {
     const pages = pagesOf({ pages: [] })
     expect(pages).toHaveLength(1)
     expect(pages[0]).toMatchObject({ route: '/', title: SITE_NAME, sections: [] })
-    expect(pages[0]!.note).not.toBe('')
+    expect(present(pages[0]).note).not.toBe('')
   })
 
   it('keeps the pages it has', () => {

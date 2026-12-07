@@ -2,6 +2,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
+import { present } from '@aleph/shared'
 
 export const SITE = resolve(import.meta.dirname, '..')
 export const SRC = join(SITE, 'src')
@@ -57,7 +58,7 @@ export function rules(css: string): Rule[] {
       continue
     }
     if (ch === '{') {
-      const rule: Rule = { path: [...stack.at(-1)!.path, buffer.trim().replace(/\s+/g, ' ')], declarations: new Map() }
+      const rule: Rule = { path: [...present(stack.at(-1)).path, buffer.trim().replace(/\s+/g, ' ')], declarations: new Map() }
       buffer = ''
       stack.push(rule)
       out.push(rule)
@@ -65,7 +66,7 @@ export function rules(css: string): Rule[] {
     }
     if (ch === ';' || ch === '}') {
       const match = /^(--[\w-]+)\s*:\s*([\s\S]+)$/.exec(buffer.trim())
-      if (match) stack.at(-1)!.declarations.set(match[1]!, match[2]!.replace(/\s+/g, ' ').trim())
+      if (match) present(stack.at(-1)).declarations.set(present(match[1]), present(match[2]).replace(/\s+/g, ' ').trim())
       buffer = ''
       if (ch === '}') stack.pop()
       continue

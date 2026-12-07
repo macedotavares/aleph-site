@@ -8,10 +8,11 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { centreBelow, elementInk, textInk } from '../../desktop/e2e/ink.ts'
 import { PAGES } from './cms.ts'
+import { present } from '@aleph/shared'
 
 /** A page's path under the site's base, as `pageHref` writes it. */
 const path = (route: string) => (route === '/' ? '' : `${route.slice(1)}/`)
-const INNER = PAGES[4]!
+const INNER = present(PAGES[4])
 
 async function open(page: Page, route: string, colorScheme: 'light' | 'dark' = 'light') {
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
@@ -22,13 +23,13 @@ async function open(page: Page, route: string, colorScheme: 'light' | 'dark' = '
 
 /** How far a mark's ink centre sits from the centre of the capital starting `label`, in CSS px. */
 async function offCapital(page: Page, mark: Locator, label: Locator): Promise<number> {
-  const capital = (await label.innerText()).trim()[0]!
+  const capital = present((await label.innerText()).trim()[0])
   return Math.abs(centreBelow(await elementInk(page, mark), await textInk(page, label, capital)))
 }
 
 for (const p of PAGES) {
   test(`${p.route} loads with nothing from another address`, async ({ page, baseURL }) => {
-    const origin = new URL(baseURL!).origin
+    const origin = new URL(present(baseURL)).origin
     const outside: string[] = []
     page.on('request', (request) => {
       const url = new URL(request.url())
@@ -73,11 +74,11 @@ test('the header stays at the top on its glass as the page scrolls under it', as
   await page.setViewportSize({ width: 1280, height: 900 })
   await open(page, INNER.route)
   const bar = page.locator('.header-bar')
-  const top = (await bar.boundingBox())!.y
+  const top = present(await bar.boundingBox()).y
   expect(top).toBeGreaterThan(0)
   await page.evaluate(() => window.scrollTo(0, 600))
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500)
-  expect((await bar.boundingBox())!.y).toBeCloseTo(top, 0)
+  expect(present(await bar.boundingBox()).y).toBeCloseTo(top, 0)
   const glass = await bar.evaluate((el) => {
     const s = getComputedStyle(el) as CSSStyleDeclaration & { webkitBackdropFilter?: string }
     return { filter: s.backdropFilter || s.webkitBackdropFilter || 'none', background: s.backgroundColor }
@@ -97,10 +98,10 @@ test('the header stays at the top on its glass as the page scrolls under it', as
 test('a link jumps to its heading clear of the header', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await open(page, INNER.route)
-  const slug = INNER.sections.at(-2)!.slug
+  const slug = present(INNER.sections.at(-2)).slug
   await page.goto(`${path(INNER.route)}#${slug}`)
-  const heading = (await page.locator(`h2#${slug}`).boundingBox())!
-  const bar = (await page.locator('.header-bar').boundingBox())!
+  const heading = present(await page.locator(`h2#${slug}`).boundingBox())
+  const bar = present(await page.locator('.header-bar').boundingBox())
   expect(heading.y).toBeGreaterThan(bar.y + bar.height)
 })
 
@@ -148,7 +149,7 @@ test('where the links don’t fit the bar they fold into the menu', async ({ pag
   await expect(page.locator('.nav')).toHaveClass(/is-folded/)
   await expect(page.getByRole('button', { name: 'Pages' })).toBeVisible()
   await expect(page.locator('.nav-panel')).toBeHidden()
-  const bar = (await page.locator('.header-bar').boundingBox())!
+  const bar = present(await page.locator('.header-bar').boundingBox())
   expect(bar.height).toBeLessThan(80)
 })
 
