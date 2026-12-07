@@ -89,7 +89,11 @@ test('the header stays at the top on its glass as the page scrolls under it', as
   expect(glass.background).toMatch(/\/ 0\.\d+\)|rgba\(.*, 0\.\d+\)/)
   // What lies under the bar is the page's, scrolled there.
   const under = await page.evaluate(() => {
-    const b = document.querySelector('.header-bar')!.getBoundingClientRect()
+    const inPage = <T>(v: T | null | undefined): T => {
+      if (v === null || v === undefined) throw new Error('expected a value')
+      return v
+    }
+    const b = inPage(document.querySelector('.header-bar')).getBoundingClientRect()
     return document.elementsFromPoint(b.left + b.width / 2, b.top + b.height / 2).some((el) => el.closest('main') !== null)
   })
   expect(under).toBe(true)

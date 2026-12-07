@@ -121,10 +121,11 @@ test.describe('marks beside text', () => {
 /** Records, every frame from now on, each named row's transform and opacity, into `window.__frames`. */
 async function watchFrames(page: Page, name: string) {
   await page.evaluate((name) => {
+    const inPage = <T,>(v: T | null | undefined): T => { if (v === null || v === undefined) throw new Error('expected a value'); return v }
     const w = window as unknown as { __frames: { transform: string; opacity: string }[]; __watching: boolean }
     w.__frames = []
     w.__watching = true
-    const figure = document.querySelector(`.drawing[data-drawing="${name}"]`)!
+    const figure = inPage(document.querySelector(`.drawing[data-drawing="${name}"]`))
     const step = () => {
       if (!w.__watching) return
       for (const row of figure.querySelectorAll<HTMLElement>('[data-row]')) {

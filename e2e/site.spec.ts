@@ -135,13 +135,17 @@ test('every internal link and anchor resolves', async ({ page, request, baseURL 
   const html = new Map<string, string>()
   const failures: string[] = []
   const read = async (url: URL) => {
+    const inPage = <T>(v: T | null | undefined): T => {
+      if (v === null || v === undefined) throw new Error('expected a value')
+      return v
+    }
     const key = url.origin + url.pathname
     if (!html.has(key)) {
       const response = await request.get(key)
       if (response.status() !== 200) failures.push(`${key}: ${response.status()}`)
       html.set(key, response.status() === 200 ? await response.text() : '')
     }
-    return html.get(key)!
+    return inPage(html.get(key))
   }
   for (const p of PAGES) {
     await openPage(page, p.route)
