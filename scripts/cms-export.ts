@@ -14,7 +14,7 @@
 
 import type { OrgBlock } from '@aleph/org'
 import { parseSolePlacementHeading } from '@aleph/org'
-import { linkPieces, type Emphasis, type LinkPiece } from '@aleph/shared'
+import { linkPieces, present, type Emphasis, type LinkPiece } from '@aleph/shared'
 import type { Block, Cms, Page, Piece, Section } from '../src/lib/cms-types.ts'
 import { uniqueSlugs } from './slug.ts'
 
@@ -75,7 +75,7 @@ function tree(blocks: readonly OrgBlock[]): { homes: Map<string, Heading> } {
   const roots: Heading[] = []
   for (const block of blocks) {
     const heading: Heading = { block, children: [] }
-    while (stack.length > 0 && stack.at(-1)!.block.level >= block.level) stack.pop()
+    while (stack.length > 0 && present(stack.at(-1)).block.level >= block.level) stack.pop()
     ;(stack.at(-1)?.children ?? roots).push(heading)
     stack.push(heading)
     if (block.id !== null && !homes.has(block.id)) homes.set(block.id, heading)
@@ -225,14 +225,15 @@ export function exportCms(blocks: readonly OrgBlock[], cmsId: string, tags: Expo
       return { kind: 'table', header: lines[0] ?? [], rows: lines.slice(1), note: node.note }
     }
     const shown = node.raw.filter((p) => !(p.kind === 'text' && p.text.trim() === ''))
-    if (shown.length === 1 && shown[0]!.kind === 'file') {
-      const path = shown[0]!.path
+    const only = shown.length === 1 ? shown[0] : undefined
+    if (only?.kind === 'file') {
+      const path = only.path
       const image = IMAGE.exec(path)
       if (image === null) {
-        errors.push(`The row "${shown[0]!.label}" names ${path}: the site takes PNG, JPEG and WebP images from assets/.`)
+        errors.push(`The row "${only.label}" names ${path}: the site takes PNG, JPEG and WebP images from assets/.`)
         return null
       }
-      const file = image[1]!
+      const file = present(image[1])
       if (!images.some((i) => i.source === path)) images.push({ source: path, file })
       return { kind: 'image', file, alt: node.note }
     }

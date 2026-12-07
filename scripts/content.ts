@@ -25,6 +25,7 @@ import {
   type PromptLedger,
 } from './facts.ts'
 import { readWorkspace, readZone } from './read-workspace.ts'
+import { present } from '@aleph/shared'
 
 const SITE = resolve(fileURLToPath(new URL('..', import.meta.url)))
 
@@ -168,7 +169,7 @@ export function runContent(o: ContentOptions): number {
   writeFileSync(ledgerPath, json(ledger))
   for (const [file, bytes] of sources) {
     const to = join(media, file)
-    if (!existsSync(to) || !readFileSync(to).equals(bytes)) copyFileSync(join(o.workspace, images.find((i) => i.file === file)!.source), to)
+    if (!existsSync(to) || !readFileSync(to).equals(bytes)) copyFileSync(join(o.workspace, present(images.find((i) => i.file === file)).source), to)
   }
   const gone = readdirSync(media).filter((f) => !f.startsWith('.') && !sources.has(f))
   for (const f of gone) rmSync(join(media, f))

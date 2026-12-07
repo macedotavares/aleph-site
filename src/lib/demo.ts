@@ -1,3 +1,5 @@
+import { present } from '@aleph/shared'
+
 // The drawings' demos (docs/plans/website.md, Part 6; decision 27). A drawing
 // holds still until its Play button is pressed. Pressed, the button stays
 // pressed (`aria-pressed`) while the demo plays, and the drawing ends in its
@@ -116,8 +118,8 @@ export function wireDemos(root: ParentNode): void {
     if (figure.dataset.wired === 'true') continue
     figure.dataset.wired = 'true'
     const kind = figure.dataset.demo as DemoKind
-    const button = figure.querySelector<HTMLButtonElement>('.drawing-play')!
-    const stage = figure.querySelector<HTMLElement>('.drawing-stage')!
+    const button = present(figure.querySelector<HTMLButtonElement>('.drawing-play'))
+    const stage = present(figure.querySelector<HTMLElement>('.drawing-stage'))
     const start = stage.innerHTML
     let run = 0
 

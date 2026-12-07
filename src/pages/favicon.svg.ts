@@ -7,9 +7,10 @@
 
 import type { APIRoute } from 'astro'
 import tokens from '../styles/tokens.css?raw'
+import { present } from '@aleph/shared'
 
 /** Every value `--name` is given in tokens.css, in order of appearance. */
-const values = (name: string): string[] => [...tokens.matchAll(new RegExp(`${name}:\\s*([^;]+);`, 'g'))].map((m) => m[1]!.trim())
+const values = (name: string): string[] => [...tokens.matchAll(new RegExp(`${name}:\\s*([^;]+);`, 'g'))].map((m) => present(m[1]).trim())
 const token = (name: string): string => {
   const found = values(name)[0]
   if (found === undefined) throw new Error(`tokens.css declares no ${name}.`)

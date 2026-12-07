@@ -1,3 +1,5 @@
+import { present } from '@aleph/shared'
+
 // The graph drawing's layout, computed when the site builds (docs/plans/website.md,
 // Part 6): a force layout from a fixed seed, so every build draws the same
 // picture. Nodes push each other apart, a link pulls its two ends together,
@@ -75,8 +77,8 @@ export function layoutGraph(input: GraphInput, options: LayoutOptions): GraphLay
   })
   const degree = input.nodes.map(() => 0)
   for (const [a, b] of links) {
-    degree[a]! += 1
-    degree[b]! += 1
+    degree[a] = (degree[a] ?? 0) + 1
+    degree[b] = (degree[b] ?? 0) + 1
   }
 
   // A force layout settles in one of many shapes. Each try starts from its
@@ -86,11 +88,11 @@ export function layoutGraph(input: GraphInput, options: LayoutOptions): GraphLay
   for (let t = 0; t < (options.tries ?? 24); t++) {
     const { xs, ys } = simulate(input.nodes.length, links, width, height, seeded(seed * 1009 + t), options.iterations ?? 600)
     let length = 0
-    for (const [a, b] of links) length += Math.hypot(xs[a]! - xs[b]!, ys[a]! - ys[b]!)
+    for (const [a, b] of links) length += Math.hypot(present(xs[a]) - present(xs[b]), present(ys[a]) - present(ys[b]))
     const score = crossings(xs, ys, links) * 1e9 + length
     if (best === null || score < best.score) best = { xs, ys, score }
   }
-  const { xs, ys } = best!
+  const { xs, ys } = present(best)
 
   // Fitted to the frame, inside its margin.
   const [minX, maxX] = [Math.min(...xs), Math.max(...xs)]
@@ -101,14 +103,14 @@ export function layoutGraph(input: GraphInput, options: LayoutOptions): GraphLay
 
   const nodes: PlacedNode[] = input.nodes.map((node, i) => ({
     ...node,
-    x: round(fitX(xs[i]!)),
-    y: round(fitY(ys[i]!)),
-    r: round(radiusOf(degree[i]!, node.kind)),
-    degree: degree[i]!,
+    x: round(fitX(present(xs[i]))),
+    y: round(fitY(present(ys[i]))),
+    r: round(radiusOf(present(degree[i]), node.kind)),
+    degree: present(degree[i]),
     label: null,
   }))
   placeLabels(nodes, { width, height, labelSize, labelled: options.labelled ?? (() => true) })
-  return { width, height, nodes, links: links.map(([a, b]) => ({ from: nodes[a]!, to: nodes[b]! })) }
+  return { width, height, nodes, links: links.map(([a, b]) => ({ from: present(nodes[a]), to: present(nodes[b]) })) }
 }
 
 interface Box {
@@ -131,8 +133,8 @@ function simulate(n: number, links: (readonly [number, number])[], width: number
     const dy = new Array<number>(n).fill(0)
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
-        let ex = xs[i]! - xs[j]!
-        let ey = ys[i]! - ys[j]!
+        let ex = present(xs[i]) - present(xs[j])
+        let ey = present(ys[i]) - present(ys[j])
         let d = Math.hypot(ex, ey)
         if (d < 0.01) {
           ex = random() - 0.5
@@ -140,30 +142,30 @@ function simulate(n: number, links: (readonly [number, number])[], width: number
           d = Math.hypot(ex, ey)
         }
         const push = (k * k) / d
-        dx[i]! += (ex / d) * push
-        dy[i]! += (ey / d) * push
-        dx[j]! -= (ex / d) * push
-        dy[j]! -= (ey / d) * push
+        dx[i] = (dx[i] ?? 0) + (ex / d) * push
+        dy[i] = (dy[i] ?? 0) + (ey / d) * push
+        dx[j] = (dx[j] ?? 0) - (ex / d) * push
+        dy[j] = (dy[j] ?? 0) - (ey / d) * push
       }
     }
     for (const [a, b] of links) {
-      const ex = xs[a]! - xs[b]!
-      const ey = ys[a]! - ys[b]!
+      const ex = present(xs[a]) - present(xs[b])
+      const ey = present(ys[a]) - present(ys[b])
       const d = Math.max(Math.hypot(ex, ey), 0.01)
       const pull = (d * d) / k
-      dx[a]! -= (ex / d) * pull
-      dy[a]! -= (ey / d) * pull
-      dx[b]! += (ex / d) * pull
-      dy[b]! += (ey / d) * pull
+      dx[a] = (dx[a] ?? 0) - (ex / d) * pull
+      dy[a] = (dy[a] ?? 0) - (ey / d) * pull
+      dx[b] = (dx[b] ?? 0) + (ex / d) * pull
+      dy[b] = (dy[b] ?? 0) + (ey / d) * pull
     }
     for (let i = 0; i < n; i++) {
       // The pull to the middle, scaled to the frame's sides so the graph fills it.
-      dx[i]! -= ((xs[i]! - width / 2) / width) * k * 1.2
-      dy[i]! -= ((ys[i]! - height / 2) / height) * k * 1.2
-      const d = Math.max(Math.hypot(dx[i]!, dy[i]!), 0.01)
+      dx[i] = (dx[i] ?? 0) - ((present(xs[i]) - width / 2) / width) * k * 1.2
+      dy[i] = (dy[i] ?? 0) - ((present(ys[i]) - height / 2) / height) * k * 1.2
+      const d = Math.max(Math.hypot(present(dx[i]), present(dy[i])), 0.01)
       const move = Math.min(d, heat)
-      xs[i]! += (dx[i]! / d) * move
-      ys[i]! += (dy[i]! / d) * move
+      xs[i] = (xs[i] ?? 0) + (present(dx[i]) / d) * move
+      ys[i] = (ys[i] ?? 0) + (present(dy[i]) / d) * move
     }
     heat = Math.max(heat * 0.99, 0.5)
   }
@@ -172,12 +174,13 @@ function simulate(n: number, links: (readonly [number, number])[], width: number
 
 /** How many pairs of links cross, ends shared left out. */
 export function crossings(xs: number[], ys: number[], links: (readonly [number, number])[]): number {
-  const side = (a: number, b: number, c: number) => Math.sign((xs[b]! - xs[a]!) * (ys[c]! - ys[a]!) - (ys[b]! - ys[a]!) * (xs[c]! - xs[a]!))
+  const side = (a: number, b: number, c: number) =>
+    Math.sign((present(xs[b]) - present(xs[a])) * (present(ys[c]) - present(ys[a])) - (present(ys[b]) - present(ys[a])) * (present(xs[c]) - present(xs[a])))
   let count = 0
   for (let i = 0; i < links.length; i++) {
     for (let j = i + 1; j < links.length; j++) {
-      const [a, b] = links[i]!
-      const [c, d] = links[j]!
+      const [a, b] = present(links[i])
+      const [c, d] = present(links[j])
       if (a === c || a === d || b === c || b === d) continue
       if (side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)) count++
     }

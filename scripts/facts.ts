@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { OrgBlock } from '@aleph/org'
+import { present } from '@aleph/shared'
 
 export interface Facts {
   asOf: string
@@ -74,8 +75,8 @@ export function gitFacts(repo: string, branch = 'main'): GitFacts {
   const months = [...byMonth.keys()].sort()
   const commitsByMonth: GitFacts['commitsByMonth'] = []
   if (months.length > 0) {
-    let [y, m] = months[0]!.split('-').map(Number) as [number, number]
-    const last = months.at(-1)!
+    let [y, m] = present(months[0]).split('-').map(Number) as [number, number]
+    const last = present(months.at(-1))
     for (;;) {
       const month = `${y}-${String(m).padStart(2, '0')}`
       commitsByMonth.push({ month, commits: byMonth.get(month) ?? 0 })
@@ -227,7 +228,7 @@ export function countPrompts(folders: readonly string[]): Map<string, number> {
       for (const line of readFileSync(join(folder, entry.name), 'utf8').split('\n')) {
         if (line === '') continue
         const r = promptRecord(line)
-        if (r !== null && isTypedPrompt(r)) days.set(r.day!, (days.get(r.day!) ?? 0) + 1)
+        if (r !== null && isTypedPrompt(r)) days.set(present(r.day), (days.get(present(r.day)) ?? 0) + 1)
       }
     }
   }
