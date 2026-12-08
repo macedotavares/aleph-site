@@ -76,7 +76,9 @@ test('the header stays at the top on its glass as the page scrolls under it', as
   const bar = page.locator('.header-bar')
   const top = present(await bar.boundingBox()).y
   expect(top).toBeGreaterThan(0)
-  await page.evaluate(() => window.scrollTo(0, 600))
+  await page.evaluate(() => {
+    window.scrollTo(0, 600)
+  })
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500)
   expect(present(await bar.boundingBox()).y).toBeCloseTo(top, 0)
   const glass = await bar.evaluate((el) => {
@@ -211,7 +213,9 @@ for (const scheme of ['light', 'dark'] as const) {
         await open(page, route, scheme)
         await page.screenshot({ path: info.outputPath(`${slug}-${name}-${scheme}.png`), animations: 'disabled' })
         // Scrolled, the page under the glass.
-        await page.evaluate(() => window.scrollTo(0, 900))
+        await page.evaluate(() => {
+          window.scrollTo(0, 900)
+        })
         await page.screenshot({ path: info.outputPath(`${slug}-${name}-${scheme}-scrolled.png`), animations: 'disabled' })
         await page.screenshot({ path: info.outputPath(`${slug}-${name}-${scheme}-full.png`), fullPage: true, animations: 'disabled' })
       }

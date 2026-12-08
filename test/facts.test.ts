@@ -11,7 +11,7 @@ import { backlogFacts, countPrompts, gitFacts, mergeLedger, promptRecord, prompt
 import { present } from '@aleph/shared'
 
 const root = mkdtempSync(join(tmpdir(), 'aleph-site-facts-'))
-afterAll(() => rmSync(root, { recursive: true, force: true }))
+afterAll(() => { rmSync(root, { recursive: true, force: true }) })
 
 const user = (content: unknown, at: string, more: Record<string, unknown> = {}) =>
   JSON.stringify({ type: 'user', timestamp: at, message: { role: 'user', content }, ...more })
