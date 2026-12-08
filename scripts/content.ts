@@ -73,7 +73,7 @@ function today(now: Date, zone: string): string {
 
 /** One export. Returns the exit code: 0 when written, 1 when something stops it (and nothing is written). */
 export function runContent(o: ContentOptions): number {
-  const log = o.log ?? ((line: string) => console.log(line))
+  const log = o.log ?? ((line: string) => { console.log(line) })
   const insertNames = o.insertNames ?? INSERT_NAMES
   if (inside(o.workspace, o.out)) {
     log(`The content folder (${o.out}) is inside the workspace. The export writes nothing there.`)
@@ -182,7 +182,7 @@ export function runContent(o: ContentOptions): number {
       b.children.forEach(count)
     }
   }
-  cms.pages.forEach((p) => p.sections.forEach((s) => s.blocks.forEach(count)))
+  cms.pages.forEach((p) => { p.sections.forEach((s) => { s.blocks.forEach(count) }) })
   if (cms.pages.length === 0) log('CMS has no pages yet.')
   else {
     log('Pages:')
