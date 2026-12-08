@@ -1,7 +1,7 @@
 import type { Glyph } from './glyphs.ts'
 
 /** A field of a drawn row, as the app's property table shows it: its name and its values. */
-export interface FieldData {
+interface FieldData {
   name: string
   glyph: Extract<Glyph, 'field-free' | 'field-number'>
   values: string[]
