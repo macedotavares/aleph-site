@@ -24,6 +24,7 @@ export function readZone(folder: string): string {
     const settings = JSON.parse(readFileSync(join(folder, '.aleph/settings.json'), 'utf8')) as { timeZone?: unknown }
     return typeof settings.timeZone === 'string' && settings.timeZone !== '' ? settings.timeZone : 'UTC'
   } catch {
+    // why: no settings file, or one that isn't JSON, names no zone; UTC stands, as documented above.
     return 'UTC'
   }
 }

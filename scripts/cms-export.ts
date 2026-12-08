@@ -177,10 +177,10 @@ export function exportCms(blocks: readonly OrgBlock[], cmsId: string, tags: Expo
   const within = (ancestors: ReadonlySet<string>, node: Node): ReadonlySet<string> =>
     node.id === null ? ancestors : new Set([...ancestors, node.id])
 
-  function each(headings: readonly Heading[], ancestors: ReadonlySet<string>, use: (node: Node) => void) {
+  function each(headings: readonly Heading[], ancestors: ReadonlySet<string>, visit: (node: Node) => void) {
     for (const h of headings) {
       const node = resolve(h, ancestors)
-      if (node !== null) use(node)
+      if (node !== null) visit(node)
     }
   }
 

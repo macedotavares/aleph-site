@@ -222,7 +222,7 @@ function main(argv: readonly string[]): void {
       try {
         runContent(options)
       } catch (e) {
-        console.log(`The export failed: ${(e as Error).message}`)
+        console.error(`The export failed: ${(e as Error).message}`)
       }
     }, 500)
   })
