@@ -56,8 +56,8 @@ describe('the shared part', () => {
     for (const block of ['dark', 'reducedTransparency', 'hidpi', 'reducedMotion'] as const) {
       const theirs = declarations(app, block)
       const site = declarations(shared, block)
-      for (const name of root.keys()) {
-        if (theirs.has(name)) expect(site.get(name), `${name} in the ${block} block`).toBe(theirs.get(name))
+      for (const name of [...root.keys()].filter((n) => theirs.has(n))) {
+        expect(site.get(name), `${name} in the ${block} block`).toBe(theirs.get(name))
       }
     }
   })

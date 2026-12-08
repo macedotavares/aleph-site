@@ -43,11 +43,13 @@ describe('the CMS’s pages', () => {
   })
 
   it('states only numbers the facts hold', () => {
+    const texts: string[] = []
     for (const page of cms.pages) {
       walk(blocksOf(page), (b) => {
-        if (b.kind === 'row') expect(() => fillMacros(textOf(b.pieces), FACTS)).not.toThrow()
+        if (b.kind === 'row') texts.push(textOf(b.pieces))
       })
     }
+    for (const text of texts) expect(() => fillMacros(text, FACTS)).not.toThrow()
   })
 })
 
