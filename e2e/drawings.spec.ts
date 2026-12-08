@@ -40,7 +40,7 @@ async function offText(page: Page, mark: Ink, text: Locator): Promise<number> {
     copy.querySelectorAll('.tag-slot').forEach((chip) => chip.remove())
     return copy.textContent ?? ''
   })
-  const capital = [...words].find((ch) => FLAT.test(ch))
+  const capital = Array.from(words).find((ch) => FLAT.test(ch))
   if (capital === undefined) throw new Error(`no flat capital in "${words}"`)
   return centreBelow(mark, await textInk(page, text, capital))
 }
