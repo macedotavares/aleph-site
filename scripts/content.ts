@@ -100,7 +100,7 @@ export function runContent(o: ContentOptions): number {
     }
     const bytes = readFileSync(path)
     if (imageKind(bytes) !== extKind(image.file)) {
-      errors.push(`The image ${image.source} isn't the ${extKind(image.file)?.toUpperCase()} its name says.`)
+      errors.push(`The image ${image.source} isn't the ${String(extKind(image.file)?.toUpperCase())} its name says.`)
       continue
     }
     sources.set(image.file, bytes)
