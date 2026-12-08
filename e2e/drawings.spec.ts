@@ -122,7 +122,7 @@ test.describe('marks beside text', () => {
 async function watchFrames(page: Page, name: string) {
   await page.evaluate((name) => {
     const inPage = <T,>(v: T | null | undefined): T => { if (v === null || v === undefined) throw new Error('expected a value'); return v }
-    const w = window as unknown as { __frames: { transform: string; opacity: string }[]; __watching: boolean }
+    const w = window as unknown as { __frames: Array<{ transform: string; opacity: string }>; __watching: boolean }
     w.__frames = []
     w.__watching = true
     const figure = inPage(document.querySelector(`.drawing[data-drawing="${name}"]`))
@@ -140,7 +140,7 @@ async function watchFrames(page: Page, name: string) {
 
 async function framesSeen(page: Page) {
   return page.evaluate(() => {
-    const w = window as unknown as { __frames: { transform: string; opacity: string }[]; __watching: boolean }
+    const w = window as unknown as { __frames: Array<{ transform: string; opacity: string }>; __watching: boolean }
     w.__watching = false
     return w.__frames
   })
@@ -296,7 +296,7 @@ test.describe('for review', () => {
         const dir = info.outputPath(`recording-${name}-${scheme}`)
         mkdirSync(dir, { recursive: true })
         const cdp = await page.context().newCDPSession(page)
-        const frames: { file: string; at: number }[] = []
+        const frames: Array<{ file: string; at: number }> = []
         cdp.on('Page.screencastFrame', (frame) => {
           const file = `frame-${String(frames.length).padStart(4, '0')}.png`
           writeFileSync(join(dir, file), Buffer.from(frame.data, 'base64'))

@@ -17,7 +17,7 @@ export interface GraphNode {
 
 export interface GraphInput {
   nodes: GraphNode[]
-  links: [string, string][]
+  links: Array<[string, string]>
 }
 
 export interface PlacedNode extends GraphNode {
@@ -33,7 +33,7 @@ export interface GraphLayout {
   width: number
   height: number
   nodes: PlacedNode[]
-  links: { from: PlacedNode; to: PlacedNode }[]
+  links: Array<{ from: PlacedNode; to: PlacedNode }>
 }
 
 export interface LayoutOptions {
@@ -123,7 +123,7 @@ interface Box {
 const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
 /** Fruchterman and Reingold's forces in the frame's own shape, cooling as they go. */
-function simulate(n: number, links: (readonly [number, number])[], width: number, height: number, random: () => number, iterations: number) {
+function simulate(n: number, links: Array<readonly [number, number]>, width: number, height: number, random: () => number, iterations: number) {
   const k = Math.sqrt((width * height) / n) * 0.62
   const xs = Array.from({ length: n }, () => width / 2 + (random() - 0.5) * width * 0.6)
   const ys = Array.from({ length: n }, () => height / 2 + (random() - 0.5) * height * 0.6)
@@ -173,7 +173,7 @@ function simulate(n: number, links: (readonly [number, number])[], width: number
 }
 
 /** How many pairs of links cross, ends shared left out. */
-export function crossings(xs: number[], ys: number[], links: (readonly [number, number])[]): number {
+export function crossings(xs: number[], ys: number[], links: Array<readonly [number, number]>): number {
   const side = (a: number, b: number, c: number) =>
     Math.sign((present(xs[b]) - present(xs[a])) * (present(ys[c]) - present(ys[a])) - (present(ys[b]) - present(ys[a])) * (present(xs[c]) - present(xs[a])))
   let count = 0

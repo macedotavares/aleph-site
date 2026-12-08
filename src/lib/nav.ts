@@ -13,7 +13,7 @@ export interface NavItem {
  * the product's name, which the mark beside the pages says already), and
  * `current` marked.
  */
-export function navFor(pages: readonly { title: string; route: string }[], current: string): NavItem[] {
+export function navFor(pages: ReadonlyArray<{ title: string; route: string }>, current: string): NavItem[] {
   return pages.map((page, i) => ({
     title: i === 0 ? strings.navHome : page.title,
     href: pageHref(page.route),
