@@ -175,6 +175,7 @@ export function promptRecord(line: string): PromptRecord | null {
   try {
     raw = JSON.parse(line)
   } catch {
+    // why: a line that isn't JSON isn't a record, which the null says.
     return null
   }
   if (typeof raw !== 'object' || raw === null) return null
