@@ -206,7 +206,7 @@ test.describe('list bullets', () => {
       const flags = await items.evaluateAll((lis) =>
         lis.map((li) => {
           const text = li.querySelector(':scope > .list-body > p')
-          return text?.firstChild?.nodeType === Node.TEXT_NODE && /^[ABDEFHIKLMNPRTVWXYZ]/.test(text.textContent ?? '')
+          return text?.firstChild?.nodeType === Node.TEXT_NODE && /^[ABDEFHIKLMNPRTVWXYZ]/.test(text.textContent)
         }),
       )
       flags.forEach((ok, i) => ok && starting.push(i))

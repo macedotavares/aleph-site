@@ -38,7 +38,7 @@ async function offText(page: Page, mark: Ink, text: Locator): Promise<number> {
     // The row's own words, without a chip's.
     const copy = el.cloneNode(true) as HTMLElement
     copy.querySelectorAll('.tag-slot').forEach((chip) => { chip.remove() })
-    return copy.textContent ?? ''
+    return copy.textContent
   })
   const capital = Array.from(words).find((ch) => FLAT.test(ch))
   if (capital === undefined) throw new Error(`no flat capital in "${words}"`)
