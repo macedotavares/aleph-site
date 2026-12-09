@@ -230,7 +230,6 @@ test.describe('list bullets', () => {
 test('the compared table: a header row, a name for each row, and its caption', async ({ page }) => {
   const compared = present(PAGES.find((p) => p.route === '/compared'))
   const table = present(compared.sections.flatMap((s) => s.blocks).find((b) => b.kind === 'table'))
-  if (table.kind !== 'table') throw new Error('no table')
   await page.setViewportSize({ width: 390, height: 844 })
   await openPage(page, '/compared')
   await expect(page.locator('.table thead th[scope="col"]')).toHaveCount(table.header.filter((cell) => cell.length > 0).length)

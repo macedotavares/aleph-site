@@ -228,4 +228,4 @@ function main(argv: readonly string[]): void {
   })
 }
 
-if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main(process.argv.slice(2))
+if ((process.argv[1] as string | undefined) !== undefined && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main(process.argv.slice(2))

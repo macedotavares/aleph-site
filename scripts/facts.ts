@@ -187,7 +187,7 @@ export function promptRecord(line: string): PromptRecord | null {
     kinds = ['string']
     text = content
   } else if (Array.isArray(content)) {
-    for (const part of content as Array<{ type?: unknown; text?: unknown }>) {
+    for (const part of content as Array<{ type?: unknown; text?: unknown } | null | undefined>) {
       kinds.push(typeof part?.type === 'string' ? part.type : 'unknown')
       if (text === '' && part?.type === 'text' && typeof part.text === 'string') text = part.text
     }
