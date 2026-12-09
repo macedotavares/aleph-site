@@ -62,7 +62,7 @@ describe('the export reads the workspace only', () => {
     expect(readdirSync(join(out, 'media'))).toEqual(['pic.png'])
     expect(readFileSync(join(out, 'media/pic.png'))).toEqual(readFileSync(join(FIXTURE, 'assets/pic.png')))
     expect(readFileSync(join(out, 'cms.json'), 'utf8').endsWith('}\n')).toBe(true)
-    expect(JSON.parse(readFileSync(join(out, 'facts.json'), 'utf8')).asOf).toBe('2026-11-21')
+    expect((JSON.parse(readFileSync(join(out, 'facts.json'), 'utf8')) as { asOf: string }).asOf).toBe('2026-11-21')
     expect(JSON.parse(readFileSync(join(out, 'prompts.json'), 'utf8'))).toEqual({ days: {} })
   })
 
