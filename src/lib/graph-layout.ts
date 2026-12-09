@@ -20,7 +20,7 @@ export interface GraphInput {
   links: Array<[string, string]>
 }
 
-export interface PlacedNode extends GraphNode {
+interface PlacedNode extends GraphNode {
   x: number
   y: number
   r: number
@@ -64,7 +64,7 @@ export function seeded(seed: number): () => number {
 }
 
 /** A node's radius: a disc grows with its links, as the app's graph sizes them. */
-export const radiusOf = (degree: number, kind: GraphNode['kind']): number => (kind === 'tag' ? 7 : 3.5) + Math.sqrt(degree) * 1.6
+const radiusOf = (degree: number, kind: GraphNode['kind']): number => (kind === 'tag' ? 7 : 3.5) + Math.sqrt(degree) * 1.6
 
 export function layoutGraph(input: GraphInput, options: LayoutOptions): GraphLayout {
   const { width, height, seed, margin, labelSize } = options
@@ -173,7 +173,7 @@ function simulate(n: number, links: Array<readonly [number, number]>, width: num
 }
 
 /** How many pairs of links cross, ends shared left out. */
-export function crossings(xs: number[], ys: number[], links: Array<readonly [number, number]>): number {
+function crossings(xs: number[], ys: number[], links: Array<readonly [number, number]>): number {
   const side = (a: number, b: number, c: number) =>
     Math.sign((present(xs[b]) - present(xs[a])) * (present(ys[c]) - present(ys[a])) - (present(ys[b]) - present(ys[a])) * (present(xs[c]) - present(xs[a])))
   let count = 0
