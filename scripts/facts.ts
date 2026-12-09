@@ -63,15 +63,8 @@ export type GitFacts = Pick<
   'commits' | 'firstCommit' | 'activeDays' | 'fixCommits' | 'featCommits' | 'perfCommits' | 'plans' | 'unitTestFiles' | 'e2eSpecs' | 'codeLines' | 'testLines' | 'commitsByMonth'
 >
 
-/** The numbers git gives, for the branch `main`, and the tracked files of the checkout at `repo`. */
-export function gitFacts(repo: string, branch = 'main'): GitFacts {
-  const commits = Number(git(repo, ['rev-list', '--count', branch]).trim())
-  const dates = git(repo, ['log', '--format=%as', branch]).split('\n').filter((d) => d !== '')
-  const subjects = git(repo, ['log', '--format=%s', branch]).split('\n')
-  const count = (type: string) => subjects.filter((s) => COMMIT_TYPE(type).test(s)).length
-
-  const byMonth = new Map<string, number>()
-  for (const d of dates) byMonth.set(d.slice(0, 7), (byMonth.get(d.slice(0, 7)) ?? 0) + 1)
+/** Commits per month, every month from the first to the last, none left out. */
+function monthSeries(byMonth: ReadonlyMap<string, number>): GitFacts['commitsByMonth'] {
   const months = [...byMonth.keys()].sort()
   const commitsByMonth: GitFacts['commitsByMonth'] = []
   if (months.length > 0) {
@@ -87,10 +80,11 @@ export function gitFacts(repo: string, branch = 'main'): GitFacts {
       } else m++
     }
   }
+  return commitsByMonth
+}
 
-  const tracked = git(repo, ['ls-files', '-z']).split('\0').filter((p) => p !== '')
-  const plansDir = join(repo, 'docs/plans')
-  const plans = existsSync(plansDir) ? readdirSync(plansDir).filter((n) => !n.startsWith('.')).length : 0
+/** The lines of the tracked TypeScript files under `packages`, tests and code apart. */
+function lineCounts(repo: string, tracked: readonly string[]): { codeLines: number; testLines: number } {
   let codeLines = 0
   let testLines = 0
   for (const path of tracked) {
@@ -101,6 +95,24 @@ export function gitFacts(repo: string, branch = 'main'): GitFacts {
     if (isTest(path)) testLines += lines
     else codeLines += lines
   }
+  return { codeLines, testLines }
+}
+
+/** The numbers git gives, for the branch `main`, and the tracked files of the checkout at `repo`. */
+export function gitFacts(repo: string, branch = 'main'): GitFacts {
+  const commits = Number(git(repo, ['rev-list', '--count', branch]).trim())
+  const dates = git(repo, ['log', '--format=%as', branch]).split('\n').filter((d) => d !== '')
+  const subjects = git(repo, ['log', '--format=%s', branch]).split('\n')
+  const count = (type: string) => subjects.filter((s) => COMMIT_TYPE(type).test(s)).length
+
+  const byMonth = new Map<string, number>()
+  for (const d of dates) byMonth.set(d.slice(0, 7), (byMonth.get(d.slice(0, 7)) ?? 0) + 1)
+  const commitsByMonth = monthSeries(byMonth)
+
+  const tracked = git(repo, ['ls-files', '-z']).split('\0').filter((p) => p !== '')
+  const plansDir = join(repo, 'docs/plans')
+  const plans = existsSync(plansDir) ? readdirSync(plansDir).filter((n) => !n.startsWith('.')).length : 0
+  const { codeLines, testLines } = lineCounts(repo, tracked)
 
   return {
     commits,
@@ -169,6 +181,22 @@ const NOT_TYPED = [
   'This session is being continued',
 ]
 
+/** The part kinds of a message's content and the first text in it. */
+function contentOf(content: unknown): { kinds: string[]; text: string } {
+  const kinds: string[] = []
+  let text = ''
+  if (typeof content === 'string') {
+    kinds.push('string')
+    text = content
+  } else if (Array.isArray(content)) {
+    for (const part of content as Array<{ type?: unknown; text?: unknown } | null | undefined>) {
+      kinds.push(typeof part?.type === 'string' ? part.type : 'unknown')
+      if (text === '' && part?.type === 'text' && typeof part.text === 'string') text = part.text
+    }
+  }
+  return { kinds, text }
+}
+
 /** A transcript line as the little the counter keeps, or null when it isn't a record. */
 export function promptRecord(line: string): PromptRecord | null {
   let raw: unknown
@@ -181,17 +209,7 @@ export function promptRecord(line: string): PromptRecord | null {
   if (typeof raw !== 'object' || raw === null) return null
   const r = raw as { type?: unknown; isSidechain?: unknown; isMeta?: unknown; timestamp?: unknown; message?: { content?: unknown } }
   const content = r.message?.content
-  let kinds: string[] = []
-  let text = ''
-  if (typeof content === 'string') {
-    kinds = ['string']
-    text = content
-  } else if (Array.isArray(content)) {
-    for (const part of content as Array<{ type?: unknown; text?: unknown } | null | undefined>) {
-      kinds.push(typeof part?.type === 'string' ? part.type : 'unknown')
-      if (text === '' && part?.type === 'text' && typeof part.text === 'string') text = part.text
-    }
-  }
+  const { kinds, text } = contentOf(content)
   const stamp = typeof r.timestamp === 'string' ? new Date(r.timestamp) : null
   return {
     type: r.type,
@@ -225,15 +243,18 @@ export function countPrompts(folders: readonly string[]): Map<string, number> {
   const days = new Map<string, number>()
   for (const folder of folders) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.endsWith('.jsonl')) continue
-      for (const line of readFileSync(join(folder, entry.name), 'utf8').split('\n')) {
-        if (line === '') continue
-        const r = promptRecord(line)
-        if (r !== null && isTypedPrompt(r)) days.set(present(r.day), (days.get(present(r.day)) ?? 0) + 1)
-      }
+      if (entry.isFile() && entry.name.endsWith('.jsonl')) countFile(join(folder, entry.name), days)
     }
   }
   return days
+}
+
+function countFile(file: string, days: Map<string, number>): void {
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (line === '') continue
+    const r = promptRecord(line)
+    if (r !== null && isTypedPrompt(r)) days.set(present(r.day), (days.get(present(r.day)) ?? 0) + 1)
+  }
 }
 
 /** The ledger with today's counts: each day the larger count, days before `from` left out, days in order. */
