@@ -1,7 +1,8 @@
 // The numbers the site states, each from one source by a stated method
 // (docs/plans/website.md, The facts, decisions 29 and 30). Of the workspace
-// it counts headings; of Claude Code's transcripts it keeps counts by day.
-// No text of either leaves this file.
+// it counts headings; of the backlog's issues, their labels, states and
+// answers; of Claude Code's transcripts it keeps counts by day. No text of
+// any leaves this file.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -136,22 +137,129 @@ const ITEM_TAGS = ['bug', 'improvement', 'feature', 'question', 'chore'] as cons
 
 export type BacklogFacts = Pick<Facts, 'itemsFiled' | 'bugsFixed' | 'improvementsShipped' | 'featuresShipped' | 'answers'>
 
-/** The backlog's counts, from the workspace's parsed headings: each node once, by its id. */
-export function backlogFacts(blocks: readonly OrgBlock[]): BacklogFacts {
+/** An issue of the backlog's repository (since 2026-12-02), with what the counts read: its comments' bodies joined in. */
+export interface BacklogIssue {
+  number: number
+  state: string
+  /** GitHub's `state_reason`: `not_planned` for an item dropped. */
+  stateReason: string | null
+  labels: string[]
+  body: string
+  comments: string[]
+}
+
+/** The workspace id an imported issue names ("Moved from the workspace on <date>: aleph://id/<uuid>"), or null. */
+export function movedFrom(body: string): string | null {
+  const ids = [...body.matchAll(/Moved from the workspace on [^:\n]*: aleph:\/\/id\/([0-9a-f-]{36})/gi)]
+  return ids.at(-1)?.[1]?.toLowerCase() ?? null
+}
+
+/** The lines of a body that hold an answer: `Your answer, <date>:`, bold in the rows an imported item keeps. */
+const answersInBody = (body: string) => body.split('\n').filter((line) => /^\s*(\*\*)?Your answer\b/.test(line)).length
+
+/**
+ * Whether a comment is an answer (docs/backlog.md, An item): one labelled `Your answer`, or one that starts with none
+ * of the labels, which the user writes on GitHub.
+ */
+function isAnswer(comment: string): boolean {
+  const start = comment.trimStart().replace(/^\*\*/, '')
+  return start.startsWith('Your answer') || !/^(Claude\b|Status:)/.test(start)
+}
+
+/** What a backlog item adds when it ships, by its type. */
+function ship(out: BacklogFacts, tags: readonly string[]): void {
+  if (tags.includes('bug')) out.bugsFixed++
+  if (tags.includes('improvement')) out.improvementsShipped++
+  if (tags.includes('feature')) out.featuresShipped++
+}
+
+/** The workspace's items, each node once by its id, into `out`; returns them by id, each with whether it is done. */
+function countWorkspace(blocks: readonly OrgBlock[], out: BacklogFacts): Map<string, boolean> {
   const seen = new Set<string>()
-  const out: BacklogFacts = { itemsFiled: 0, bugsFixed: 0, improvementsShipped: 0, featuresShipped: 0, answers: 0 }
+  const items = new Map<string, boolean>()
   for (const b of blocks) {
     if (b.id === null || seen.has(b.id)) continue
     seen.add(b.id)
     if (b.content.startsWith('Your answer')) out.answers++
     if (!ITEM_TAGS.some((t) => b.tags.includes(t))) continue
     out.itemsFiled++
-    if (b.task !== 'done') continue
-    if (b.tags.includes('bug')) out.bugsFixed++
-    if (b.tags.includes('improvement')) out.improvementsShipped++
-    if (b.tags.includes('feature')) out.featuresShipped++
+    items.set(b.id.toLowerCase(), b.task === 'done')
+    if (b.task === 'done') ship(out, b.tags)
+  }
+  return items
+}
+
+/**
+ * The backlog's counts: the workspace's parsed headings, then the backlog's issues. An issue that names a workspace
+ * item the workspace still holds counts as that item: filed once, its answers there counted there, shipped when
+ * either closed it.
+ */
+export function backlogFacts(blocks: readonly OrgBlock[], issues: readonly BacklogIssue[] = []): BacklogFacts {
+  const out: BacklogFacts = { itemsFiled: 0, bugsFixed: 0, improvementsShipped: 0, featuresShipped: 0, answers: 0 }
+  const items = countWorkspace(blocks, out)
+  for (const issue of issues) {
+    if (!ITEM_TAGS.some((t) => issue.labels.includes(t))) continue
+    const id = movedFrom(issue.body)
+    const done = id === null ? undefined : items.get(id)
+    if (done === undefined) {
+      out.itemsFiled++
+      out.answers += answersInBody(issue.body)
+    }
+    if (issue.state === 'closed' && issue.stateReason !== 'not_planned' && done !== true) ship(out, issue.labels)
+    out.answers += issue.comments.filter(isAnswer).length
   }
   return out
+}
+
+/** An issue as GitHub's REST API gives it, as far as the counts read it. */
+interface ApiIssue {
+  number: number
+  state: string
+  state_reason?: string | null
+  labels: Array<string | { name: string }>
+  body: string | null
+  pull_request?: unknown
+}
+
+/** A comment as GitHub's REST API gives it. */
+interface ApiComment {
+  issue_url: string
+  body: string | null
+}
+
+/** One page of a `gh api` listing. */
+type ApiPage = (path: string) => unknown[]
+
+const ghApi: ApiPage = (path) => JSON.parse(execFileSync('gh', ['api', path], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })) as unknown[]
+
+/** Every entry of a listing, a page of 100 at a time, to the first short page. */
+function everyPage<T>(api: ApiPage, path: string): T[] {
+  const all: T[] = []
+  for (let page = 1; ; page++) {
+    const got = api(`${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`) as T[]
+    all.push(...got)
+    if (got.length < 100) return all
+  }
+}
+
+/** The backlog's issues, open and closed, with their comments, through `gh api` (`repository` as `owner/name`). */
+export function readBacklogIssues(repository: string, api: ApiPage = ghApi): BacklogIssue[] {
+  const comments = new Map<number, string[]>()
+  for (const c of everyPage<ApiComment>(api, `repos/${repository}/issues/comments`)) {
+    const n = Number(/\/issues\/(\d+)$/.exec(c.issue_url)?.[1])
+    if (!Number.isInteger(n)) continue
+    comments.set(n, [...(comments.get(n) ?? []), c.body ?? ''])
+  }
+  return everyPage<ApiIssue>(api, `repos/${repository}/issues?state=all`)
+    .filter((i) => i.pull_request === undefined)
+    .map((i) => ({
+      number: i.number,
+      state: i.state,
+      stateReason: i.state_reason ?? null,
+      labels: i.labels.map((l) => (typeof l === 'string' ? l : l.name)),
+      body: i.body ?? '',
+      comments: comments.get(i.number) ?? [],
+    }))
 }
 
 // --- prompts -----------------------------------------------------------------------

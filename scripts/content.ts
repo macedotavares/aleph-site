@@ -1,6 +1,7 @@
 // `pnpm --filter @aleph/site content [--workspace <folder>] [--watch]`
 // (docs/plans/website.md, Part 2, decision 12): reads the workspace, read
-// only, and writes the site's content to `packages/site/content/`:
+// only, and the backlog's issues through `gh api`, and writes the site's
+// content to `packages/site/content/`:
 // `cms.json`, `facts.json`, `prompts.json` and `media/`. What it writes is
 // committed, so what leaves the workspace is a diff read before each push.
 // It writes nothing anywhere else.
@@ -8,7 +9,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { CMS_NODE_ID, defaultWorkspace, PROMPTS_COUNTED_FROM, TAGS } from '../site.config.ts'
+import { BACKLOG_REPO, CMS_NODE_ID, defaultWorkspace, PROMPTS_COUNTED_FROM, TAGS } from '../site.config.ts'
 import type { Cms } from '../src/lib/cms-types.ts'
 import { INSERT_NAMES } from '../src/inserts/names.ts'
 import { exportCms } from './cms-export.ts'
@@ -19,8 +20,11 @@ import {
   mainCheckout,
   mergeLedger,
   promptsIn,
+  readBacklogIssues,
   repoRoot,
   transcriptFolders,
+  type BacklogFacts,
+  type BacklogIssue,
   type Facts,
   type PromptLedger,
 } from './facts.ts'
@@ -40,6 +44,8 @@ export interface ContentOptions {
   transcripts?: readonly string[]
   /** The names the site draws (`src/inserts/names.ts`). */
   insertNames?: readonly string[]
+  /** The backlog's issues; by default read through `gh api`, once for a watch. */
+  issues?: () => readonly BacklogIssue[]
   now?: Date
   log?: (line: string) => void
 }
@@ -131,7 +137,17 @@ export function runContent(o: ContentOptions): number {
     ledger = mergeLedger(before, countPrompts(folders), PROMPTS_COUNTED_FROM)
   }
   const fromGit = gitFacts(o.repo)
-  const backlog = backlogFacts(blocks)
+  const factsPath = join(o.out, 'facts.json')
+  let backlog: BacklogFacts
+  try {
+    backlog = backlogFacts(blocks, (o.issues ?? (() => readBacklogIssues(BACKLOG_REPO)))())
+  } catch (e) {
+    // why: offline, or gh signed out, the export still runs, and the counts never fall for it.
+    const last = existsSync(factsPath) ? (JSON.parse(readFileSync(factsPath, 'utf8')) as Facts) : null
+    backlog = last ?? backlogFacts(blocks)
+    const reason = (e as Error).message.split('\n')[0] ?? ''
+    warnings.push(`The backlog's issues couldn't be read (${reason}). ${last === null ? 'Its counts are the workspace\'s alone.' : 'Its counts stay as the last export wrote them.'}`)
+  }
   const facts: Facts = {
     asOf: today(o.now ?? new Date(), zone),
     commits: fromGit.commits,
@@ -165,7 +181,7 @@ export function runContent(o: ContentOptions): number {
   const media = join(o.out, 'media')
   mkdirSync(media, { recursive: true })
   writeFileSync(cmsPath, json(cms))
-  writeFileSync(join(o.out, 'facts.json'), json(facts))
+  writeFileSync(factsPath, json(facts))
   writeFileSync(ledgerPath, json(ledger))
   for (const [file, bytes] of sources) {
     const to = join(media, file)
@@ -209,7 +225,9 @@ function main(argv: readonly string[]): void {
     console.log(`No workspace at ${workspace}: a workspace folder holds home.org.`)
     process.exit(1)
   }
-  const options: ContentOptions = { workspace, out: join(SITE, 'content'), repo: repoRoot(SITE) }
+  // Read once: a watch's every run counts the same issues.
+  let issues: readonly BacklogIssue[] | null = null
+  const options: ContentOptions = { workspace, out: join(SITE, 'content'), repo: repoRoot(SITE), issues: () => (issues ??= readBacklogIssues(BACKLOG_REPO)) }
   const code = runContent(options)
   if (!argv.includes('--watch')) process.exit(code)
 

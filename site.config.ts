@@ -23,6 +23,9 @@ export const BASE_PATH = '/aleph'
 
 export const REPO_URL = 'https://github.com/macedotavares/aleph'
 
+/** The backlog's repository, whose issues the facts count beside the workspace's items (`owner/name`). */
+export const BACKLOG_REPO = 'macedotavares/aleph-backlog'
+
 /** The first day the kept transcripts cover without gaps (decision 30). */
 export const PROMPTS_COUNTED_FROM = '2026-10-01'
 

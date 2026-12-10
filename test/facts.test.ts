@@ -2,12 +2,12 @@
 // and 30): the prompt counter, its ledger, the backlog's counts and git's.
 
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parse } from '@aleph/org'
 import { afterAll, describe, expect, it } from 'vitest'
-import { backlogFacts, countPrompts, gitFacts, mergeLedger, promptRecord, promptsIn, transcriptFolders } from '../scripts/facts.ts'
+import { backlogFacts, countPrompts, gitFacts, mergeLedger, movedFrom, promptRecord, promptsIn, readBacklogIssues, transcriptFolders } from '../scripts/facts.ts'
 import { present } from '@aleph/shared'
 
 const root = mkdtempSync(join(tmpdir(), 'aleph-site-facts-'))
@@ -144,6 +144,38 @@ describe('the backlog counts', () => {
 
   it('counts each item once, by its tags and its state', () => {
     expect(backlogFacts(parse(text, 'UTC'))).toEqual({ itemsFiled: 6, bugsFixed: 1, improvementsShipped: 1, featuresShipped: 1, answers: 2 })
+  })
+  // The backlog's issues (backlog #179), from a fixture of GitHub's JSON, served a page at a time: a first page full
+  // of issues with no type, so the reader reads on to the second.
+  const api = JSON.parse(readFileSync(new URL('./fixture-backlog.json', import.meta.url), 'utf8')) as { issues: unknown[]; comments: unknown[] }
+  const filler = Array.from({ length: 100 }, (_, i) => ({ number: 100 + i, state: 'open', labels: [], body: null }))
+  const asked: string[] = []
+  const github = (path: string): unknown[] => {
+    asked.push(path)
+    const page = Number(/[?&]page=(\d+)/.exec(path)?.[1])
+    if (path.includes('/issues/comments')) return page === 1 ? api.comments : []
+    return page === 1 ? filler : page === 2 ? api.issues : []
+  }
+
+  it('reads every issue and its comments, open and closed, page by page, leaving pull requests out', () => {
+    const issues = readBacklogIssues('owner/backlog', github)
+    expect(issues).toHaveLength(106)
+    expect(issues.slice(100).map((i) => i.number)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(issues[100]).toMatchObject({ state: 'closed', stateReason: 'completed', labels: ['bug', 'area:outliner'] })
+    expect(issues[100]?.comments).toHaveLength(4)
+    expect(issues[103]?.stateReason).toBeNull()
+    expect(issues[0]?.body).toBe('')
+    expect(asked).toContain('repos/owner/backlog/issues?state=all&per_page=100&page=2')
+    expect(asked).not.toContain('repos/owner/backlog/issues?state=all&per_page=100&page=3')
+  })
+
+  it('counts an issue the workspace holds once, its answers on GitHub too, and a dropped item as not shipped', () => {
+    const issues = readBacklogIssues('owner/backlog', github)
+    expect(movedFrom(present(issues[100]).body)).toBe('01a1f000-0000-7000-8000-000000000103')
+    // Of the issues: #2 and #3 are new and #5 names an item the workspace no longer holds (3 filed); #1 ships the
+    // workspace's open bug and #2 a feature, #3 was dropped, #6 was done in the workspace already; answers: two
+    // comments on #1 (one labelled, one with no label), #2's body and #5's body.
+    expect(backlogFacts(parse(text, 'UTC'), issues)).toEqual({ itemsFiled: 9, bugsFixed: 2, improvementsShipped: 1, featuresShipped: 2, answers: 6 })
   })
 })
 

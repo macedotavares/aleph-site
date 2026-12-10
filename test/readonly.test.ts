@@ -50,7 +50,15 @@ describe('the export reads the workspace only', () => {
     const before = snapshot(workspace)
     const modes = [...before.keys()].map((p) => statSync(join(workspace, p)).mode)
     const lines: string[] = []
-    const code = runContent({ workspace, out, repo: repoRoot(SITE), transcripts: [], now: new Date('2026-11-21T12:00:00Z'), log: (l) => lines.push(l) })
+    const code = runContent({
+      workspace,
+      out,
+      repo: repoRoot(SITE),
+      transcripts: [],
+      issues: () => [],
+      now: new Date('2026-11-21T12:00:00Z'),
+      log: (l) => lines.push(l),
+    })
 
     expect(code, lines.join('\n')).toBe(0)
     expect(snapshot(workspace)).toEqual(before)
