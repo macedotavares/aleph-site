@@ -14,7 +14,7 @@
 
 import type { OrgBlock } from '@aleph/org'
 import { parseSolePlacementHeading } from '@aleph/org'
-import { linkPieces, present, type Emphasis, type LinkPiece } from '@aleph/shared'
+import { inlineFormulaText, linkPieces, present, type Emphasis, type LinkPiece } from '@aleph/shared'
 import type { Block, Cms, Page, Piece, Section } from '../src/lib/cms-types.ts'
 import { uniqueSlugs } from './slug.ts'
 
@@ -96,9 +96,9 @@ function joined(pieces: Piece[]): Piece[] {
   return out
 }
 
-/** A row's text as plain text: links by their labels. */
+/** A row's text as plain text: links by their labels, a formula in a sentence as its text. */
 function plain(raw: readonly LinkPiece[]): string {
-  return raw.map((p) => (p.kind === 'text' || p.kind === 'code' ? p.text : p.label)).join('')
+  return raw.map((p) => (p.kind === 'text' || p.kind === 'code' ? p.text : p.kind === 'formula' ? inlineFormulaText(p.body) : p.label)).join('')
 }
 
 export function exportCms(blocks: readonly OrgBlock[], cmsId: string, tags: ExportTags): ExportResult {
@@ -194,6 +194,8 @@ export function exportCms(blocks: readonly OrgBlock[], cmsId: string, tags: Expo
         warnings.push(`A file link ("${p.label}") inside a row's text shows as its label.`)
         return { kind: 'text', text: p.label, em: [...p.em] }
       }
+      // The website works no formula out: one in a sentence shows as its text.
+      if (p.kind === 'formula') return { kind: 'text', text: inlineFormulaText(p.body), em: [...p.em] }
       return { kind: 'link', to: PENDING + p.id, label: p.label, internal: true, em: [...p.em] }
     })
   }
