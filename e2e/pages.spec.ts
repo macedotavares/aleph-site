@@ -6,7 +6,7 @@
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { centreBelow, elementInk, textInk } from '../../desktop/e2e/ink.ts'
+import { centreBelow, elementInk, textInk } from '../../aleph/packages/desktop/e2e/ink.ts'
 import { PAGES } from './cms.ts'
 import { present } from '@aleph/shared'
 

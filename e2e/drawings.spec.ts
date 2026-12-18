@@ -14,7 +14,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { centreBelow, elementInk, inkIn, textInk, type Ink } from '../../desktop/e2e/ink.ts'
+import { centreBelow, elementInk, inkIn, textInk, type Ink } from '../../aleph/packages/desktop/e2e/ink.ts'
 import { SEARCH } from '../src/lib/glyphs.ts'
 import { present } from '@aleph/shared'
 

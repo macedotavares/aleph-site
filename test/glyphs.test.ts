@@ -11,9 +11,9 @@ import { EDIT, PLAY, SEARCH_ICON, type IconDrawing } from '../src/lib/icons.ts'
 import { SITE } from './source.ts'
 import { present } from '@aleph/shared'
 
-const SHAPE = readFileSync(resolve(SITE, '../desktop/src/components/BulletShape.tsx'), 'utf8')
-const OUTLINER_CSS = readFileSync(resolve(SITE, '../desktop/src/styles/outliner.css'), 'utf8')
-const FLUENT = readFileSync(resolve(SITE, '../desktop/src/assets/icons/fluent-icons.ts'), 'utf8')
+const SHAPE = readFileSync(resolve(SITE, '../aleph/packages/desktop/src/components/BulletShape.tsx'), 'utf8')
+const OUTLINER_CSS = readFileSync(resolve(SITE, '../aleph/packages/desktop/src/styles/outliner.css'), 'utf8')
+const FLUENT = readFileSync(resolve(SITE, '../aleph/packages/desktop/src/assets/icons/fluent-icons.ts'), 'utf8')
 
 function circle(pattern: RegExp) {
   const match = pattern.exec(SHAPE)

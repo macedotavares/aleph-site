@@ -3,7 +3,7 @@
 // for review, and the mark draws the icon's colours.
 
 import { expect, test, type Page } from '@playwright/test'
-import { centreBelow, colourDistance, elementInk, mainColour, textInk, type Rgb } from '../../desktop/e2e/ink.ts'
+import { centreBelow, colourDistance, elementInk, mainColour, textInk, type Rgb } from '../../aleph/packages/desktop/e2e/ink.ts'
 import { SITE_NAME } from '../site.config.ts'
 import { FACTS, PAGES } from './cms.ts'
 import { present } from '@aleph/shared'
