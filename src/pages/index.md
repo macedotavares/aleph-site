@@ -5,17 +5,19 @@ title: Aleph
 
 # Aleph
 
-_One sentence that says what Aleph is, for someone who has never heard of it._
+_A free and open-source outliner app for note-taking and knowledge management._
 
-A short paragraph: who it is for and the problem it solves.
+Aleph works with bullets like [Workflowy](https://workflowy.com), is local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/).
 
-[Download](/download) · [See how it works](/how-it-works)
+>Although Linux and Windows ports are available, only the Mac version is properly tested. [See how you can help change that](./open-source.md).
+
+[Download](./download "primary") [See how it works](./how-it-works "secondary")
 
 ## Three things to know
 
-- **First thing.** One line.
-- **Second thing.** One line.
-- **Third thing.** One line.
+- **It’s currently being developed**, and will be for a long time. Right now, it’s local-only and single user. Check the [roadmap](./roadmap.md) for the long-term vision.
+- **I started to build Aleph for myself**, to scratch my own itches.
+- **Third thing.** One line or more.
 
 ## A picture
 

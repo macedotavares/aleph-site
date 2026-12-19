@@ -4,6 +4,7 @@
   --muted: #6b6b70;
   --background: #ffffff;
   --accent: #3b5bdb;
+  --on-accent: #ffffff;
   --width: 40rem;
   --font: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --title: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
@@ -15,6 +16,7 @@
     --muted: #9a9aa2;
     --background: #161618;
     --accent: #8ea2ff;
+    --on-accent: #161618;
   }
 }
 * { box-sizing: border-box; }
@@ -28,7 +30,7 @@ body {
 header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1.25rem 1.5rem; }
 main > * { max-width: var(--width); }
 /* The frame is wide enough for a menu of eight on one line; it wraps below that. */
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; }
 header .name { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--text); text-decoration: none; }
 header .name img { height: 1.75rem; width: auto; }
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
@@ -46,3 +48,11 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--
 footer { color: var(--muted); font-size: 0.875rem; }
 /* Reserve the scrollbar's space on every page, so a short page and a long one lay out alike. */
 html { scrollbar-gutter: stable; }
+
+/* Buttons: a Markdown link titled "primary" or "secondary", like [Download](./download "primary"). */
+.button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border: 1.5px solid var(--accent); border-radius: 8px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.button.primary { background: var(--accent); color: var(--on-accent); }
+.button.secondary { background: transparent; color: var(--accent); }
+.button:hover { opacity: 0.85; }
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+p:has(> .button) { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }

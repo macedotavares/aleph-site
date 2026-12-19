@@ -30,7 +30,7 @@ The look is `public/style.css`: its first lines hold the colours, the fonts and 
 
 ```
 pnpm install
-pnpm dev        # a live preview at http://localhost:4321
+pnpm dev        # a live preview at http://localhost:4321/aleph/ (the site lives under /aleph; the bare address is a 404)
 pnpm build      # the finished site, as plain files in dist/
 pnpm check      # builds, then opens every page in a browser at phone to desktop widths, light and dark
 ```
@@ -52,3 +52,9 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 ## Publish
 
 The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pages` branch of the `aleph` repository. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`); the `/aleph` in front is added for you, from `site.config.mjs`.
+
+## Links and buttons
+
+- Link to a page of the site however is easiest: `[Roadmap](./roadmap)`, `[Roadmap](roadmap.md)` or `[Roadmap](/roadmap)`. The site's address is added for you.
+- A link to another site (`https://…`) opens in a new tab.
+- A link titled `primary` or `secondary` is drawn as a button: `[Download](./download "primary") [See how it works](./how-it-works "secondary")`. Buttons placed side by side on one line sit in a row.

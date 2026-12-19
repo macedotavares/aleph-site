@@ -57,16 +57,38 @@ for (const page of pagesIn(dist)) {
         const doc = document.documentElement
         if (doc.scrollWidth > doc.clientWidth) out.push(`the page scrolls sideways (${doc.scrollWidth}px in ${doc.clientWidth}px)`)
         if (!document.querySelector('header nav a')) out.push('no menu: the page has no layout, or no page has a menu number')
-        for (const a of document.querySelectorAll('header a, footer a')) {
+        for (const a of document.querySelectorAll('header a, footer a, main .button')) {
           const r = a.getBoundingClientRect()
           const line = parseFloat(getComputedStyle(a).lineHeight) || 24
-          if (r.height > line * 1.5) out.push(`link "${a.textContent.trim()}" wraps onto two lines`)
+          if (!a.classList.contains('button') && r.height > line * 1.5) out.push(`link "${a.textContent.trim()}" wraps onto two lines`)
           if (r.right > doc.clientWidth + 0.5 || r.left < -0.5) out.push(`link "${a.textContent.trim()}" runs off the screen`)
         }
+        // Buttons are tall enough to hit and can be read; links to other sites open in a new tab.
+        const rgb = css => css.match(/[\d.]+/g).slice(0, 3).map(Number)
+        const light = ([r, g, b]) => [r, g, b].map(v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0)
+        const ratio = (a, b) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05)
+        for (const button of document.querySelectorAll('main .button')) {
+          const style = getComputedStyle(button)
+          if (button.getBoundingClientRect().height < 44) out.push('button "' + button.textContent.trim() + '" is under 44px tall')
+          const behind = style.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body).backgroundColor : style.backgroundColor
+          if (ratio(rgb(style.color), rgb(behind)) < 4.5) out.push('button "' + button.textContent.trim() + '" has too little contrast')
+          if (!button.classList.contains('primary') && !button.classList.contains('secondary')) out.push('a button that is neither primary nor secondary')
+        }
+        for (const a of document.querySelectorAll('main a[href^="http"]'))
+          if (a.target !== '_blank' || !a.rel.includes('noopener')) out.push('the link to ' + a.hostname + ' does not open in a new tab')
         for (const el of document.querySelectorAll('main img, main video, main iframe, main table, main pre')) {
           const r = el.getBoundingClientRect()
           if (r.right > doc.clientWidth + 0.5) out.push(`a ${el.tagName.toLowerCase()} is wider than the screen`)
         }
+        // On one row, the name and the menu's words sit on the same centre line.
+        const textBox = el => {
+          const range = document.createRange()
+          range.selectNodeContents([...el.childNodes].filter(n => n.nodeType === 3).at(-1))
+          return range.getBoundingClientRect()
+        }
+        const nameBox = textBox(document.querySelector('header .name'))
+        const menuBox = textBox(document.querySelector('header nav a'))
+        if (menuBox.top < nameBox.bottom && Math.abs((nameBox.top + nameBox.bottom) / 2 - (menuBox.top + menuBox.bottom) / 2) > 0.75) out.push('the name and the menu are not on one line')
         const links = [...document.querySelectorAll('header a')].map(a => a.getBoundingClientRect())
         for (let i = 0; i < links.length; i++)
           for (let j = i + 1; j < links.length; j++) {
