@@ -31,6 +31,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
     {counting && <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>}
   </head>
   <body>
+    <div class="bar">
     <header>
       <a class="name" href={BASE + '/'}><img src={BASE + '/logo.svg'} alt="" width="28" height="28" />Aleph</a>
       <nav>
@@ -43,6 +44,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
         }
       </nav>
     </header>
+    </div>
     <main>
       <slot />
     </main>
@@ -52,5 +54,25 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
       </nav>
       <p>© {new Date().getFullYear()} Miguel Tavares</p>
     </footer>
+    <script is:inline>
+      // The top bar slides away when you scroll down and comes back at the first scroll up, at the top of the page, or when a key puts focus in it.
+      const bar = document.querySelector('.bar')
+      let last = scrollY
+      let waiting = false
+      addEventListener('scroll', () => {
+        if (waiting) return
+        waiting = true
+        requestAnimationFrame(() => {
+          const y = Math.max(scrollY, 0)
+          const moved = y - last
+          bar.classList.toggle('scrolled', y > 0)
+          if (y <= bar.offsetHeight || moved < -4) bar.classList.remove('away')
+          else if (moved > 4 && !bar.contains(document.activeElement)) bar.classList.add('away')
+          last = y
+          waiting = false
+        })
+      }, { passive: true })
+      bar.addEventListener('focusin', () => bar.classList.remove('away'))
+    </script>
   </body>
 </html>

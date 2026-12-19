@@ -56,3 +56,10 @@ html { scrollbar-gutter: stable; }
 .button:hover { opacity: 0.85; }
 .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 p:has(> .button) { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+
+/* The top bar stays at the top of the screen and slides away while you read down (a few lines of script in the layout). */
+html { scroll-padding-top: 5rem; }
+.bar { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: 1px solid transparent; transition: transform 0.2s ease, border-color 0.2s ease; }
+.bar.scrolled { border-bottom-color: color-mix(in srgb, var(--text) 10%, transparent); }
+.bar.away { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }

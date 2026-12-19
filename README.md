@@ -58,3 +58,7 @@ The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pag
 - Link to a page of the site however is easiest: `[Roadmap](./roadmap)`, `[Roadmap](roadmap.md)` or `[Roadmap](/roadmap)`. The site's address is added for you.
 - A link to another site (`https://…`) opens in a new tab.
 - A link titled `primary` or `secondary` is drawn as a button: `[Download](./download "primary") [See how it works](./how-it-works "secondary")`. Buttons placed side by side on one line sit in a row.
+
+## The top bar
+
+The bar stays at the top of the screen. It slides away when you scroll down and returns at the first scroll up, at the top of the page, or when the keyboard moves focus into it. `pnpm check` tests this on every page. With scripts off the bar stays in place.

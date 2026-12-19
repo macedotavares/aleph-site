@@ -109,6 +109,32 @@ for (const page of pagesIn(dist)) {
       else
         for (const part of ['logo', 'menu', 'text'])
           if (Math.abs(first[part] - spots[part]) > 0.5) found.push(`the ${part} sits ${Math.round(spots[part] - first[part])}px from where it sits on ${first.page} (a scrollbar shifting the layout?)`)
+      // The top bar stays on screen, hides when you scroll down and returns when you scroll up (a tall filler makes any page scrollable).
+      if (width === 768 && scheme === 'light') {
+        await tab.setViewportSize({ width, height: 400 })
+        await tab.evaluate(() => {
+          const filler = document.createElement('div')
+          filler.style.height = '4000px'
+          document.querySelector('main').append(filler)
+        })
+        const barTop = () => tab.evaluate(() => document.querySelector('.bar').getBoundingClientRect().top)
+        const scrollTo = async y => {
+          await tab.evaluate(y => window.scrollTo(0, y), y)
+          await tab.waitForTimeout(450)
+        }
+        await scrollTo(0)
+        if ((await barTop()) !== 0) found.push('the top bar is not at the top of the page')
+        await scrollTo(300)
+        if ((await barTop()) >= -1) found.push('the top bar does not hide when scrolling down')
+        await scrollTo(1500)
+        await scrollTo(1450)
+        if (Math.abs(await barTop()) > 1) found.push('the top bar does not return when scrolling up')
+        await scrollTo(3000)
+        await tab.focus('.bar nav a')
+        await tab.waitForTimeout(450)
+        if (Math.abs(await barTop()) > 1) found.push('the top bar does not return when a link in it takes focus')
+        await tab.setViewportSize({ width, height: 800 })
+      }
       // Every link, picture and file the page names exists at the address it names (once a page).
       if (width === WIDTHS[0] && scheme === 'light') {
         const addresses = await tab.evaluate(() =>
