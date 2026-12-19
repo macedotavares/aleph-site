@@ -1,0 +1,13 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260700
+:END:
+#+title: 2026-07 July
+* 2026-07-19 Sunday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260719
+:END:
+** Finished [[id:01a28fe2-fb2a-7ce4-b36c-73a4d296f913][The Long Afternoon of Henri Voss]]. A slow book for a slow day.
+:PROPERTIES:
+:ID: 01a28fe2-fb4d-710e-a3fe-602e90551161
+:CREATED: [2026-07-19 Sun 08:19]
+:END:

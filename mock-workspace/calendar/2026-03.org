@@ -1,0 +1,19 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260300
+:END:
+#+title: 2026-03 March
+* 2026-03-29 Sunday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260329
+:END:
+** Finished [[id:01a28fe2-fb27-75c9-b5f4-f8a58bc8b28f][A Field Guide to Quiet Rooms]]. Five stars.
+:PROPERTIES:
+:ID: 01a28fe2-fb4a-7aac-aedb-440010825dee
+:CREATED: [2026-03-29 Sun 08:18]
+:END:
+** Copied out the paragraph about the window seat
+:PROPERTIES:
+:ID: 01a28fe2-fb4a-7929-9a55-9dae1dc57f8b
+:CREATED: [2026-03-29 Sun 08:22]
+:END:
+The one that begins "A room is a set of invitations".

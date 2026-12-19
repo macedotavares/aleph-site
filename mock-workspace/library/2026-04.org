@@ -1,0 +1,74 @@
+* Paper Weather  :book:
+:PROPERTIES:
+:ID: 01a28fe2-fb28-76b8-9869-5ee6198b4289
+:CREATED: [2026-04-02 Thu 22:15]
+:END:
+** Properties
+:PROPERTIES:
+:KIND: properties
+:END:
+*** [[id:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
+**** Ada Okafor-Lind
+:PROPERTIES:
+:ID: 01a28fe2-fb28-7373-8494-19b1984bf22d
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+*** [[id:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
+**** [[id:01a28fe2-fb10-7dc1-aafc-3846a8230458][Done]]
+*** [[id:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
+**** 3
+:PROPERTIES:
+:ID: 01a28fe2-fb29-746b-a052-dc8335f89a93
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+*** [[id:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+**** <2026-05-08 Fri>
+:PROPERTIES:
+:ID: 01a28fe2-fb29-70b7-bdb0-5ec8ad426776
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+** Lovely sentences, thin plot. I would still read her next one.
+:PROPERTIES:
+:ID: 01a28fe2-fb30-7784-8e22-fce8d44d1a71
+:CREATED: [2026-05-08 Fri 22:05]
+:END:
+* A newsletter about small signage  :idea:
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-76c2-ba1f-d839e775766e
+:CREATED: [2026-04-18 Sat 08:30]
+:END:
+** Format
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-7828-b239-2ea95cafdd95
+:CREATED: [2026-04-18 Sat 08:35]
+:END:
+*** One street, one photograph, three hundred words
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-7129-875d-554cc9de819c
+:CREATED: [2026-04-18 Sat 08:41]
+:END:
+*** Monthly, never more
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-7418-abb9-2bac64740cf4
+:CREATED: [2026-04-18 Sat 08:48]
+:END:
+** Who it is for
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-7509-945b-3d36229d1dd1
+:CREATED: [2026-04-18 Sat 08:51]
+:END:
+*** People who look up when they walk
+:PROPERTIES:
+:ID: 01a28fe2-fb3e-7bf1-a406-24d723046493
+:CREATED: [2026-04-18 Sat 08:55]
+:END:
+*** Sign painters, and the people who hire them
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-7282-ac98-d68c083b9706
+:CREATED: [2026-04-18 Sat 09:00]
+:END:
+** First issue: the baker with the hand-cut letters
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-7662-a8d3-41dd62f3e94f
+:CREATED: [2026-04-18 Sat 09:06]
+:END:

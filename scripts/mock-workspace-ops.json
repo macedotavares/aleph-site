@@ -1,0 +1,1701 @@
+[
+ {
+  "op": "tag-task",
+  "tag": "task"
+ },
+ {
+  "op": "tag-color",
+  "tag": "task",
+  "color": "neutral"
+ },
+ {
+  "op": "tag-color",
+  "tag": "book",
+  "color": "purple"
+ },
+ {
+  "op": "define",
+  "tag": "book",
+  "field": "Author"
+ },
+ {
+  "op": "define",
+  "tag": "book",
+  "field": "Status",
+  "type": "free",
+  "options": [
+   "To read",
+   "Reading",
+   "Done"
+  ]
+ },
+ {
+  "op": "define",
+  "tag": "book",
+  "field": "Rating",
+  "type": "number"
+ },
+ {
+  "op": "define",
+  "tag": "book",
+  "field": "Finished",
+  "type": "date"
+ },
+ {
+  "op": "tag-color",
+  "tag": "person",
+  "color": "cyan"
+ },
+ {
+  "op": "define",
+  "tag": "person",
+  "field": "Role"
+ },
+ {
+  "op": "tag-color",
+  "tag": "project",
+  "color": "teal"
+ },
+ {
+  "op": "define",
+  "tag": "project",
+  "field": "Stage",
+  "type": "free",
+  "options": [
+   "Idea",
+   "Active",
+   "Paused",
+   "Done"
+  ]
+ },
+ {
+  "op": "define",
+  "tag": "project",
+  "field": "Due",
+  "type": "date"
+ },
+ {
+  "op": "define",
+  "tag": "project",
+  "field": "Client",
+  "values": "nodes"
+ },
+ {
+  "op": "tag-color",
+  "tag": "idea",
+  "color": "yellow"
+ },
+ {
+  "op": "tag-color",
+  "tag": "expense",
+  "color": "maroon"
+ },
+ {
+  "op": "define",
+  "tag": "expense",
+  "field": "Price",
+  "type": "number"
+ },
+ {
+  "op": "define",
+  "tag": "expense",
+  "field": "Qty",
+  "type": "number"
+ },
+ {
+  "op": "define",
+  "tag": "expense",
+  "field": "Total",
+  "type": "number",
+  "setBy": "formula"
+ },
+ {
+  "op": "field-formula",
+  "field": "Total",
+  "text": "=[Price]*[Qty]"
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "Reading",
+  "as": "r1",
+  "created": "2026-01-05 09:04",
+  "note": "Books, and what I think of them while they are fresh."
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "Projects",
+  "as": "r2",
+  "created": "2026-01-05 09:09",
+  "note": "Anything with a date and a person waiting on it."
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "Ideas",
+  "as": "r3",
+  "created": "2026-01-05 09:15"
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "Trips",
+  "as": "r4",
+  "created": "2026-01-05 09:22"
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "People",
+  "as": "r5",
+  "created": "2026-01-05 09:25"
+ },
+ {
+  "op": "add",
+  "parent": "notebook",
+  "text": "Looking back",
+  "as": "r6",
+  "created": "2026-01-05 09:29"
+ },
+ {
+  "op": "add",
+  "parent": "$r5",
+  "text": "Marta Okonkwo",
+  "as": "marta",
+  "created": "2026-01-07 10:04",
+  "note": "Prefers email in the mornings. Likes a proof on paper.",
+  "tags": [
+   "person"
+  ],
+  "fields": {
+   "Role": "Curator, Quiet Rooms"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r5",
+  "text": "Elio Brandt",
+  "as": "elio",
+  "created": "2026-01-07 10:08",
+  "tags": [
+   "person"
+  ],
+  "fields": {
+   "Role": "Sign painter"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r5",
+  "text": "Sunniva Aalto",
+  "as": "sunniva",
+  "created": "2026-01-07 10:12",
+  "tags": [
+   "person"
+  ],
+  "fields": {
+   "Role": "Typographer"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r5",
+  "text": "Dev Chaudhry",
+  "as": "dev",
+  "created": "2026-01-07 10:16",
+  "note": "Closed on Mondays. Proofs take two days.",
+  "tags": [
+   "person"
+  ],
+  "fields": {
+   "Role": "Printer"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r5",
+  "text": "Noor Haddad",
+  "as": "noor",
+  "created": "2026-01-07 10:20",
+  "tags": [
+   "person"
+  ],
+  "fields": {
+   "Role": "Reading group"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "The Salt Cartographer",
+  "as": "salt",
+  "created": "2026-01-12 20:10",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Ilse Marchetti",
+   "Status": "Done",
+   "Rating": "4",
+   "Finished": "2026-02-14"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "A Field Guide to Quiet Rooms",
+  "as": "quietbook",
+  "created": "2026-02-16 21:00",
+  "note": "The best thing I read this year. I keep quoting it.",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Tobias Renner",
+   "Status": "Done",
+   "Rating": "5",
+   "Finished": "2026-03-29"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Paper Weather",
+  "as": "paper",
+  "created": "2026-04-02 22:15",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Ada Okafor-Lind",
+   "Status": "Done",
+   "Rating": "3",
+   "Finished": "2026-05-08"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "The Long Afternoon of Henri Voss",
+  "as": "henri",
+  "created": "2026-06-01 19:30",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Claire Doyen",
+   "Status": "Done",
+   "Rating": "4",
+   "Finished": "2026-07-19"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Small Systems",
+  "as": "small",
+  "created": "2026-10-08 18:45",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Nils Haverford",
+   "Status": "Reading"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "On Looking Slowly",
+  "as": "slowly",
+  "created": "2026-11-02 08:20",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Mirela Dragan",
+   "Status": "Reading"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "The Typographer's Daughter",
+  "as": "typo",
+  "created": "2026-11-20 12:05",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Sunniva Aalto",
+   "Status": "To read"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Maps of Nowhere",
+  "as": "maps",
+  "created": "2026-11-24 09:40",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Joel Ashworth",
+   "Status": "To read"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Letters from a Lighthouse",
+  "as": "lighthouse",
+  "created": "2026-12-01 17:25",
+  "tags": [
+   "book"
+  ],
+  "fields": {
+   "Author": "Hana Beaumont",
+   "Status": "To read"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$quietbook",
+  "text": "Chapter 4, on listening to a room before you design for it",
+  "as": "r7",
+  "created": "2026-03-29 21:35"
+ },
+ {
+  "op": "add",
+  "parent": "$quietbook",
+  "text": "Things to try in the catalogue",
+  "as": "r8",
+  "created": "2026-03-29 21:41"
+ },
+ {
+  "op": "add",
+  "parent": "$r8",
+  "text": "Let each page breathe: one image, one sentence",
+  "as": "r9",
+  "created": "2026-03-29 21:48"
+ },
+ {
+  "op": "add",
+  "parent": "$r8",
+  "text": "Print the captions smaller than feels safe",
+  "as": "r10",
+  "created": "2026-03-29 21:51"
+ },
+ {
+  "op": "add",
+  "parent": "$r8",
+  "text": "Leave the last spread empty on purpose",
+  "as": "r11",
+  "created": "2026-03-29 21:55"
+ },
+ {
+  "op": "add",
+  "parent": "$small",
+  "text": "Notes, chapter by chapter",
+  "as": "r12",
+  "created": "2026-10-08 19:05"
+ },
+ {
+  "op": "add",
+  "parent": "$r12",
+  "text": "Ch. 1: every tool is a small system with a habit attached",
+  "as": "r13",
+  "created": "2026-10-08 19:11"
+ },
+ {
+  "op": "add",
+  "parent": "$r12",
+  "text": "Ch. 2: why the second version is always the dangerous one",
+  "as": "r14",
+  "created": "2026-10-08 19:18"
+ },
+ {
+  "op": "add",
+  "parent": "$r12",
+  "text": "Ch. 3: write the rule down, then see who breaks it",
+  "as": "r15",
+  "created": "2026-10-08 19:21"
+ },
+ {
+  "op": "add",
+  "parent": "$small",
+  "text": "Lend to @[noor] when I am done.",
+  "as": "r16",
+  "created": "2026-10-08 19:25"
+ },
+ {
+  "op": "add",
+  "parent": "$paper",
+  "text": "Lovely sentences, thin plot. I would still read her next one.",
+  "as": "r17",
+  "created": "2026-05-08 22:05"
+ },
+ {
+  "op": "add",
+  "parent": "$salt",
+  "text": "The map of the salt marsh on page 90 is worth the price alone.",
+  "as": "r18",
+  "created": "2026-02-14 21:06"
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Books I am reading",
+  "as": "readingnow",
+  "created": "2026-10-09 08:00",
+  "query": {
+   "filter": {
+    "kind": "all",
+    "children": [
+     {
+      "kind": "tag",
+      "op": "has-any",
+      "tags": [
+       "book"
+      ]
+     },
+     {
+      "kind": "property",
+      "key": "Status",
+      "op": "has-any",
+      "values": [
+       {
+        "type": "free",
+        "raw": "Reading"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r1",
+  "text": "Books waiting",
+  "as": "waiting",
+  "created": "2026-10-09 08:05",
+  "query": {
+   "filter": {
+    "kind": "all",
+    "children": [
+     {
+      "kind": "tag",
+      "op": "has-any",
+      "tags": [
+       "book"
+      ]
+     },
+     {
+      "kind": "property",
+      "key": "Status",
+      "op": "has-any",
+      "values": [
+       {
+        "type": "free",
+        "raw": "To read"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Quiet Rooms catalogue",
+  "as": "catalogue",
+  "created": "2026-09-02 10:00",
+  "tags": [
+   "project"
+  ],
+  "fields": {
+   "Stage": "Active",
+   "Due": "2027-01-29",
+   "Client": {
+    "ref": "$marta"
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Draft the brief with @[marta]",
+  "as": "c1",
+  "created": "2026-09-02 10:06",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$c1",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$c1",
+  "on": "2026-09-09"
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Choose the paper stock",
+  "as": "c2",
+  "created": "2026-09-02 10:12",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$c2",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$c2",
+  "on": "2026-10-14"
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Lay out the first thirty-two pages",
+  "as": "c3",
+  "created": "2026-09-02 10:18",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Send the revised layout to @[dev] for a proof",
+  "as": "c4",
+  "created": "2026-09-02 10:24",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Ask @[sunniva] about the cover typeface",
+  "as": "c5",
+  "created": "2026-09-02 10:30",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$catalogue",
+  "text": "Decisions so far",
+  "as": "r19",
+  "created": "2026-09-02 10:37"
+ },
+ {
+  "op": "add",
+  "parent": "$r19",
+  "text": "One typeface for everything, two weights",
+  "as": "r20",
+  "created": "2026-09-02 10:40"
+ },
+ {
+  "op": "add",
+  "parent": "$r19",
+  "text": "Uncoated stock, warm white",
+  "as": "r21",
+  "created": "2026-09-02 10:44"
+ },
+ {
+  "op": "add",
+  "parent": "$r19",
+  "text": "Cover is type only, no photograph",
+  "as": "r22",
+  "created": "2026-09-02 10:49"
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Shopfront lettering survey",
+  "as": "survey",
+  "created": "2026-08-17 15:30",
+  "tags": [
+   "project"
+  ],
+  "fields": {
+   "Stage": "Active",
+   "Due": "2027-02-12",
+   "Client": {
+    "ref": "$elio"
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$survey",
+  "text": "Photograph the east side of the market street",
+  "as": "s1",
+  "created": "2026-09-02 10:54",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$s1",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$s1",
+  "on": "2026-08-30"
+ },
+ {
+  "op": "add",
+  "parent": "$survey",
+  "text": "Interview @[elio] about hand-painted fascias",
+  "as": "s2",
+  "created": "2026-09-02 10:59",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$survey",
+  "text": "Sort the photographs by letterform",
+  "as": "s3",
+  "created": "2026-09-02 11:04",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$survey",
+  "text": "Write the two-page summary",
+  "as": "s4",
+  "created": "2026-09-02 11:09",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Studio website refresh",
+  "as": "website",
+  "created": "2026-06-15 11:00",
+  "tags": [
+   "project"
+  ],
+  "fields": {
+   "Stage": "Done",
+   "Due": "2026-09-30"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$website",
+  "text": "Cut the portfolio down to six pieces",
+  "as": "r23",
+  "created": "2026-09-02 11:15",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r23",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r23",
+  "on": "2026-07-02"
+ },
+ {
+  "op": "add",
+  "parent": "$website",
+  "text": "Rewrite the about page",
+  "as": "r24",
+  "created": "2026-09-02 11:22",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r24",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r24",
+  "on": "2026-07-20"
+ },
+ {
+  "op": "add",
+  "parent": "$website",
+  "text": "Launch",
+  "as": "r25",
+  "created": "2026-09-02 11:25",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r25",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r25",
+  "on": "2026-09-28"
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Autumn zine",
+  "as": "zine",
+  "created": "2026-10-22 18:00",
+  "tags": [
+   "project"
+  ],
+  "fields": {
+   "Stage": "Paused",
+   "Due": "2027-03-05",
+   "Client": {
+    "ref": "$noor"
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$zine",
+  "text": "Collect eight short pieces",
+  "as": "z1",
+  "created": "2026-09-02 11:28",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$zine",
+  "text": "Price a risograph run",
+  "as": "z2",
+  "created": "2026-09-02 11:31",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$zine",
+  "text": "Print costs",
+  "as": "r26",
+  "created": "2026-09-02 11:35"
+ },
+ {
+  "op": "add",
+  "parent": "$r26",
+  "text": "Risograph run, two colours",
+  "as": "e1",
+  "created": "2026-11-04 10:00",
+  "tags": [
+   "expense"
+  ],
+  "fields": {
+   "Price": "42",
+   "Qty": "3"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r26",
+  "text": "Paper, 120 gsm, a ream",
+  "as": "e2",
+  "created": "2026-11-04 10:10",
+  "tags": [
+   "expense"
+  ],
+  "fields": {
+   "Price": "28",
+   "Qty": "2"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r26",
+  "text": "Staples and a good guillotine blade",
+  "as": "e3",
+  "created": "2026-11-04 10:20",
+  "tags": [
+   "expense"
+  ],
+  "fields": {
+   "Price": "9",
+   "Qty": "1"
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Open tasks",
+  "as": "opentasks",
+  "created": "2026-10-20 08:00",
+  "query": {
+   "filter": {
+    "kind": "task",
+    "state": "todo"
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r2",
+  "text": "Projects with a date ahead",
+  "as": "ahead",
+  "created": "2026-10-20 08:05",
+  "query": {
+   "filter": {
+    "kind": "all",
+    "children": [
+     {
+      "kind": "tag",
+      "op": "has-any",
+      "tags": [
+       "project"
+      ]
+     },
+     {
+      "kind": "property",
+      "key": "Due",
+      "op": "gte",
+      "values": [
+       {
+        "type": "date",
+        "raw": "",
+        "dateConstant": "today"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "op": "add",
+  "parent": "$r3",
+  "text": "A newsletter about small signage",
+  "as": "news",
+  "created": "2026-04-18 08:30",
+  "tags": [
+   "idea"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$news",
+  "text": "Format",
+  "as": "r27",
+  "created": "2026-04-18 08:35"
+ },
+ {
+  "op": "add",
+  "parent": "$r27",
+  "text": "One street, one photograph, three hundred words",
+  "as": "r28",
+  "created": "2026-04-18 08:41"
+ },
+ {
+  "op": "add",
+  "parent": "$r27",
+  "text": "Monthly, never more",
+  "as": "r29",
+  "created": "2026-04-18 08:48"
+ },
+ {
+  "op": "add",
+  "parent": "$news",
+  "text": "Who it is for",
+  "as": "r30",
+  "created": "2026-04-18 08:51"
+ },
+ {
+  "op": "add",
+  "parent": "$r30",
+  "text": "People who look up when they walk",
+  "as": "r31",
+  "created": "2026-04-18 08:55"
+ },
+ {
+  "op": "add",
+  "parent": "$r30",
+  "text": "Sign painters, and the people who hire them",
+  "as": "r32",
+  "created": "2026-04-18 09:00"
+ },
+ {
+  "op": "add",
+  "parent": "$news",
+  "text": "First issue: the baker with the hand-cut letters",
+  "as": "r33",
+  "created": "2026-04-18 09:06"
+ },
+ {
+  "op": "add",
+  "parent": "$r3",
+  "text": "A reading log that draws itself",
+  "as": "readlog",
+  "created": "2026-05-22 23:10",
+  "tags": [
+   "idea"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$readlog",
+  "text": "Every finished book adds a stripe, the colour from its cover",
+  "as": "r34",
+  "created": "2026-04-18 09:13"
+ },
+ {
+  "op": "add",
+  "parent": "$readlog",
+  "text": "A year ends up looking like a scarf",
+  "as": "r35",
+  "created": "2026-04-18 09:16"
+ },
+ {
+  "op": "add",
+  "parent": "$r3",
+  "text": "Ask @[elio] if he would teach a one-day lettering workshop",
+  "as": "workshop",
+  "created": "2026-06-30 14:00",
+  "tags": [
+   "idea"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$r3",
+  "text": "Rooms that sound different",
+  "as": "rooms",
+  "created": "2026-08-11 16:20",
+  "tags": [
+   "idea"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$rooms",
+  "text": "Record thirty seconds of each room I work in",
+  "as": "r36",
+  "created": "2026-04-18 09:20"
+ },
+ {
+  "op": "add",
+  "parent": "$rooms",
+  "text": "Pair the sound with a photograph, no caption",
+  "as": "r37",
+  "created": "2026-04-18 09:25"
+ },
+ {
+  "op": "add",
+  "parent": "$r3",
+  "text": "A one-page map of every bench I have sat on",
+  "as": "r38",
+  "created": "2026-09-18 12:45",
+  "tags": [
+   "idea"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$r4",
+  "text": "Walking in the Dolomites, September",
+  "as": "dolo",
+  "created": "2026-06-12 20:00"
+ },
+ {
+  "op": "add",
+  "parent": "$dolo",
+  "text": "Before we go",
+  "as": "r39",
+  "created": "2026-06-12 20:07"
+ },
+ {
+  "op": "add",
+  "parent": "$r39",
+  "text": "Book the first two huts",
+  "as": "r40",
+  "created": "2026-06-12 20:10",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r40",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r40",
+  "on": "2026-06-20"
+ },
+ {
+  "op": "add",
+  "parent": "$r39",
+  "text": "Break in the boots",
+  "as": "r41",
+  "created": "2026-06-12 20:14",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r41",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r41",
+  "on": "2026-08-15"
+ },
+ {
+  "op": "add",
+  "parent": "$r39",
+  "text": "Download the offline maps",
+  "as": "r42",
+  "created": "2026-06-12 20:19",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$r42",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r42",
+  "on": "2026-08-30"
+ },
+ {
+  "op": "add",
+  "parent": "$dolo",
+  "text": "Budget (euros)",
+  "as": "budget",
+  "created": "2026-06-12 20:24"
+ },
+ {
+  "op": "add",
+  "parent": "$budget",
+  "text": "Train =86",
+  "as": "r43",
+  "created": "2026-06-12 20:30"
+ },
+ {
+  "op": "formula",
+  "id": "$r43",
+  "text": "Train =86"
+ },
+ {
+  "op": "add",
+  "parent": "$budget",
+  "text": "Huts =240",
+  "as": "r44",
+  "created": "2026-06-12 20:37"
+ },
+ {
+  "op": "formula",
+  "id": "$r44",
+  "text": "Huts =240"
+ },
+ {
+  "op": "add",
+  "parent": "$budget",
+  "text": "Food =130",
+  "as": "r45",
+  "created": "2026-06-12 20:40"
+ },
+ {
+  "op": "formula",
+  "id": "$r45",
+  "text": "Food =130"
+ },
+ {
+  "op": "add",
+  "parent": "$budget",
+  "text": "Odds and ends =35",
+  "as": "r46",
+  "created": "2026-06-12 20:44"
+ },
+ {
+  "op": "formula",
+  "id": "$r46",
+  "text": "Odds and ends =35"
+ },
+ {
+  "op": "add",
+  "parent": "$budget",
+  "text": "Total =SUM(ABOVE)",
+  "as": "r47",
+  "created": "2026-06-12 20:49"
+ },
+ {
+  "op": "formula",
+  "id": "$r47",
+  "text": "Total =SUM(ABOVE)"
+ },
+ {
+  "op": "add",
+  "parent": "$dolo",
+  "text": "Pack list: map, whistle, two pairs of socks, the small notebook",
+  "as": "r48",
+  "created": "2026-06-12 20:55",
+  "note": "Nothing that needs charging, apart from the phone."
+ },
+ {
+  "op": "add",
+  "parent": "$r6",
+  "text": "Four books I would hand to anyone",
+  "as": "r49",
+  "created": "2026-12-18 19:07"
+ },
+ {
+  "op": "add",
+  "parent": "$r49",
+  "text": "@[quietbook]",
+  "as": "r50",
+  "created": "2026-12-18 19:10"
+ },
+ {
+  "op": "add",
+  "parent": "$r49",
+  "text": "@[salt]",
+  "as": "r51",
+  "created": "2026-12-18 19:14"
+ },
+ {
+  "op": "add",
+  "parent": "$r49",
+  "text": "@[henri]",
+  "as": "r52",
+  "created": "2026-12-18 19:19"
+ },
+ {
+  "op": "add",
+  "parent": "$r49",
+  "text": "And whatever @[noor] recommends next",
+  "as": "r53",
+  "created": "2026-12-18 19:25"
+ },
+ {
+  "op": "add",
+  "parent": "$r6",
+  "text": "What I want less of next year: meetings with no end time",
+  "as": "r54",
+  "created": "2026-12-18 19:32"
+ },
+ {
+  "op": "add",
+  "parent": "$r6",
+  "text": "What I want more of: long afternoons with one project",
+  "as": "r55",
+  "created": "2026-12-18 19:35"
+ },
+ {
+  "op": "day",
+  "date": "2026-01-06",
+  "as": "d0106"
+ },
+ {
+  "op": "add",
+  "parent": "$d0106",
+  "text": "Started this notebook. The rule for the year: one useful line a day, no more.",
+  "as": "r56",
+  "created": "2026-01-06 08:19"
+ },
+ {
+  "op": "add",
+  "parent": "$d0106",
+  "text": "Sort out a place for books, a place for projects, a place for odd thoughts",
+  "as": "r57",
+  "created": "2026-01-06 08:24"
+ },
+ {
+  "op": "task",
+  "id": "$r57",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$r57",
+  "on": "2026-01-06"
+ },
+ {
+  "op": "day",
+  "date": "2026-02-14",
+  "as": "d0214"
+ },
+ {
+  "op": "add",
+  "parent": "$d0214",
+  "text": "Finished @[salt]. Four stars. The ending is kind.",
+  "as": "r58",
+  "created": "2026-02-14 08:21"
+ },
+ {
+  "op": "add",
+  "parent": "$d0214",
+  "text": "Walk by the river, cold and bright",
+  "as": "r59",
+  "created": "2026-02-14 08:28"
+ },
+ {
+  "op": "day",
+  "date": "2026-03-29",
+  "as": "d0329"
+ },
+ {
+  "op": "add",
+  "parent": "$d0329",
+  "text": "Finished @[quietbook]. Five stars.",
+  "as": "r60",
+  "created": "2026-03-29 08:18"
+ },
+ {
+  "op": "add",
+  "parent": "$d0329",
+  "text": "Copied out the paragraph about the window seat",
+  "as": "r61",
+  "created": "2026-03-29 08:22",
+  "note": "The one that begins \"A room is a set of invitations\"."
+ },
+ {
+  "op": "day",
+  "date": "2026-04-18",
+  "as": "d0418"
+ },
+ {
+  "op": "add",
+  "parent": "$d0418",
+  "text": "Idea at the bakery: @[news]",
+  "as": "r62",
+  "created": "2026-04-18 08:20"
+ },
+ {
+  "op": "add",
+  "parent": "$d0418",
+  "text": "Asked the baker if I could photograph the sign. She said yes, and gave me a bun.",
+  "as": "r63",
+  "created": "2026-04-18 08:26"
+ },
+ {
+  "op": "day",
+  "date": "2026-06-12",
+  "as": "d0612"
+ },
+ {
+  "op": "add",
+  "parent": "$d0612",
+  "text": "Started planning the walking trip: @[dolo]",
+  "as": "r64",
+  "created": "2026-06-12 08:22"
+ },
+ {
+  "op": "add",
+  "parent": "$d0612",
+  "text": "Hut booking opens in two weeks",
+  "as": "r65",
+  "created": "2026-06-12 08:25"
+ },
+ {
+  "op": "task",
+  "id": "$r65",
+  "state": "todo"
+ },
+ {
+  "op": "day",
+  "date": "2026-07-19",
+  "as": "d0719"
+ },
+ {
+  "op": "add",
+  "parent": "$d0719",
+  "text": "Finished @[henri]. A slow book for a slow day.",
+  "as": "r66",
+  "created": "2026-07-19 08:19"
+ },
+ {
+  "op": "day",
+  "date": "2026-09-04",
+  "as": "d0904"
+ },
+ {
+  "op": "add",
+  "parent": "$d0904",
+  "text": "Day one on the trail. Eleven kilometres, one wrong turn.",
+  "as": "r67",
+  "created": "2026-09-04 08:20"
+ },
+ {
+  "op": "add",
+  "parent": "$d0904",
+  "text": "Lunch at a hut with a view of three ridges",
+  "as": "r68",
+  "created": "2026-09-04 08:26"
+ },
+ {
+  "op": "add",
+  "parent": "$d0904",
+  "text": "Blisters: a small lesson in socks",
+  "as": "r69",
+  "created": "2026-09-04 08:33"
+ },
+ {
+  "op": "day",
+  "date": "2026-09-06",
+  "as": "d0906"
+ },
+ {
+  "op": "add",
+  "parent": "$d0906",
+  "text": "Rest day. Read, drew the ridge line, slept in the afternoon.",
+  "as": "r70",
+  "created": "2026-09-06 08:18"
+ },
+ {
+  "op": "day",
+  "date": "2026-09-09",
+  "as": "d0909"
+ },
+ {
+  "op": "add",
+  "parent": "$d0909",
+  "text": "Back at the desk. Brief for the catalogue agreed with @[marta].",
+  "as": "r71",
+  "created": "2026-09-09 08:19"
+ },
+ {
+  "op": "day",
+  "date": "2026-10-14",
+  "as": "d1014"
+ },
+ {
+  "op": "add",
+  "parent": "$d1014",
+  "text": "Chose the paper for the catalogue: uncoated, warm white.",
+  "as": "r72",
+  "created": "2026-10-14 08:20"
+ },
+ {
+  "op": "add",
+  "parent": "$d1014",
+  "text": "Rang @[dev] to ask about proofs. Two days, closed Mondays.",
+  "as": "r73",
+  "created": "2026-10-14 08:26"
+ },
+ {
+  "op": "day",
+  "date": "2026-11-04",
+  "as": "d1104"
+ },
+ {
+  "op": "add",
+  "parent": "$d1104",
+  "text": "Priced a small run of the zine. See the costs under @[zine].",
+  "as": "r74",
+  "created": "2026-11-04 08:22"
+ },
+ {
+  "op": "day",
+  "date": "2026-12-03",
+  "as": "d1203"
+ },
+ {
+  "op": "add",
+  "parent": "$d1203",
+  "text": "Notebook check: eleven books so far this year, nine of them good.",
+  "as": "r75",
+  "created": "2026-12-03 08:18"
+ },
+ {
+  "op": "add",
+  "parent": "$d1203",
+  "text": "Reading group at @[noor]'s. We argued about endings for an hour.",
+  "as": "r76",
+  "created": "2026-12-03 08:22"
+ },
+ {
+  "op": "day",
+  "date": "2026-12-17",
+  "as": "d1217"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "Morning pages",
+  "as": "r77",
+  "created": "2026-12-17 07:45"
+ },
+ {
+  "op": "add",
+  "parent": "$r77",
+  "text": "Dark at half seven. Tea, then the window, then the page.",
+  "as": "r78",
+  "created": "2026-12-17 07:51"
+ },
+ {
+  "op": "add",
+  "parent": "$r77",
+  "text": "The catalogue is nearly there. I can feel it in the way I keep rearranging the same three images.",
+  "as": "r79",
+  "created": "2026-12-17 07:58"
+ },
+ {
+  "op": "add",
+  "parent": "$r77",
+  "text": "Note to self: stop adding, start removing.",
+  "as": "r80",
+  "created": "2026-12-17 08:01"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "Catalogue call with @[marta]",
+  "as": "r81",
+  "created": "2026-12-17 10:04",
+  "note": "Thirty minutes, and she had read everything."
+ },
+ {
+  "op": "add",
+  "parent": "$r81",
+  "text": "She likes the uncoated stock and the quiet cover",
+  "as": "r82",
+  "created": "2026-12-17 10:09"
+ },
+ {
+  "op": "add",
+  "parent": "$r81",
+  "text": "Wants the last spread empty, as I suggested",
+  "as": "r83",
+  "created": "2026-12-17 10:15"
+ },
+ {
+  "op": "add",
+  "parent": "$r81",
+  "text": "Thinks the captions are too small. Test one at nine points before I argue.",
+  "as": "r84",
+  "created": "2026-12-17 10:22"
+ },
+ {
+  "op": "add",
+  "parent": "$r81",
+  "text": "Follow-ups",
+  "as": "r85",
+  "created": "2026-12-17 10:25"
+ },
+ {
+  "op": "clone",
+  "id": "$c4",
+  "to": "$r85"
+ },
+ {
+  "op": "add",
+  "parent": "$r85",
+  "text": "Test captions at nine points",
+  "as": "cap9",
+  "created": "2026-12-17 10:28",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "add",
+  "parent": "$r85",
+  "text": "Email @[sunniva] about the cover typeface",
+  "as": "mailsun",
+  "created": "2026-12-17 10:31",
+  "tags": [
+   "task"
+  ]
+ },
+ {
+  "op": "task",
+  "id": "$mailsun",
+  "state": "todo"
+ },
+ {
+  "op": "tick",
+  "id": "$mailsun",
+  "on": "2026-12-17"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "Reading",
+  "as": "r86",
+  "created": "2026-12-17 13:34"
+ },
+ {
+  "op": "add",
+  "parent": "$r86",
+  "text": "Chapter 6 of @[small]: the rule nobody wrote down is the one everybody follows.",
+  "as": "r87",
+  "created": "2026-12-17 13:39"
+ },
+ {
+  "op": "add",
+  "parent": "$r86",
+  "text": "Added @[slowly] to the pile for the holidays.",
+  "as": "r88",
+  "created": "2026-12-17 13:45"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "An idea on the walk home: @[readlog]",
+  "as": "r89",
+  "created": "2026-12-17 16:27"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "Hours on the catalogue this week",
+  "as": "r90",
+  "created": "2026-12-17 16:30"
+ },
+ {
+  "op": "add",
+  "parent": "$r90",
+  "text": "Monday =3.5",
+  "as": "r91",
+  "created": "2026-12-17 16:34"
+ },
+ {
+  "op": "formula",
+  "id": "$r91",
+  "text": "Monday =3.5"
+ },
+ {
+  "op": "add",
+  "parent": "$r90",
+  "text": "Tuesday =4",
+  "as": "r92",
+  "created": "2026-12-17 16:39"
+ },
+ {
+  "op": "formula",
+  "id": "$r92",
+  "text": "Tuesday =4"
+ },
+ {
+  "op": "add",
+  "parent": "$r90",
+  "text": "Wednesday =2.5",
+  "as": "r93",
+  "created": "2026-12-17 16:45"
+ },
+ {
+  "op": "formula",
+  "id": "$r93",
+  "text": "Wednesday =2.5"
+ },
+ {
+  "op": "add",
+  "parent": "$r90",
+  "text": "Thursday =5",
+  "as": "r94",
+  "created": "2026-12-17 16:52"
+ },
+ {
+  "op": "formula",
+  "id": "$r94",
+  "text": "Thursday =5"
+ },
+ {
+  "op": "add",
+  "parent": "$r90",
+  "text": "Total =SUM(ABOVE)",
+  "as": "r95",
+  "created": "2026-12-17 16:55"
+ },
+ {
+  "op": "formula",
+  "id": "$r95",
+  "text": "Total =SUM(ABOVE)"
+ },
+ {
+  "op": "add",
+  "parent": "$d1217",
+  "text": "Bought oranges",
+  "as": "r96",
+  "created": "2026-12-17 16:59"
+ },
+ {
+  "op": "task",
+  "id": "$r96",
+  "state": "todo"
+ },
+ {
+  "op": "day",
+  "date": "2026-12-18",
+  "as": "d1218"
+ },
+ {
+  "op": "add",
+  "parent": "$d1218",
+  "text": "Quiet day. Laid out spreads 5 to 8 and left them alone overnight.",
+  "as": "r97",
+  "created": "2026-12-18 08:20"
+ },
+ {
+  "op": "add",
+  "parent": "$d1218",
+  "text": "Asked @[elio] if the lettering survey can move to February. He said yes.",
+  "as": "r98",
+  "created": "2026-12-18 08:26"
+ },
+ {
+  "op": "day",
+  "date": "2026-12-19",
+  "as": "d1219"
+ },
+ {
+  "op": "add",
+  "parent": "$d1219",
+  "text": "Saturday. Market, then the long walk, then a proper look at the proof.",
+  "as": "r99",
+  "created": "2026-12-19 08:22"
+ },
+ {
+  "op": "add",
+  "parent": "$d1219",
+  "text": "Pick up the proof from @[dev]",
+  "as": "r100",
+  "created": "2026-12-19 08:25"
+ },
+ {
+  "op": "task",
+  "id": "$r100",
+  "state": "todo"
+ }
+]

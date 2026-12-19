@@ -1,0 +1,13 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020261100
+:END:
+#+title: 2026-11 November
+* 2026-11-04 Wednesday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020261104
+:END:
+** Priced a small run of the zine. See the costs under [[id:01a28fe2-fb39-7ca1-85bb-c2b35c04848c][Autumn zine]].
+:PROPERTIES:
+:ID: 01a28fe2-fb51-7727-ab9e-2c58b0697c9d
+:CREATED: [2026-11-04 Wed 08:22]
+:END:

@@ -1,0 +1,38 @@
+* Rooms that sound different  :idea:
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-71ae-8e08-45290cb0e0b5
+:CREATED: [2026-08-11 Tue 16:20]
+:END:
+** Record thirty seconds of each room I work in
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-7488-bbd7-f98b18684afc
+:CREATED: [2026-04-18 Sat 09:20]
+:END:
+** Pair the sound with a photograph, no caption
+:PROPERTIES:
+:ID: 01a28fe2-fb40-71c0-94c9-a696ed171c35
+:CREATED: [2026-04-18 Sat 09:25]
+:END:
+* Shopfront lettering survey  :project:
+:PROPERTIES:
+:ID: 01a28fe2-fb35-7a79-beac-8e35c3e70602
+:CREATED: [2026-08-17 Mon 15:30]
+:END:
+** Properties
+:PROPERTIES:
+:KIND: properties
+:END:
+*** [[id:01a28fe2-fb14-7518-bbf7-542a534fb359][Stage]]
+**** [[id:01a28fe2-fb16-72f1-908b-b0fce707aa2b][Active]]
+*** [[id:01a28fe2-fb16-7d00-8886-5713327ee967][Due]]
+**** <2027-02-12 Fri>
+:PROPERTIES:
+:ID: 01a28fe2-fb35-76da-86e7-f286bf3ecedb
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+*** [[id:01a28fe2-fb17-7f3c-8a6e-2200cf3f7929][Client]]
+**** [[id:01a28fe2-fb22-7f32-ba2e-75dceb35eb59][Elio Brandt]]
+** [[id:01a28fe2-fb36-78a4-b793-6822d11de543][Photograph the east side of the market street]]
+** [[id:01a28fe2-fb36-7584-9f2f-5d1cdc407bb7][Interview Elio Brandt about hand-painted fascias]]
+** [[id:01a28fe2-fb37-7762-95a9-fcb219db6f3d][Sort the photographs by letterform]]
+** [[id:01a28fe2-fb37-71b5-a3ca-4db1c5d1ed3f][Write the two-page summary]]

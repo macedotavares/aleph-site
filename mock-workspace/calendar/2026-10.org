@@ -1,0 +1,18 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020261000
+:END:
+#+title: 2026-10 October
+* 2026-10-14 Wednesday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020261014
+:END:
+** Chose the paper for the catalogue: uncoated, warm white.
+:PROPERTIES:
+:ID: 01a28fe2-fb50-7157-94e6-4bfcc462b7fd
+:CREATED: [2026-10-14 Wed 08:20]
+:END:
+** Rang [[id:01a28fe2-fb23-71e2-bb99-1d8b5e2a74a6][Dev Chaudhry]] to ask about proofs. Two days, closed Mondays.
+:PROPERTIES:
+:ID: 01a28fe2-fb50-7ce9-85f8-6a739e17b5dc
+:CREATED: [2026-10-14 Wed 08:26]
+:END:

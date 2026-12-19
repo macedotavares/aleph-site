@@ -1,0 +1,41 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260900
+:END:
+#+title: 2026-09 September
+* 2026-09-04 Friday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260904
+:END:
+** Day one on the trail. Eleven kilometres, one wrong turn.
+:PROPERTIES:
+:ID: 01a28fe2-fb4e-7d45-9745-e9eaa862a361
+:CREATED: [2026-09-04 Fri 08:20]
+:END:
+** Lunch at a hut with a view of three ridges
+:PROPERTIES:
+:ID: 01a28fe2-fb4e-7984-b0da-6f10d2dd0f49
+:CREATED: [2026-09-04 Fri 08:26]
+:END:
+** Blisters: a small lesson in socks
+:PROPERTIES:
+:ID: 01a28fe2-fb4e-7a41-8efb-7defca15b1e1
+:CREATED: [2026-09-04 Fri 08:33]
+:END:
+* 2026-09-06 Sunday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260906
+:END:
+** Rest day. Read, drew the ridge line, slept in the afternoon.
+:PROPERTIES:
+:ID: 01a28fe2-fb4f-737b-bc0d-8f14cb4c8bfa
+:CREATED: [2026-09-06 Sun 08:18]
+:END:
+* 2026-09-09 Wednesday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260909
+:END:
+** Back at the desk. Brief for the catalogue agreed with [[id:01a28fe2-fb20-7925-9465-8d76736b63ad][Marta Okonkwo]].
+:PROPERTIES:
+:ID: 01a28fe2-fb4f-7955-93d3-c086d74aee6f
+:CREATED: [2026-09-09 Wed 08:19]
+:END:

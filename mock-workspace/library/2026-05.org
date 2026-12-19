@@ -1,0 +1,15 @@
+* A reading log that draws itself  :idea:
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-7cd6-a797-d48f407b9634
+:CREATED: [2026-05-22 Fri 23:10]
+:END:
+** Every finished book adds a stripe, the colour from its cover
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-760a-b8e3-5df99ab5aad6
+:CREATED: [2026-04-18 Sat 09:13]
+:END:
+** A year ends up looking like a scarf
+:PROPERTIES:
+:ID: 01a28fe2-fb3f-7c22-937c-608a75458a4c
+:CREATED: [2026-04-18 Sat 09:16]
+:END:

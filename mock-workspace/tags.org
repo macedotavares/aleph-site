@@ -1,0 +1,89 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0000-000000000004
+:CREATED: [2026-01-05 Mon 08:00]
+:END:
+#+title: Tags
+* task
+:PROPERTIES:
+:ID: 01a28fe2-fb0b-7d6e-9759-7855cd5a37ee
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: neutral
+:TASK: on
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb0b-7a2f-9b57-681295bb832d
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+* book
+:PROPERTIES:
+:ID: 01a28fe2-fb0d-7b36-934a-5a74dc93a6a9
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: purple
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb0d-75b2-b891-11f9658ecef8
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+*** [[ref:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
+*** [[ref:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
+*** [[ref:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
+*** [[ref:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+* person
+:PROPERTIES:
+:ID: 01a28fe2-fb12-7f6d-a1e1-4c0084ee1f91
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: cyan
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb12-7846-abc1-ca324042fb53
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+*** [[ref:01a28fe2-fb13-7713-972a-f27133d4d743][Role]]
+* project
+:PROPERTIES:
+:ID: 01a28fe2-fb14-75f8-9d4e-a3f1d1673a6b
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: teal
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb14-7217-9285-8e74bb477459
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+*** [[ref:01a28fe2-fb14-7518-bbf7-542a534fb359][Stage]]
+*** [[ref:01a28fe2-fb16-7d00-8886-5713327ee967][Due]]
+*** [[ref:01a28fe2-fb17-7f3c-8a6e-2200cf3f7929][Client]]
+* idea
+:PROPERTIES:
+:ID: 01a28fe2-fb18-77a9-aef9-a5212b5fc6d1
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: yellow
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb18-7dc7-b7b6-2f9aec82a8dd
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+* expense
+:PROPERTIES:
+:ID: 01a28fe2-fb19-7363-8963-a8498b3fb5e5
+:CREATED: [2026-12-19 Sat 19:59]
+:COLOR: maroon
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a28fe2-fb19-73e6-9eb8-83791834127b
+:CREATED: [2026-12-19 Sat 19:59]
+:KIND: fields
+:END:
+*** [[ref:01a28fe2-fb19-7ccd-8454-08d776429601][Price]]
+*** [[ref:01a28fe2-fb1a-7bb7-ba35-01238456ac36][Qty]]
+*** [[ref:01a28fe2-fb1b-7337-aac0-65a3398c8d0a][Total]]

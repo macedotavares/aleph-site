@@ -1,0 +1,20 @@
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260100
+:END:
+#+title: 2026-01 January
+* 2026-01-06 Tuesday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260106
+:END:
+** Started this notebook. The rule for the year: one useful line a day, no more.
+:PROPERTIES:
+:ID: 01a28fe2-fb47-7427-a51a-5358af174867
+:CREATED: [2026-01-06 Tue 08:19]
+:END:
+** DONE Sort out a place for books, a place for projects, a place for odd thoughts
+CLOSED: [2026-01-06 Tue 00:00]
+:PROPERTIES:
+:ID: 01a28fe2-fb47-7168-bbbb-89ad671289bb
+:CREATED: [2026-01-06 Tue 08:24]
+:UPDATED: [2026-01-06 Tue 00:00]
+:END:

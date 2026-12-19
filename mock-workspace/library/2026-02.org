@@ -1,0 +1,55 @@
+* A Field Guide to Quiet Rooms  :book:
+:PROPERTIES:
+:ID: 01a28fe2-fb27-75c9-b5f4-f8a58bc8b28f
+:CREATED: [2026-02-16 Mon 21:00]
+:END:
+The best thing I read this year. I keep quoting it.
+** Properties
+:PROPERTIES:
+:KIND: properties
+:END:
+*** [[id:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
+**** Tobias Renner
+:PROPERTIES:
+:ID: 01a28fe2-fb27-738b-a7c5-aae044fb2e6f
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+*** [[id:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
+**** [[id:01a28fe2-fb10-7dc1-aafc-3846a8230458][Done]]
+*** [[id:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
+**** 5
+:PROPERTIES:
+:ID: 01a28fe2-fb27-7038-acce-e04070b5e516
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+*** [[id:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+**** <2026-03-29 Sun>
+:PROPERTIES:
+:ID: 01a28fe2-fb28-74ba-8b37-fc9df13121b4
+:CREATED: [2026-12-19 Sat 19:59]
+:END:
+** Chapter 4, on listening to a room before you design for it
+:PROPERTIES:
+:ID: 01a28fe2-fb2f-7c4c-ad35-32246e3412be
+:CREATED: [2026-03-29 Sun 21:35]
+:END:
+** Things to try in the catalogue
+:PROPERTIES:
+:ID: 01a28fe2-fb2f-7885-beeb-ebe0ba5e7030
+:CREATED: [2026-03-29 Sun 21:41]
+:END:
+*** Let each page breathe: one image, one sentence
+:PROPERTIES:
+:ID: 01a28fe2-fb2f-7473-ada4-e566879ff446
+:CREATED: [2026-03-29 Sun 21:48]
+:END:
+*** Print the captions smaller than feels safe
+:PROPERTIES:
+:ID: 01a28fe2-fb2f-7abe-8e5b-112632603386
+:CREATED: [2026-03-29 Sun 21:51]
+:END:
+*** Leave the last spread empty on purpose
+:PROPERTIES:
+:ID: 01a28fe2-fb2f-7ab8-a3f3-c4bb004cc238
+:CREATED: [2026-03-29 Sun 21:55]
+:END:
