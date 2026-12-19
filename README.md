@@ -48,3 +48,7 @@ The site can count visits with [GoatCounter](https://www.goatcounter.com): no co
 ## Look
 
 The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Serif 4 for headings, all served from the site itself. The logo is `public/logo.svg`.
+
+## Publish
+
+The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pages` branch of the `aleph` repository. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`); the `/aleph` in front is added for you, from `site.config.mjs`.

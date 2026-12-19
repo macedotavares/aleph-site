@@ -6,6 +6,7 @@ import { createServer } from 'node:http'
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { BASE } from '../site.config.mjs'
 
 const dist = resolve('dist')
 const WIDTHS = [320, 375, 480, 600, 768, 1024, 1440]
@@ -25,7 +26,13 @@ if (!existsSync(dist)) {
 }
 
 const server = createServer((req, res) => {
-  let path = join(dist, decodeURIComponent(req.url.split('?')[0]))
+  // The site is served under its base path, as it is published.
+  const asked = decodeURIComponent(req.url.split('?')[0])
+  if (asked !== BASE && !asked.startsWith(BASE + '/')) {
+    res.writeHead(404).end('not found')
+    return
+  }
+  let path = join(dist, asked.slice(BASE.length))
   if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html')
   if (!existsSync(path)) {
     res.writeHead(404).end('not found')
@@ -44,7 +51,7 @@ for (const page of pagesIn(dist)) {
   for (const scheme of ['light', 'dark']) {
     for (const width of WIDTHS) {
       const tab = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: scheme })
-      await tab.goto(origin + page, { waitUntil: 'networkidle' })
+      await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
       const found = await tab.evaluate(() => {
         const out = []
         const doc = document.documentElement
@@ -80,6 +87,16 @@ for (const page of pagesIn(dist)) {
       else
         for (const part of ['logo', 'menu', 'text'])
           if (Math.abs(first[part] - spots[part]) > 0.5) found.push(`the ${part} sits ${Math.round(spots[part] - first[part])}px from where it sits on ${first.page} (a scrollbar shifting the layout?)`)
+      // Every link, picture and file the page names exists at the address it names (once a page).
+      if (width === WIDTHS[0] && scheme === 'light') {
+        const addresses = await tab.evaluate(() =>
+          [...new Set([...document.querySelectorAll('a[href], img[src], link[href]')].map(e => e.href ?? e.src).filter(u => u.startsWith(location.origin)))],
+        )
+        for (const url of addresses) {
+          const reply = await tab.request.get(url.split('#')[0])
+          if (!reply.ok()) found.push(`${url.replace(origin, '')} does not exist (a link or picture that is missing the site's base path, or points at a page that is not there)`)
+        }
+      }
       for (const f of found) problems.push(`${page} at ${width}px, ${scheme}: ${f}`)
       await tab.close()
     }

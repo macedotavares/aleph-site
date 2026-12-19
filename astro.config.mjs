@@ -1,7 +1,21 @@
 import { defineConfig } from 'astro/config'
+import { BASE, SITE } from './site.config.mjs'
 
-// Static HTML into dist/. Set `site` (and `base`, for an address like
-// user.github.io/repo) when the site has a home.
+// A link or picture written in Markdown with an address starting with "/" gets the site's base
+// path put in front, so authors write [Download](/download) whatever the site's address is.
+function withBase() {
+  const fix = url => (typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') && !url.startsWith(BASE + '/') ? BASE + url : url)
+  const walk = node => {
+    if (node.type === 'link' || node.type === 'image') node.url = fix(node.url)
+    for (const child of node.children ?? []) walk(child)
+  }
+  return tree => walk(tree)
+}
+
+// Static HTML into dist/.
 export default defineConfig({
   output: 'static',
+  site: SITE,
+  base: BASE,
+  markdown: { remarkPlugins: [withBase] },
 })
