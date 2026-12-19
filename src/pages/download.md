@@ -22,7 +22,7 @@ When the companion app is available.
 
 ## Updates
 
-How the app updates itself.
+How the app updates itself. See [what changed in each release](./changelog).
 
 ## Build it yourself
 

@@ -46,6 +46,7 @@ const origin = `http://localhost:${server.address().port}`
 // Real scrollbars (headless hides them), so a page with one and a page without can be compared.
 const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
 const anchors = new Map()
+const linkedFrom = new Map()
 const problems = []
 for (const page of pagesIn(dist)) {
   for (const scheme of ['light', 'dark']) {
@@ -140,6 +141,7 @@ for (const page of pagesIn(dist)) {
         const addresses = await tab.evaluate(() =>
           [...new Set([...document.querySelectorAll('a[href], img[src], link[href]')].map(e => e.href ?? e.src).filter(u => u.startsWith(location.origin)))],
         )
+        linkedFrom.set(page, addresses.map(url => new URL(url).pathname.replace(/\/$/, '')))
         for (const url of addresses) {
           const reply = await tab.request.get(url.split('#')[0])
           if (!reply.ok()) found.push(`${url.replace(origin, '')} does not exist (a link or picture that is missing the site's base path, or points at a page that is not there)`)
@@ -149,6 +151,13 @@ for (const page of pagesIn(dist)) {
       await tab.close()
     }
   }
+}
+// Every page is reached from at least one other page (the menu, the footer or a link in the text).
+for (const page of pagesIn(dist)) {
+  if (page === '/') continue
+  const address = BASE + page
+  const linkers = [...linkedFrom].filter(([from, to]) => from !== page && to.includes(address))
+  if (linkers.length === 0) problems.push(page + ': no page links to it')
 }
 await browser.close()
 server.close()
