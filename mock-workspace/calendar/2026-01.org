@@ -8,13 +8,13 @@
 :END:
 ** Started this notebook. The rule for the year: one useful line a day, no more.
 :PROPERTIES:
-:ID: 01a28fe2-fb47-7427-a51a-5358af174867
+:ID: 01a2907f-083a-7830-aa1a-cbe75c58a63f
 :CREATED: [2026-01-06 Tue 08:19]
 :END:
 ** DONE Sort out a place for books, a place for projects, a place for odd thoughts
 CLOSED: [2026-01-06 Tue 00:00]
 :PROPERTIES:
-:ID: 01a28fe2-fb47-7168-bbbb-89ad671289bb
+:ID: 01a2907f-083a-74b0-9963-032e7febdada
 :CREATED: [2026-01-06 Tue 08:24]
 :UPDATED: [2026-01-06 Tue 00:00]
 :END:

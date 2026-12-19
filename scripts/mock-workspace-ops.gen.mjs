@@ -267,7 +267,7 @@ add(d, 'Copied out the paragraph about the window seat', { note: 'The one that b
 
 d = day('2026-04-18', 'd0418')
 add(d, 'Idea at the bakery: @[news]')
-add(d, 'Asked the baker if I could photograph the sign. She said yes, and gave me a bun.')
+add(d, 'Asked the baker if I could photograph the sign. She said yes, and gave me a bun.', { as: 'baker1' })
 
 d = day('2026-06-12', 'd0612')
 add(d, 'Started planning the walking trip: @[dolo]')
@@ -277,18 +277,18 @@ d = day('2026-07-19', 'd0719')
 add(d, 'Finished @[henri]. A slow book for a slow day.')
 
 d = day('2026-09-04', 'd0904')
-add(d, 'Day one on the trail. Eleven kilometres, one wrong turn.')
-add(d, 'Lunch at a hut with a view of three ridges')
-add(d, 'Blisters: a small lesson in socks')
+add(d, 'Day one on the trail. Eleven kilometres, one wrong turn.', { as: 'trail1' })
+add(d, 'Lunch at a hut with a view of three ridges', { as: 'trail2' })
+add(d, 'Blisters: a small lesson in socks', { as: 'trail3' })
 
 d = day('2026-09-06', 'd0906')
-add(d, 'Rest day. Read, drew the ridge line, slept in the afternoon.')
+add(d, 'Rest day. Read, drew the ridge line, slept in the afternoon.', { as: 'rest1' })
 
 d = day('2026-09-09', 'd0909')
 add(d, 'Back at the desk. Brief for the catalogue agreed with @[marta].')
 
 d = day('2026-10-14', 'd1014')
-add(d, 'Chose the paper for the catalogue: uncoated, warm white.')
+add(d, 'Chose the paper for the catalogue: uncoated, warm white.', { as: 'paper1' })
 add(d, 'Rang @[dev] to ask about proofs. Two days, closed Mondays.')
 
 d = day('2026-11-04', 'd1104')
@@ -301,7 +301,7 @@ add(d, 'Reading group at @[noor]\'s. We argued about endings for an hour.')
 // A day with plenty on it.
 d = day('2026-12-17', 'd1217')
 on('2026-12-17', 7, 40)
-const morning = add(d, 'Morning pages')
+const morning = add(d, 'Morning pages', { as: 'morning1' })
 add(morning, 'Dark at half seven. Tea, then the window, then the page.')
 add(morning, 'The catalogue is nearly there. I can feel it in the way I keep rearranging the same three images.')
 add(morning, 'Note to self: stop adding, start removing.')
@@ -336,6 +336,53 @@ add(d, 'Asked @[elio] if the lettering survey can move to February. He said yes.
 d = day('2026-12-19', 'd1219')
 add(d, 'Saturday. Market, then the long walk, then a proper look at the proof.')
 add(d, 'Pick up the proof from @[dev]', { todo: true })
+
+// --- the Map ----------------------------------------------------------------------------------
+// Places are points with a reach in metres; a place sits within the one above it. Notes made at a
+// place (or naming it) count on its pin.
+
+const place = (name, lat, lon, radius, as, within) => {
+  ops.push({ op: 'place', name, lat, lon, radius, as, ...(within ? { within } : {}) })
+  return `$${as}`
+}
+const madeAt = (where, ...ids) => ops.push({ op: 'made-at', ids, place: where })
+
+const uk = place('United Kingdom', 54.0, -2.5, 500000, 'uk')
+const bristol = place('Bristol', 51.4545, -2.5879, 10000, 'bristol', uk)
+const home = place('Home', 51.4609, -2.5942, 50, 'home', bristol)
+const studio = place('The studio', 51.4572, -2.5834, 50, 'studio', bristol)
+const bakery = place('The corner bakery', 51.4681, -2.5853, 50, 'bakery', bristol)
+const bath = place('Bath', 51.3811, -2.359, 10000, 'bath', uk)
+const italy = place('Italy', 42.8, 12.5, 500000, 'italy')
+const dolomites = place('The Dolomites', 46.43, 11.85, 30000, 'dolomites', italy)
+const lavaredo = place('Tre Cime di Lavaredo', 46.6187, 12.3028, 1000, 'lavaredo', dolomites)
+const ortisei = place('Ortisei', 46.5746, 11.6713, 1000, 'ortisei', dolomites)
+const bolzano = place('Bolzano', 46.4983, 11.3548, 10000, 'bolzano', italy)
+
+madeAt(home, '$morning1')
+madeAt(studio, '$paper1')
+madeAt(bakery, '$baker1')
+madeAt(dolomites, '$trail1', '$rest1')
+madeAt(ortisei, '$trail2')
+madeAt(lavaredo, '$trail3')
+
+on('2026-03-21', 15, 10)
+d = day('2026-03-21', 'd0321')
+const bk = add(d, 'A day out in @[bath]. Found a second-hand copy of @[maps]')
+madeAt(bath, bk)
+madeAt(bath, add(d, 'The light on the stone at four o clock is the colour I want for the cover.'))
+
+on('2026-08-30', 18, 0)
+d = day('2026-08-30', 'd0830')
+const train = add(d, 'Night train booked to @[bolzano]. Seat 41, by the window.')
+madeAt(home, train)
+madeAt(home, add(d, 'Packed: boots, the small sketchbook, two pencils, one very good sandwich.'))
+
+on('2026-09-03', 9, 30)
+d = day('2026-09-03', 'd0903')
+const arrive = add(d, 'Arrived in @[bolzano] at nine. Coffee, then the bus up the valley.')
+madeAt(bolzano, arrive)
+madeAt(bolzano, add(d, 'First view of the ridge from the bus. I stopped drawing and just looked.'))
 
 writeFileSync(join(dirname(fileURLToPath(import.meta.url)), 'mock-workspace-ops.json'), JSON.stringify(ops, null, 1) + '\n')
 console.log(`${ops.length} ops`)

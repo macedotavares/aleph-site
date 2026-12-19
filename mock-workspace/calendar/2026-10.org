@@ -8,11 +8,12 @@
 :END:
 ** Chose the paper for the catalogue: uncoated, warm white.
 :PROPERTIES:
-:ID: 01a28fe2-fb50-7157-94e6-4bfcc462b7fd
-:CREATED: [2026-10-14 Wed 08:20]
+:ID: 01a2907f-0842-748e-9bd9-6887e3fd840d
+:CREATED: [2026-10-14 Wed 08:19]
+:MADE_AT: [[id:01a2907f-0851-7231-9235-23601d92f9aa]]
 :END:
-** Rang [[id:01a28fe2-fb23-71e2-bb99-1d8b5e2a74a6][Dev Chaudhry]] to ask about proofs. Two days, closed Mondays.
+** Rang [[id:01a2907f-0816-7ecd-a32f-e76ffa921cbd][Dev Chaudhry]] to ask about proofs. Two days, closed Mondays.
 :PROPERTIES:
-:ID: 01a28fe2-fb50-7ce9-85f8-6a739e17b5dc
-:CREATED: [2026-10-14 Wed 08:26]
+:ID: 01a2907f-0842-79ca-ae49-fb2820184767
+:CREATED: [2026-10-14 Wed 08:24]
 :END:

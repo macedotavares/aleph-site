@@ -2,18 +2,34 @@
 :ID: 00000000-0000-0000-0003-000020260300
 :END:
 #+title: 2026-03 March
+* 2026-03-21 Saturday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260321
+:END:
+** A day out in [[id:01a2907f-0853-73e0-885b-7a92a738fc7c][Bath]]. Found a second-hand copy of [[id:01a2907f-0820-7118-89a8-a4a3b692f688][Maps of Nowhere]]
+:PROPERTIES:
+:ID: 01a2907f-0857-72ad-a4a5-71af833e9e0b
+:CREATED: [2026-03-21 Sat 08:22]
+:MADE_AT: [[id:01a2907f-0853-73e0-885b-7a92a738fc7c]]
+:END:
+** The light on the stone at four o clock is the colour I want for the cover.
+:PROPERTIES:
+:ID: 01a2907f-0857-723a-9417-b13334cd1538
+:CREATED: [2026-03-21 Sat 08:25]
+:MADE_AT: [[id:01a2907f-0853-73e0-885b-7a92a738fc7c]]
+:END:
 * 2026-03-29 Sunday
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260329
 :END:
-** Finished [[id:01a28fe2-fb27-75c9-b5f4-f8a58bc8b28f][A Field Guide to Quiet Rooms]]. Five stars.
+** Finished [[id:01a2907f-0819-7d13-b645-ea509487315f][A Field Guide to Quiet Rooms]]. Five stars.
 :PROPERTIES:
-:ID: 01a28fe2-fb4a-7aac-aedb-440010825dee
+:ID: 01a2907f-083c-733d-8ed5-27765320c56d
 :CREATED: [2026-03-29 Sun 08:18]
 :END:
 ** Copied out the paragraph about the window seat
 :PROPERTIES:
-:ID: 01a28fe2-fb4a-7929-9a55-9dae1dc57f8b
+:ID: 01a2907f-083c-7016-87d2-3e9c46af496a
 :CREATED: [2026-03-29 Sun 08:22]
 :END:
 The one that begins "A room is a set of invitations".

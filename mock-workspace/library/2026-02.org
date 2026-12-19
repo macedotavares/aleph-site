@@ -1,6 +1,6 @@
 * A Field Guide to Quiet Rooms  :book:
 :PROPERTIES:
-:ID: 01a28fe2-fb27-75c9-b5f4-f8a58bc8b28f
+:ID: 01a2907f-0819-7d13-b645-ea509487315f
 :CREATED: [2026-02-16 Mon 21:00]
 :END:
 The best thing I read this year. I keep quoting it.
@@ -8,48 +8,48 @@ The best thing I read this year. I keep quoting it.
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
+*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
 **** Tobias Renner
 :PROPERTIES:
-:ID: 01a28fe2-fb27-738b-a7c5-aae044fb2e6f
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081a-723d-a9de-f2627cc585c8
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-*** [[id:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
-**** [[id:01a28fe2-fb10-7dc1-aafc-3846a8230458][Done]]
-*** [[id:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
+*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
+**** [[id:01a2907f-0804-7418-acfc-f59fe59c54df][Done]]
+*** [[id:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
 **** 5
 :PROPERTIES:
-:ID: 01a28fe2-fb27-7038-acce-e04070b5e516
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081a-7854-b2cd-7631754e80fd
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-*** [[id:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+*** [[id:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
 **** <2026-03-29 Sun>
 :PROPERTIES:
-:ID: 01a28fe2-fb28-74ba-8b37-fc9df13121b4
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081b-7a7d-a248-b9ca276ed537
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
 ** Chapter 4, on listening to a room before you design for it
 :PROPERTIES:
-:ID: 01a28fe2-fb2f-7c4c-ad35-32246e3412be
+:ID: 01a2907f-0821-7c8e-b51c-9cede9b39d61
 :CREATED: [2026-03-29 Sun 21:35]
 :END:
 ** Things to try in the catalogue
 :PROPERTIES:
-:ID: 01a28fe2-fb2f-7885-beeb-ebe0ba5e7030
+:ID: 01a2907f-0822-770c-95e2-a9299839ee4c
 :CREATED: [2026-03-29 Sun 21:41]
 :END:
 *** Let each page breathe: one image, one sentence
 :PROPERTIES:
-:ID: 01a28fe2-fb2f-7473-ada4-e566879ff446
+:ID: 01a2907f-0822-79e4-b293-d979be503ba3
 :CREATED: [2026-03-29 Sun 21:48]
 :END:
 *** Print the captions smaller than feels safe
 :PROPERTIES:
-:ID: 01a28fe2-fb2f-7abe-8e5b-112632603386
+:ID: 01a2907f-0822-720e-9057-0890240b6dfc
 :CREATED: [2026-03-29 Sun 21:51]
 :END:
 *** Leave the last spread empty on purpose
 :PROPERTIES:
-:ID: 01a28fe2-fb2f-7ab8-a3f3-c4bb004cc238
+:ID: 01a2907f-0822-7e62-8f37-1b526b733def
 :CREATED: [2026-03-29 Sun 21:55]
 :END:

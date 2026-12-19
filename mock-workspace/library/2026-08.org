@@ -1,38 +1,38 @@
 * Rooms that sound different  :idea:
 :PROPERTIES:
-:ID: 01a28fe2-fb3f-71ae-8e08-45290cb0e0b5
+:ID: 01a2907f-0832-705c-9bba-456b31604967
 :CREATED: [2026-08-11 Tue 16:20]
 :END:
 ** Record thirty seconds of each room I work in
 :PROPERTIES:
-:ID: 01a28fe2-fb3f-7488-bbd7-f98b18684afc
+:ID: 01a2907f-0833-7b0a-8789-33ba08556fe3
 :CREATED: [2026-04-18 Sat 09:20]
 :END:
 ** Pair the sound with a photograph, no caption
 :PROPERTIES:
-:ID: 01a28fe2-fb40-71c0-94c9-a696ed171c35
+:ID: 01a2907f-0833-7436-94e5-823b579e0694
 :CREATED: [2026-04-18 Sat 09:25]
 :END:
 * Shopfront lettering survey  :project:
 :PROPERTIES:
-:ID: 01a28fe2-fb35-7a79-beac-8e35c3e70602
+:ID: 01a2907f-0827-70de-8352-457d1bea1f72
 :CREATED: [2026-08-17 Mon 15:30]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a28fe2-fb14-7518-bbf7-542a534fb359][Stage]]
-**** [[id:01a28fe2-fb16-72f1-908b-b0fce707aa2b][Active]]
-*** [[id:01a28fe2-fb16-7d00-8886-5713327ee967][Due]]
+*** [[id:01a2907f-0808-76ca-a0b7-370b5089e5f4][Stage]]
+**** [[id:01a2907f-0809-7d1e-ba65-3c683eacac69][Active]]
+*** [[id:01a2907f-0809-7ebe-8dee-9e0adca11a26][Due]]
 **** <2027-02-12 Fri>
 :PROPERTIES:
-:ID: 01a28fe2-fb35-76da-86e7-f286bf3ecedb
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0828-7c29-80cd-3a76f47dfad7
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-*** [[id:01a28fe2-fb17-7f3c-8a6e-2200cf3f7929][Client]]
-**** [[id:01a28fe2-fb22-7f32-ba2e-75dceb35eb59][Elio Brandt]]
-** [[id:01a28fe2-fb36-78a4-b793-6822d11de543][Photograph the east side of the market street]]
-** [[id:01a28fe2-fb36-7584-9f2f-5d1cdc407bb7][Interview Elio Brandt about hand-painted fascias]]
-** [[id:01a28fe2-fb37-7762-95a9-fcb219db6f3d][Sort the photographs by letterform]]
-** [[id:01a28fe2-fb37-71b5-a3ca-4db1c5d1ed3f][Write the two-page summary]]
+*** [[id:01a2907f-080a-7783-b810-33372f8003b5][Client]]
+**** [[id:01a2907f-0815-7ed2-b5fb-b02cab3295aa][Elio Brandt]]
+** [[id:01a2907f-0828-73dc-ba37-26ee46765f6e][Photograph the east side of the market street]]
+** [[id:01a2907f-0829-7d16-8ccb-aff4f61348c5][Interview Elio Brandt about hand-painted fascias]]
+** [[id:01a2907f-082a-70b5-a03d-a44750048700][Sort the photographs by letterform]]
+** [[id:01a2907f-082a-79be-b767-9819212f0ef4][Write the two-page summary]]

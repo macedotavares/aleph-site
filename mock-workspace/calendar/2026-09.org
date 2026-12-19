@@ -2,24 +2,43 @@
 :ID: 00000000-0000-0000-0003-000020260900
 :END:
 #+title: 2026-09 September
+* 2026-09-03 Thursday
+:PROPERTIES:
+:ID: 00000000-0000-0000-0003-000020260903
+:END:
+** Arrived in [[id:01a2907f-0855-76a2-a6c6-a8f321e94511][Bolzano]] at nine. Coffee, then the bus up the valley.
+:PROPERTIES:
+:ID: 01a2907f-0859-7b2c-8de5-46fccbe47863
+:CREATED: [2026-09-03 Thu 08:21]
+:MADE_AT: [[id:01a2907f-0855-76a2-a6c6-a8f321e94511]]
+:END:
+** First view of the ridge from the bus. I stopped drawing and just looked.
+:PROPERTIES:
+:ID: 01a2907f-085a-72d6-b560-5d77fa30ed50
+:CREATED: [2026-09-03 Thu 08:28]
+:MADE_AT: [[id:01a2907f-0855-76a2-a6c6-a8f321e94511]]
+:END:
 * 2026-09-04 Friday
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260904
 :END:
 ** Day one on the trail. Eleven kilometres, one wrong turn.
 :PROPERTIES:
-:ID: 01a28fe2-fb4e-7d45-9745-e9eaa862a361
-:CREATED: [2026-09-04 Fri 08:20]
+:ID: 01a2907f-0840-71de-b702-7107778ad472
+:CREATED: [2026-09-04 Fri 08:18]
+:MADE_AT: [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1]]
 :END:
 ** Lunch at a hut with a view of three ridges
 :PROPERTIES:
-:ID: 01a28fe2-fb4e-7984-b0da-6f10d2dd0f49
-:CREATED: [2026-09-04 Fri 08:26]
+:ID: 01a2907f-0840-7291-8542-0190ae0d2f03
+:CREATED: [2026-09-04 Fri 08:21]
+:MADE_AT: [[id:01a2907f-0855-70fe-8f78-1282c377a39b]]
 :END:
 ** Blisters: a small lesson in socks
 :PROPERTIES:
-:ID: 01a28fe2-fb4e-7a41-8efb-7defca15b1e1
-:CREATED: [2026-09-04 Fri 08:33]
+:ID: 01a2907f-0840-77eb-8dbe-2dce551c5b3d
+:CREATED: [2026-09-04 Fri 08:24]
+:MADE_AT: [[id:01a2907f-0854-7c92-9cdc-23fc293db5b6]]
 :END:
 * 2026-09-06 Sunday
 :PROPERTIES:
@@ -27,15 +46,16 @@
 :END:
 ** Rest day. Read, drew the ridge line, slept in the afternoon.
 :PROPERTIES:
-:ID: 01a28fe2-fb4f-737b-bc0d-8f14cb4c8bfa
+:ID: 01a2907f-0841-7e24-9530-425ca0f1fb79
 :CREATED: [2026-09-06 Sun 08:18]
+:MADE_AT: [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1]]
 :END:
 * 2026-09-09 Wednesday
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260909
 :END:
-** Back at the desk. Brief for the catalogue agreed with [[id:01a28fe2-fb20-7925-9465-8d76736b63ad][Marta Okonkwo]].
+** Back at the desk. Brief for the catalogue agreed with [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]].
 :PROPERTIES:
-:ID: 01a28fe2-fb4f-7955-93d3-c086d74aee6f
+:ID: 01a2907f-0841-7ca6-ad2d-5759956ed20f
 :CREATED: [2026-09-09 Wed 08:19]
 :END:

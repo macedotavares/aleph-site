@@ -6,13 +6,14 @@
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260418
 :END:
-** Idea at the bakery: [[id:01a28fe2-fb3e-76c2-ba1f-d839e775766e][A newsletter about small signage]]
+** Idea at the bakery: [[id:01a2907f-0831-720c-a1a6-fc83adaed1ef][A newsletter about small signage]]
 :PROPERTIES:
-:ID: 01a28fe2-fb4b-7100-9820-c1815e4ba9f3
+:ID: 01a2907f-083d-760c-b6aa-1161f2aaf272
 :CREATED: [2026-04-18 Sat 08:20]
 :END:
 ** Asked the baker if I could photograph the sign. She said yes, and gave me a bun.
 :PROPERTIES:
-:ID: 01a28fe2-fb4b-7c7c-b7d8-fa0764474615
-:CREATED: [2026-04-18 Sat 08:26]
+:ID: 01a2907f-083d-7401-b737-87fee408c427
+:CREATED: [2026-04-18 Sat 08:25]
+:MADE_AT: [[id:01a2907f-0852-72a2-b090-91575a522de3]]
 :END:

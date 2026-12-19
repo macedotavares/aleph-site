@@ -16,6 +16,8 @@
 //   { op: 'field-formula', field, text }                                the formula of a field set by one
 //   { op: 'tag-task', tag }                                             the tag makes its nodes tasks
 //   { op: 'tag-color', tag, color }                                     one of Aleph's twelve names
+//   { op: 'place', name, lat, lon, radius, within?, as? }               a place on the Map (radius in metres; within = the place above it)
+//   { op: 'made-at', ids: [...], place }                                notes made at a place (they show on its pin)
 // In an `add`'s text and note, `@[name]` or `@[name|label]` is a link to the node `$name` (or a day).
 
 import { join, resolve } from 'node:path'
@@ -43,6 +45,7 @@ const { updateBlock } = await imp('electron/main/services/block-edits.ts')
 const { findOrCreateTagBlock } = await imp('electron/main/services/tag-blocks.ts')
 const { setTagTask } = await imp('electron/main/services/tag-tasks.ts')
 const { setTagColor } = await imp('electron/main/services/tag-colors.ts')
+const { namePlaceHere, stampMadeAt } = await imp('electron/main/services/places.ts')
 const { positionAfterLast } = await imp('electron/main/services/positions.ts')
 const { generateKeyBetween } = await import(join(repo, 'packages/shared/src/index.ts'))
 
@@ -133,6 +136,17 @@ function extra(ctx: Ctx, op: any, named: Map<string, string>): string | null {
       const tagId = findOrCreateTagBlock(ctx, op.tag, Date.now())
       setTagTask(ctx, tagId, { mode: 'on', fieldId: null, doneId: null, todoId: null })
       return `#${op.tag} makes tasks`
+    }
+    case 'place': {
+      const within = op.within === undefined ? null : ref(op.within)
+      const id = namePlaceHere(ctx, op.name, { lat: op.lat, lon: op.lon, accuracy: 0 }, op.radius, within)
+      if (op.as) named.set(op.as, id)
+      return `place ${op.name}: ${id}`
+    }
+    case 'made-at': {
+      const ids = (op.ids as string[]).map(ref)
+      stampMadeAt(ctx, ids, ref(op.place))
+      return `made at ${op.place}: ${ids.length} notes`
     }
     case 'tag-color': {
       const tagId = findOrCreateTagBlock(ctx, op.tag, Date.now())

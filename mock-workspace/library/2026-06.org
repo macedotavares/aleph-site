@@ -1,75 +1,75 @@
 * The Long Afternoon of Henri Voss  :book:
 :PROPERTIES:
-:ID: 01a28fe2-fb2a-7ce4-b36c-73a4d296f913
+:ID: 01a2907f-081c-73f4-be86-8cd037f153bb
 :CREATED: [2026-06-01 Mon 19:30]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
+*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
 **** Claire Doyen
 :PROPERTIES:
-:ID: 01a28fe2-fb2a-7c71-ad57-f977d5e5793c
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081d-79fe-97bb-1538fe65b215
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-*** [[id:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
-**** [[id:01a28fe2-fb10-7dc1-aafc-3846a8230458][Done]]
-*** [[id:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
+*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
+**** [[id:01a2907f-0804-7418-acfc-f59fe59c54df][Done]]
+*** [[id:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
 **** 4
 :PROPERTIES:
-:ID: 01a28fe2-fb2a-76d3-a7a5-e21feb2751f8
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081d-7c3c-800e-540c8d7f13a4
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-*** [[id:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+*** [[id:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
 **** <2026-07-19 Sun>
 :PROPERTIES:
-:ID: 01a28fe2-fb2b-7fbb-a201-ee1199027db6
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-081d-757a-94db-f8840c53d8fc
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
 * DONE Book the first two huts  :task:
 CLOSED: [2026-06-20 Sat 00:00]
 :PROPERTIES:
-:ID: 01a28fe2-fb40-771e-b65e-68b39a72576f
+:ID: 01a2907f-0833-78d5-b54b-e906ed12f6b7
 :CREATED: [2026-06-12 Fri 20:10]
 :UPDATED: [2026-06-20 Sat 00:00]
 :END:
 * DONE Break in the boots  :task:
 CLOSED: [2026-08-15 Sat 00:00]
 :PROPERTIES:
-:ID: 01a28fe2-fb40-7e15-881f-bf3250d95e4d
+:ID: 01a2907f-0833-738f-a9d5-a03cdec3938b
 :CREATED: [2026-06-12 Fri 20:14]
 :UPDATED: [2026-08-15 Sat 00:00]
 :END:
 * DONE Download the offline maps  :task:
 CLOSED: [2026-08-30 Sun 00:00]
 :PROPERTIES:
-:ID: 01a28fe2-fb41-7162-8662-2be2ad09f15c
+:ID: 01a2907f-0834-7dbc-b36f-26aa1fabca0c
 :CREATED: [2026-06-12 Fri 20:19]
 :UPDATED: [2026-08-30 Sun 00:00]
 :END:
 * Studio website refresh  :project:
 :PROPERTIES:
-:ID: 01a28fe2-fb37-798a-aa9f-b55f02fdd650
+:ID: 01a2907f-082a-7990-8ea7-af9406e67af3
 :CREATED: [2026-06-15 Mon 11:00]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a28fe2-fb14-7518-bbf7-542a534fb359][Stage]]
-**** [[id:01a28fe2-fb16-7b18-8305-ab08c8a7bb61][Done]]
-*** [[id:01a28fe2-fb16-7d00-8886-5713327ee967][Due]]
+*** [[id:01a2907f-0808-76ca-a0b7-370b5089e5f4][Stage]]
+**** [[id:01a2907f-0809-7b40-b829-f632870f83dd][Done]]
+*** [[id:01a2907f-0809-7ebe-8dee-9e0adca11a26][Due]]
 **** <2026-09-30 Wed>
 :PROPERTIES:
-:ID: 01a28fe2-fb38-76fc-aa1b-32e0181f8678
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-082b-741c-988c-f6cb79abebcc
+:CREATED: [2026-12-19 Sat 22:49]
 :END:
-** [[id:01a28fe2-fb38-799c-ba88-bcbc91d605e2][Cut the portfolio down to six pieces]]
-** [[id:01a28fe2-fb38-7190-964d-3699e5cccbb3][Rewrite the about page]]
-** [[id:01a28fe2-fb38-7980-b3f4-b4a4bc9adb0d][Launch]]
-* Ask [[id:01a28fe2-fb22-7f32-ba2e-75dceb35eb59][Elio Brandt]] if he would teach a one-day lettering workshop  :idea:
+** [[id:01a2907f-082b-7eea-97ba-9d8cc0654187][Cut the portfolio down to six pieces]]
+** [[id:01a2907f-082b-76e7-b55b-43b6e034d2d6][Rewrite the about page]]
+** [[id:01a2907f-082c-72c4-97d8-c273ff0581e3][Launch]]
+* Ask [[id:01a2907f-0815-7ed2-b5fb-b02cab3295aa][Elio Brandt]] if he would teach a one-day lettering workshop  :idea:
 :PROPERTIES:
-:ID: 01a28fe2-fb3f-79c1-b5f8-fe23127743ba
+:ID: 01a2907f-0832-7723-84a2-10383893397f
 :CREATED: [2026-06-30 Tue 14:00]
 :END:

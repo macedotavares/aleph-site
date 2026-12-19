@@ -1305,8 +1305,8 @@
   "op": "add",
   "parent": "$d0418",
   "text": "Asked the baker if I could photograph the sign. She said yes, and gave me a bun.",
-  "as": "r63",
-  "created": "2026-04-18 08:26"
+  "as": "baker1",
+  "created": "2026-04-18 08:25"
  },
  {
   "op": "day",
@@ -1317,19 +1317,19 @@
   "op": "add",
   "parent": "$d0612",
   "text": "Started planning the walking trip: @[dolo]",
-  "as": "r64",
-  "created": "2026-06-12 08:22"
+  "as": "r63",
+  "created": "2026-06-12 08:21"
  },
  {
   "op": "add",
   "parent": "$d0612",
   "text": "Hut booking opens in two weeks",
-  "as": "r65",
-  "created": "2026-06-12 08:25"
+  "as": "r64",
+  "created": "2026-06-12 08:28"
  },
  {
   "op": "task",
-  "id": "$r65",
+  "id": "$r64",
   "state": "todo"
  },
  {
@@ -1341,8 +1341,8 @@
   "op": "add",
   "parent": "$d0719",
   "text": "Finished @[henri]. A slow book for a slow day.",
-  "as": "r66",
-  "created": "2026-07-19 08:19"
+  "as": "r65",
+  "created": "2026-07-19 08:18"
  },
  {
   "op": "day",
@@ -1353,22 +1353,22 @@
   "op": "add",
   "parent": "$d0904",
   "text": "Day one on the trail. Eleven kilometres, one wrong turn.",
-  "as": "r67",
-  "created": "2026-09-04 08:20"
+  "as": "trail1",
+  "created": "2026-09-04 08:18"
  },
  {
   "op": "add",
   "parent": "$d0904",
   "text": "Lunch at a hut with a view of three ridges",
-  "as": "r68",
-  "created": "2026-09-04 08:26"
+  "as": "trail2",
+  "created": "2026-09-04 08:21"
  },
  {
   "op": "add",
   "parent": "$d0904",
   "text": "Blisters: a small lesson in socks",
-  "as": "r69",
-  "created": "2026-09-04 08:33"
+  "as": "trail3",
+  "created": "2026-09-04 08:24"
  },
  {
   "op": "day",
@@ -1379,7 +1379,7 @@
   "op": "add",
   "parent": "$d0906",
   "text": "Rest day. Read, drew the ridge line, slept in the afternoon.",
-  "as": "r70",
+  "as": "rest1",
   "created": "2026-09-06 08:18"
  },
  {
@@ -1391,7 +1391,7 @@
   "op": "add",
   "parent": "$d0909",
   "text": "Back at the desk. Brief for the catalogue agreed with @[marta].",
-  "as": "r71",
+  "as": "r66",
   "created": "2026-09-09 08:19"
  },
  {
@@ -1403,15 +1403,15 @@
   "op": "add",
   "parent": "$d1014",
   "text": "Chose the paper for the catalogue: uncoated, warm white.",
-  "as": "r72",
-  "created": "2026-10-14 08:20"
+  "as": "paper1",
+  "created": "2026-10-14 08:19"
  },
  {
   "op": "add",
   "parent": "$d1014",
   "text": "Rang @[dev] to ask about proofs. Two days, closed Mondays.",
-  "as": "r73",
-  "created": "2026-10-14 08:26"
+  "as": "r67",
+  "created": "2026-10-14 08:24"
  },
  {
   "op": "day",
@@ -1422,8 +1422,8 @@
   "op": "add",
   "parent": "$d1104",
   "text": "Priced a small run of the zine. See the costs under @[zine].",
-  "as": "r74",
-  "created": "2026-11-04 08:22"
+  "as": "r68",
+  "created": "2026-11-04 08:21"
  },
  {
   "op": "day",
@@ -1434,15 +1434,15 @@
   "op": "add",
   "parent": "$d1203",
   "text": "Notebook check: eleven books so far this year, nine of them good.",
-  "as": "r75",
-  "created": "2026-12-03 08:18"
+  "as": "r69",
+  "created": "2026-12-03 08:22"
  },
  {
   "op": "add",
   "parent": "$d1203",
   "text": "Reading group at @[noor]'s. We argued about endings for an hour.",
-  "as": "r76",
-  "created": "2026-12-03 08:22"
+  "as": "r70",
+  "created": "2026-12-03 08:25"
  },
  {
   "op": "day",
@@ -1453,87 +1453,87 @@
   "op": "add",
   "parent": "$d1217",
   "text": "Morning pages",
-  "as": "r77",
-  "created": "2026-12-17 07:45"
+  "as": "morning1",
+  "created": "2026-12-17 07:43"
  },
  {
   "op": "add",
-  "parent": "$r77",
+  "parent": "$morning1",
   "text": "Dark at half seven. Tea, then the window, then the page.",
-  "as": "r78",
-  "created": "2026-12-17 07:51"
+  "as": "r71",
+  "created": "2026-12-17 07:47"
  },
  {
   "op": "add",
-  "parent": "$r77",
+  "parent": "$morning1",
   "text": "The catalogue is nearly there. I can feel it in the way I keep rearranging the same three images.",
-  "as": "r79",
-  "created": "2026-12-17 07:58"
+  "as": "r72",
+  "created": "2026-12-17 07:52"
  },
  {
   "op": "add",
-  "parent": "$r77",
+  "parent": "$morning1",
   "text": "Note to self: stop adding, start removing.",
-  "as": "r80",
-  "created": "2026-12-17 08:01"
+  "as": "r73",
+  "created": "2026-12-17 07:58"
  },
  {
   "op": "add",
   "parent": "$d1217",
   "text": "Catalogue call with @[marta]",
-  "as": "r81",
-  "created": "2026-12-17 10:04",
+  "as": "r74",
+  "created": "2026-12-17 10:07",
   "note": "Thirty minutes, and she had read everything."
  },
  {
   "op": "add",
-  "parent": "$r81",
+  "parent": "$r74",
   "text": "She likes the uncoated stock and the quiet cover",
-  "as": "r82",
-  "created": "2026-12-17 10:09"
+  "as": "r75",
+  "created": "2026-12-17 10:10"
  },
  {
   "op": "add",
-  "parent": "$r81",
+  "parent": "$r74",
   "text": "Wants the last spread empty, as I suggested",
-  "as": "r83",
-  "created": "2026-12-17 10:15"
+  "as": "r76",
+  "created": "2026-12-17 10:14"
  },
  {
   "op": "add",
-  "parent": "$r81",
+  "parent": "$r74",
   "text": "Thinks the captions are too small. Test one at nine points before I argue.",
-  "as": "r84",
-  "created": "2026-12-17 10:22"
+  "as": "r77",
+  "created": "2026-12-17 10:19"
  },
  {
   "op": "add",
-  "parent": "$r81",
+  "parent": "$r74",
   "text": "Follow-ups",
-  "as": "r85",
+  "as": "r78",
   "created": "2026-12-17 10:25"
  },
  {
   "op": "clone",
   "id": "$c4",
-  "to": "$r85"
+  "to": "$r78"
  },
  {
   "op": "add",
-  "parent": "$r85",
+  "parent": "$r78",
   "text": "Test captions at nine points",
   "as": "cap9",
-  "created": "2026-12-17 10:28",
+  "created": "2026-12-17 10:31",
   "tags": [
    "task"
   ]
  },
  {
   "op": "add",
-  "parent": "$r85",
+  "parent": "$r78",
   "text": "Email @[sunniva] about the cover typeface",
   "as": "mailsun",
-  "created": "2026-12-17 10:31",
+  "created": "2026-12-17 10:37",
   "tags": [
    "task"
   ]
@@ -1552,107 +1552,107 @@
   "op": "add",
   "parent": "$d1217",
   "text": "Reading",
-  "as": "r86",
-  "created": "2026-12-17 13:34"
+  "as": "r79",
+  "created": "2026-12-17 13:37"
  },
  {
   "op": "add",
-  "parent": "$r86",
+  "parent": "$r79",
   "text": "Chapter 6 of @[small]: the rule nobody wrote down is the one everybody follows.",
-  "as": "r87",
-  "created": "2026-12-17 13:39"
+  "as": "r80",
+  "created": "2026-12-17 13:40"
  },
  {
   "op": "add",
-  "parent": "$r86",
+  "parent": "$r79",
   "text": "Added @[slowly] to the pile for the holidays.",
-  "as": "r88",
-  "created": "2026-12-17 13:45"
+  "as": "r81",
+  "created": "2026-12-17 13:44"
  },
  {
   "op": "add",
   "parent": "$d1217",
   "text": "An idea on the walk home: @[readlog]",
-  "as": "r89",
-  "created": "2026-12-17 16:27"
+  "as": "r82",
+  "created": "2026-12-17 16:25"
  },
  {
   "op": "add",
   "parent": "$d1217",
   "text": "Hours on the catalogue this week",
-  "as": "r90",
-  "created": "2026-12-17 16:30"
+  "as": "r83",
+  "created": "2026-12-17 16:31"
  },
  {
   "op": "add",
-  "parent": "$r90",
+  "parent": "$r83",
   "text": "Monday =3.5",
-  "as": "r91",
-  "created": "2026-12-17 16:34"
+  "as": "r84",
+  "created": "2026-12-17 16:38"
  },
  {
   "op": "formula",
-  "id": "$r91",
+  "id": "$r84",
   "text": "Monday =3.5"
  },
  {
   "op": "add",
-  "parent": "$r90",
+  "parent": "$r83",
   "text": "Tuesday =4",
-  "as": "r92",
-  "created": "2026-12-17 16:39"
+  "as": "r85",
+  "created": "2026-12-17 16:41"
  },
  {
   "op": "formula",
-  "id": "$r92",
+  "id": "$r85",
   "text": "Tuesday =4"
  },
  {
   "op": "add",
-  "parent": "$r90",
+  "parent": "$r83",
   "text": "Wednesday =2.5",
-  "as": "r93",
+  "as": "r86",
   "created": "2026-12-17 16:45"
  },
  {
   "op": "formula",
-  "id": "$r93",
+  "id": "$r86",
   "text": "Wednesday =2.5"
  },
  {
   "op": "add",
-  "parent": "$r90",
+  "parent": "$r83",
   "text": "Thursday =5",
-  "as": "r94",
-  "created": "2026-12-17 16:52"
+  "as": "r87",
+  "created": "2026-12-17 16:50"
  },
  {
   "op": "formula",
-  "id": "$r94",
+  "id": "$r87",
   "text": "Thursday =5"
  },
  {
   "op": "add",
-  "parent": "$r90",
+  "parent": "$r83",
   "text": "Total =SUM(ABOVE)",
-  "as": "r95",
-  "created": "2026-12-17 16:55"
+  "as": "r88",
+  "created": "2026-12-17 16:56"
  },
  {
   "op": "formula",
-  "id": "$r95",
+  "id": "$r88",
   "text": "Total =SUM(ABOVE)"
  },
  {
   "op": "add",
   "parent": "$d1217",
   "text": "Bought oranges",
-  "as": "r96",
-  "created": "2026-12-17 16:59"
+  "as": "r89",
+  "created": "2026-12-17 17:03"
  },
  {
   "op": "task",
-  "id": "$r96",
+  "id": "$r89",
   "state": "todo"
  },
  {
@@ -1664,15 +1664,15 @@
   "op": "add",
   "parent": "$d1218",
   "text": "Quiet day. Laid out spreads 5 to 8 and left them alone overnight.",
-  "as": "r97",
-  "created": "2026-12-18 08:20"
+  "as": "r90",
+  "created": "2026-12-18 08:18"
  },
  {
   "op": "add",
   "parent": "$d1218",
   "text": "Asked @[elio] if the lettering survey can move to February. He said yes.",
-  "as": "r98",
-  "created": "2026-12-18 08:26"
+  "as": "r91",
+  "created": "2026-12-18 08:22"
  },
  {
   "op": "day",
@@ -1683,19 +1683,258 @@
   "op": "add",
   "parent": "$d1219",
   "text": "Saturday. Market, then the long walk, then a proper look at the proof.",
-  "as": "r99",
-  "created": "2026-12-19 08:22"
+  "as": "r92",
+  "created": "2026-12-19 08:20"
  },
  {
   "op": "add",
   "parent": "$d1219",
   "text": "Pick up the proof from @[dev]",
-  "as": "r100",
-  "created": "2026-12-19 08:25"
+  "as": "r93",
+  "created": "2026-12-19 08:26"
  },
  {
   "op": "task",
-  "id": "$r100",
+  "id": "$r93",
   "state": "todo"
+ },
+ {
+  "op": "place",
+  "name": "United Kingdom",
+  "lat": 54,
+  "lon": -2.5,
+  "radius": 500000,
+  "as": "uk"
+ },
+ {
+  "op": "place",
+  "name": "Bristol",
+  "lat": 51.4545,
+  "lon": -2.5879,
+  "radius": 10000,
+  "as": "bristol",
+  "within": "$uk"
+ },
+ {
+  "op": "place",
+  "name": "Home",
+  "lat": 51.4609,
+  "lon": -2.5942,
+  "radius": 50,
+  "as": "home",
+  "within": "$bristol"
+ },
+ {
+  "op": "place",
+  "name": "The studio",
+  "lat": 51.4572,
+  "lon": -2.5834,
+  "radius": 50,
+  "as": "studio",
+  "within": "$bristol"
+ },
+ {
+  "op": "place",
+  "name": "The corner bakery",
+  "lat": 51.4681,
+  "lon": -2.5853,
+  "radius": 50,
+  "as": "bakery",
+  "within": "$bristol"
+ },
+ {
+  "op": "place",
+  "name": "Bath",
+  "lat": 51.3811,
+  "lon": -2.359,
+  "radius": 10000,
+  "as": "bath",
+  "within": "$uk"
+ },
+ {
+  "op": "place",
+  "name": "Italy",
+  "lat": 42.8,
+  "lon": 12.5,
+  "radius": 500000,
+  "as": "italy"
+ },
+ {
+  "op": "place",
+  "name": "The Dolomites",
+  "lat": 46.43,
+  "lon": 11.85,
+  "radius": 30000,
+  "as": "dolomites",
+  "within": "$italy"
+ },
+ {
+  "op": "place",
+  "name": "Tre Cime di Lavaredo",
+  "lat": 46.6187,
+  "lon": 12.3028,
+  "radius": 1000,
+  "as": "lavaredo",
+  "within": "$dolomites"
+ },
+ {
+  "op": "place",
+  "name": "Ortisei",
+  "lat": 46.5746,
+  "lon": 11.6713,
+  "radius": 1000,
+  "as": "ortisei",
+  "within": "$dolomites"
+ },
+ {
+  "op": "place",
+  "name": "Bolzano",
+  "lat": 46.4983,
+  "lon": 11.3548,
+  "radius": 10000,
+  "as": "bolzano",
+  "within": "$italy"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$morning1"
+  ],
+  "place": "$home"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$paper1"
+  ],
+  "place": "$studio"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$baker1"
+  ],
+  "place": "$bakery"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$trail1",
+   "$rest1"
+  ],
+  "place": "$dolomites"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$trail2"
+  ],
+  "place": "$ortisei"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$trail3"
+  ],
+  "place": "$lavaredo"
+ },
+ {
+  "op": "day",
+  "date": "2026-03-21",
+  "as": "d0321"
+ },
+ {
+  "op": "add",
+  "parent": "$d0321",
+  "text": "A day out in @[bath]. Found a second-hand copy of @[maps]",
+  "as": "r94",
+  "created": "2026-03-21 08:22"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r94"
+  ],
+  "place": "$bath"
+ },
+ {
+  "op": "add",
+  "parent": "$d0321",
+  "text": "The light on the stone at four o clock is the colour I want for the cover.",
+  "as": "r95",
+  "created": "2026-03-21 08:25"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r95"
+  ],
+  "place": "$bath"
+ },
+ {
+  "op": "day",
+  "date": "2026-08-30",
+  "as": "d0830"
+ },
+ {
+  "op": "add",
+  "parent": "$d0830",
+  "text": "Night train booked to @[bolzano]. Seat 41, by the window.",
+  "as": "r96",
+  "created": "2026-08-30 08:19"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r96"
+  ],
+  "place": "$home"
+ },
+ {
+  "op": "add",
+  "parent": "$d0830",
+  "text": "Packed: boots, the small sketchbook, two pencils, one very good sandwich.",
+  "as": "r97",
+  "created": "2026-08-30 08:24"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r97"
+  ],
+  "place": "$home"
+ },
+ {
+  "op": "day",
+  "date": "2026-09-03",
+  "as": "d0903"
+ },
+ {
+  "op": "add",
+  "parent": "$d0903",
+  "text": "Arrived in @[bolzano] at nine. Coffee, then the bus up the valley.",
+  "as": "r98",
+  "created": "2026-09-03 08:21"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r98"
+  ],
+  "place": "$bolzano"
+ },
+ {
+  "op": "add",
+  "parent": "$d0903",
+  "text": "First view of the ridge from the bus. I stopped drawing and just looked.",
+  "as": "r99",
+  "created": "2026-09-03 08:28"
+ },
+ {
+  "op": "made-at",
+  "ids": [
+   "$r99"
+  ],
+  "place": "$bolzano"
  }
 ]

@@ -5,85 +5,99 @@
 #+title: Tags
 * task
 :PROPERTIES:
-:ID: 01a28fe2-fb0b-7d6e-9759-7855cd5a37ee
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-07fe-7e72-842e-b4c08ed6098e
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: neutral
 :TASK: on
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb0b-7a2f-9b57-681295bb832d
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-07fe-75be-9f88-17503e3dbc4e
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
 * book
 :PROPERTIES:
-:ID: 01a28fe2-fb0d-7b36-934a-5a74dc93a6a9
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0800-745a-85b8-b164a156cc4f
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: purple
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb0d-75b2-b891-11f9658ecef8
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0800-7dbd-8a11-0ba459e5082e
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
-*** [[ref:01a28fe2-fb0e-7aca-98f9-44f82d7211c2][Author]]
-*** [[ref:01a28fe2-fb0f-7054-a1f3-39a640765a7b][Status]]
-*** [[ref:01a28fe2-fb11-7353-be74-41cb7692ef06][Rating]]
-*** [[ref:01a28fe2-fb11-7906-817b-101fbfe447c0][Finished]]
+*** [[ref:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[ref:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
+*** [[ref:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
+*** [[ref:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
 * person
 :PROPERTIES:
-:ID: 01a28fe2-fb12-7f6d-a1e1-4c0084ee1f91
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0805-793e-ad87-7deeadb2e7d2
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: cyan
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb12-7846-abc1-ca324042fb53
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0805-7720-9b66-d8ad7c271183
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
-*** [[ref:01a28fe2-fb13-7713-972a-f27133d4d743][Role]]
+*** [[ref:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
 * project
 :PROPERTIES:
-:ID: 01a28fe2-fb14-75f8-9d4e-a3f1d1673a6b
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0807-7cca-a98e-df4e399f6dff
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: teal
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb14-7217-9285-8e74bb477459
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-0807-7164-9317-dc4235a0e3a0
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
-*** [[ref:01a28fe2-fb14-7518-bbf7-542a534fb359][Stage]]
-*** [[ref:01a28fe2-fb16-7d00-8886-5713327ee967][Due]]
-*** [[ref:01a28fe2-fb17-7f3c-8a6e-2200cf3f7929][Client]]
+*** [[ref:01a2907f-0808-76ca-a0b7-370b5089e5f4][Stage]]
+*** [[ref:01a2907f-0809-7ebe-8dee-9e0adca11a26][Due]]
+*** [[ref:01a2907f-080a-7783-b810-33372f8003b5][Client]]
 * idea
 :PROPERTIES:
-:ID: 01a28fe2-fb18-77a9-aef9-a5212b5fc6d1
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-080b-752c-99ce-0d6ed8933eaa
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: yellow
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb18-7dc7-b7b6-2f9aec82a8dd
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-080b-7989-aa0d-848bb2843ece
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
 * expense
 :PROPERTIES:
-:ID: 01a28fe2-fb19-7363-8963-a8498b3fb5e5
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-080c-7f2d-82d4-8cb262dc662e
+:CREATED: [2026-12-19 Sat 22:49]
 :COLOR: maroon
 :END:
 ** Fields
 :PROPERTIES:
-:ID: 01a28fe2-fb19-73e6-9eb8-83791834127b
-:CREATED: [2026-12-19 Sat 19:59]
+:ID: 01a2907f-080c-7f82-9e0e-e877b83e57a8
+:CREATED: [2026-12-19 Sat 22:49]
 :KIND: fields
 :END:
-*** [[ref:01a28fe2-fb19-7ccd-8454-08d776429601][Price]]
-*** [[ref:01a28fe2-fb1a-7bb7-ba35-01238456ac36][Qty]]
-*** [[ref:01a28fe2-fb1b-7337-aac0-65a3398c8d0a][Total]]
+*** [[ref:01a2907f-080d-7f40-86af-d27e588b4290][Price]]
+*** [[ref:01a2907f-080d-7a65-b02a-50bca58b019f][Qty]]
+*** [[ref:01a2907f-080e-7dc1-b184-88259256e321][Total]]
+* place
+:PROPERTIES:
+:ID: 01a2907f-084b-78c4-b547-9d4d9c7327e5
+:CREATED: [2026-12-19 Sat 22:49]
+:COLOR: green
+:ALEPH_ROLE: places
+:END:
+** Fields
+:PROPERTIES:
+:ID: 01a2907f-084b-7d53-9669-5d7091a8af1d
+:CREATED: [2026-12-19 Sat 22:49]
+:KIND: fields
+:END:
+*** [[ref:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
