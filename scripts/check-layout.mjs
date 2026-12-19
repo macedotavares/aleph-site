@@ -84,7 +84,10 @@ for (const page of pagesIn(dist)) {
         // On one row, the name and the menu's words sit on the same centre line.
         const textBox = el => {
           const range = document.createRange()
-          range.selectNodeContents([...el.childNodes].filter(n => n.nodeType === 3).at(-1))
+          const words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+          let last
+          while (words.nextNode()) last = words.currentNode
+          range.selectNodeContents(last)
           return range.getBoundingClientRect()
         }
         const nameBox = textBox(document.querySelector('header .name'))
@@ -151,6 +154,63 @@ for (const page of pagesIn(dist)) {
       await tab.close()
     }
   }
+}
+// The icon and the capital letters of the name share a centre line, measured from the pixels at 4x
+// (a box proves nothing: line leading and glyph spacing sit inside it). Within 0.75 px, in both schemes.
+for (const scheme of ['light', 'dark']) {
+  const tab = await browser.newPage({ viewport: { width: 1200, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
+  await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
+  await tab.evaluate(() => document.fonts.ready)
+  const box = await tab.evaluate(() => document.querySelector('header .name').getBoundingClientRect().toJSON())
+  const shot = await tab.screenshot({ clip: { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 } })
+  const reader = await browser.newPage()
+  const spots = await reader.evaluate(async base64 => {
+    const img = new Image()
+    img.src = 'data:image/png;base64,' + base64
+    await img.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = img.width
+    canvas.height = img.height
+    const g = canvas.getContext('2d')
+    g.drawImage(img, 0, 0)
+    const d = g.getImageData(0, 0, canvas.width, canvas.height).data
+    const bg = [d[0], d[1], d[2]]
+    const inked = i => Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 90
+    const columns = []
+    for (let x = 0; x < canvas.width; x++) {
+      let on = false
+      for (let y = 0; y < canvas.height && !on; y++) on = inked((y * canvas.width + x) * 4)
+      columns.push(on)
+    }
+    const runs = []
+    let start = -1
+    columns.forEach((on, x) => {
+      if (on && start < 0) start = x
+      if (!on && start >= 0) {
+        runs.push([start, x])
+        start = -1
+      }
+    })
+    const span = ([from, to]) => {
+      let top = Infinity
+      let bottom = -1
+      for (let y = 0; y < canvas.height; y++)
+        for (let x = from; x < to; x++)
+          if (inked((y * canvas.width + x) * 4)) {
+            top = Math.min(top, y)
+            bottom = Math.max(bottom, y)
+          }
+      return [top, bottom]
+    }
+    const gap = runs.findIndex((run, i) => i > 0 && run[0] - runs[i - 1][1] > 12)
+    const icon = runs.slice(0, gap).map(span)
+    const letter = span(runs[gap])
+    return { icon: [Math.min(...icon.map(s => s[0])), Math.max(...icon.map(s => s[1]))], letter }
+  }, shot.toString('base64'))
+  const off = (spots.icon[0] + spots.icon[1] - spots.letter[0] - spots.letter[1]) / 2 / 4
+  if (Math.abs(off) > 0.75) problems.push(`the logo's icon and the name's capitals are ${Math.abs(off).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+  await reader.close()
+  await tab.close()
 }
 // Every page is reached from at least one other page (the menu, the footer or a link in the text).
 for (const page of pagesIn(dist)) {

@@ -33,7 +33,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
   <body>
     <div class="bar">
     <header>
-      <a class="name" href={BASE + '/'}><img src={BASE + '/logo.svg'} alt="" width="28" height="28" />Aleph</a>
+      <a class="name" href={BASE + '/'}><img src={BASE + '/logo.svg'} alt="" width="28" height="28" /><span>Aleph</span></a>
       <nav>
         {
           pages.map((p: any) => (

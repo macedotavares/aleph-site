@@ -83,3 +83,7 @@ Claude keeps `src/pages/roadmap.md` current (the author's standing instruction, 
 - Three horizons, Now, Next and Later, plus Maybe for ideas not scheduled. No dates.
 - Each item says what a person will be able to do. No stage codes, backlog numbers or code terms.
 - Move an item to the changelog's next entry when it ships, and take it off the roadmap.
+
+## The Download page
+
+Claude keeps these parts of `src/pages/download.md` current at every release (the author's standing instruction, 2026-12-19): the file names of the installers (the release's assets), the system requirements, the size of the Mac download, the state of the Windows, Linux and iPhone builds, and the build steps (copied from the app repository's README). The rest of the page is the author's.

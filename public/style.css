@@ -31,8 +31,10 @@ header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1.25rem 1.5rem
 main > * { max-width: var(--width); }
 /* The frame is wide enough for a menu of eight on one line; it wraps below that. */
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; }
-header .name { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 650; color: var(--text); text-decoration: none; }
+header .name { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--title); font-size: 1.25rem; font-weight: 650; color: var(--text); text-decoration: none; }
 header .name img { height: 1.75rem; width: auto; }
+/* Trim the name to the height of its capitals, so the icon beside it centres on the letters and not on the line. */
+header .name span { text-box: trim-both cap alphabetic; }
 nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 nav a[aria-current='page'] { color: var(--text); }
