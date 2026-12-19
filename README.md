@@ -40,3 +40,11 @@ Upload the contents of `dist/` to any web host.
 ## The layout check
 
 `pnpm check` fails when the layout breaks: sideways scrolling, a menu link wrapped onto two lines or running off the screen, an image or table wider than the screen, two links overlapping, a scrollbar shifting the layout between a short page and a long one, or the logo and text out of line. It runs on every page, so a new page is covered with no setup. Run it before you publish.
+
+## Visit counts
+
+The site can count visits with [GoatCounter](https://www.goatcounter.com): no cookies, no personal data, no banner to accept. Create a free account, choose a site code, and write it in `site.config.mjs`. Until then the site counts nothing. `pnpm dev` never counts, only the built site does. Mention it on the Privacy page.
+
+## Look
+
+The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Serif 4 for headings, all served from the site itself. The logo is `public/logo.svg`.
