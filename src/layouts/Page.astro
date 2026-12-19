@@ -5,6 +5,9 @@ const { frontmatter } = Astro.props
 const pages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
   .filter((p: any) => p.frontmatter.menu !== undefined)
   .sort((a: any, b: any) => a.frontmatter.menu - b.frontmatter.menu)
+const footerPages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
+  .filter((p: any) => p.frontmatter.footer !== undefined)
+  .sort((a: any, b: any) => a.frontmatter.footer - b.frontmatter.footer)
 const here = Astro.url.pathname.replace(/\/$/, '') || '/'
 ---
 
@@ -33,6 +36,11 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/'
     <main>
       <slot />
     </main>
-    <footer>© {new Date().getFullYear()} Miguel Tavares</footer>
+    <footer>
+      <nav>
+        {footerPages.map((p: any) => <a href={p.url}>{p.frontmatter.title}</a>)}
+      </nav>
+      <p>© {new Date().getFullYear()} Miguel Tavares</p>
+    </footer>
   </body>
 </html>

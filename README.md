@@ -19,6 +19,7 @@ menu: 3
 - `title` is the browser tab's title and the menu's label.
 - `menu` puts the page in the menu, in that order. Leave it out and the page exists but stays off the menu.
 - `layout` stays as written. Pages inside a folder need one more `../` for each folder level.
+- `footer` puts the page in the footer links, in that order, for pages that need no place in the menu.
 - `description` (optional) is the line search engines show.
 
 Pictures go in `public/` and are written as `![what it shows](/photo.jpg)`.
