@@ -1,0 +1,95 @@
+// Opens every built page in a real browser at phone to desktop widths and fails when the
+// layout breaks: sideways scrolling, a menu or footer link wrapped onto two lines, a link
+// running off the screen, an image wider than its column, or a page with no menu at all.
+// Run it with `pnpm check`. It reads only the finished site in dist/.
+import { createServer } from 'node:http'
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
+import { extname, join, resolve } from 'node:path'
+import { chromium } from 'playwright'
+
+const dist = resolve('dist')
+const WIDTHS = [320, 375, 480, 600, 768, 1024, 1440]
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' }
+
+function pagesIn(dir, base = '') {
+  return readdirSync(dir).flatMap(name => {
+    const path = join(dir, name)
+    if (statSync(path).isDirectory()) return pagesIn(path, `${base}/${name}`)
+    return name === 'index.html' ? [base || '/'] : []
+  })
+}
+
+if (!existsSync(dist)) {
+  console.error('No dist/: run `pnpm build` first (`pnpm check` does).')
+  process.exit(2)
+}
+
+const server = createServer((req, res) => {
+  let path = join(dist, decodeURIComponent(req.url.split('?')[0]))
+  if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html')
+  if (!existsSync(path)) {
+    res.writeHead(404).end('not found')
+    return
+  }
+  res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(readFileSync(path))
+})
+await new Promise(done => server.listen(0, done))
+const origin = `http://localhost:${server.address().port}`
+
+// Real scrollbars (headless hides them), so a page with one and a page without can be compared.
+const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
+const anchors = new Map()
+const problems = []
+for (const page of pagesIn(dist)) {
+  for (const scheme of ['light', 'dark']) {
+    for (const width of WIDTHS) {
+      const tab = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: scheme })
+      await tab.goto(origin + page, { waitUntil: 'networkidle' })
+      const found = await tab.evaluate(() => {
+        const out = []
+        const doc = document.documentElement
+        if (doc.scrollWidth > doc.clientWidth) out.push(`the page scrolls sideways (${doc.scrollWidth}px in ${doc.clientWidth}px)`)
+        if (!document.querySelector('header nav a')) out.push('no menu: the page has no layout, or no page has a menu number')
+        for (const a of document.querySelectorAll('header a, footer a')) {
+          const r = a.getBoundingClientRect()
+          const line = parseFloat(getComputedStyle(a).lineHeight) || 24
+          if (r.height > line * 1.5) out.push(`link "${a.textContent.trim()}" wraps onto two lines`)
+          if (r.right > doc.clientWidth + 0.5 || r.left < -0.5) out.push(`link "${a.textContent.trim()}" runs off the screen`)
+        }
+        for (const el of document.querySelectorAll('main img, main video, main iframe, main table, main pre')) {
+          const r = el.getBoundingClientRect()
+          if (r.right > doc.clientWidth + 0.5) out.push(`a ${el.tagName.toLowerCase()} is wider than the screen`)
+        }
+        const links = [...document.querySelectorAll('header a')].map(a => a.getBoundingClientRect())
+        for (let i = 0; i < links.length; i++)
+          for (let j = i + 1; j < links.length; j++) {
+            const a = links[i], b = links[j]
+            if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push('two header links overlap')
+          }
+        return [...new Set(out)]
+      })
+      // The header and the text column sit in the same place on every page.
+      const spots = await tab.evaluate(() => {
+        const left = sel => document.querySelector(sel)?.getBoundingClientRect().left
+        return { logo: left('header .name'), menu: left('header nav a'), text: left('main > *') }
+      })
+      if (Math.abs(spots.logo - spots.text) > 0.5) found.push('the logo and the text do not share a left edge')
+      const key = `${width}${scheme}`
+      const first = anchors.get(key)
+      if (first === undefined) anchors.set(key, { page, ...spots })
+      else
+        for (const part of ['logo', 'menu', 'text'])
+          if (Math.abs(first[part] - spots[part]) > 0.5) found.push(`the ${part} sits ${Math.round(spots[part] - first[part])}px from where it sits on ${first.page} (a scrollbar shifting the layout?)`)
+      for (const f of found) problems.push(`${page} at ${width}px, ${scheme}: ${f}`)
+      await tab.close()
+    }
+  }
+}
+await browser.close()
+server.close()
+
+if (problems.length > 0) {
+  console.error(`Layout problems (${problems.length}):\n- ${problems.join('\n- ')}`)
+  process.exit(1)
+}
+console.log(`Layout is sound: ${pagesIn(dist).length} pages at ${WIDTHS.length} widths, light and dark.`)

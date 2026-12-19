@@ -23,17 +23,24 @@ body {
   color: var(--text);
   font: 1.0625rem/1.65 var(--font);
 }
-header, main, footer { max-width: var(--width); margin: 0 auto; padding: 1.25rem 1.5rem; }
-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+/* Header, text and footer share one frame and one left edge; the text itself keeps a readable line length. */
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1.25rem 1.5rem; }
+main > * { max-width: var(--width); }
+/* The frame is wide enough for a menu of eight on one line; it wraps below that. */
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
 header .name { font-weight: 650; color: var(--text); text-decoration: none; }
-nav { display: flex; gap: 1.25rem; }
-nav a { color: var(--muted); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 nav a[aria-current='page'] { color: var(--text); }
 a { color: var(--accent); }
 h1, h2, h3 { line-height: 1.25; margin: 2rem 0 0.75rem; }
 h1 { font-size: 2rem; margin-top: 1rem; }
-img { max-width: 100%; height: auto; }
+img, video, iframe { max-width: 100%; height: auto; }
+main { overflow-wrap: anywhere; }
+table { display: block; max-width: 100%; overflow-x: auto; }
 pre, code { font-family: var(--mono); font-size: 0.9em; }
 pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: color-mix(in srgb, var(--text) 7%, transparent); }
 blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
 footer { color: var(--muted); font-size: 0.875rem; }
+/* Reserve the scrollbar's space on every page, so a short page and a long one lay out alike. */
+html { scrollbar-gutter: stable; }

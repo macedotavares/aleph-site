@@ -32,6 +32,11 @@ The look is `public/style.css`: its first lines hold the colours, the fonts and 
 pnpm install
 pnpm dev        # a live preview at http://localhost:4321
 pnpm build      # the finished site, as plain files in dist/
+pnpm check      # builds, then opens every page in a browser at phone to desktop widths, light and dark
 ```
 
 Upload the contents of `dist/` to any web host.
+
+## The layout check
+
+`pnpm check` fails when the layout breaks: sideways scrolling, a menu link wrapped onto two lines or running off the screen, an image or table wider than the screen, two links overlapping, a scrollbar shifting the layout between a short page and a long one, or the logo and text out of line. It runs on every page, so a new page is covered with no setup. Run it before you publish.

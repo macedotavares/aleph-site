@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "astro build && node scripts/check-layout.mjs"
   },
   "dependencies": {
     "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }

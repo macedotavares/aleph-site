@@ -1,7 +1,6 @@
 ---
 layout: ../layouts/Page.astro
 title: Aleph
-menu: 1
 ---
 
 # Aleph
