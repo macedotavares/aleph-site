@@ -1,0 +1,38 @@
+---
+// The frame around every Markdown page: a header with the menu, the page, a footer.
+// The menu lists every page that has a `menu` number in its front matter, in that order.
+const { frontmatter } = Astro.props
+const pages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
+  .filter((p: any) => p.frontmatter.menu !== undefined)
+  .sort((a: any, b: any) => a.frontmatter.menu - b.frontmatter.menu)
+const here = Astro.url.pathname.replace(/\/$/, '') || '/'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{frontmatter.title}</title>
+    {frontmatter.description && <meta name="description" content={frontmatter.description} />}
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="name" href="/">Aleph</a>
+      <nav>
+        {
+          pages.map((p: any) => (
+            <a href={p.url} aria-current={p.url.replace(/\/$/, '') === here || (p.url === '/' && here === '/') ? 'page' : undefined}>
+              {p.frontmatter.title}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>© {new Date().getFullYear()} Miguel Tavares</footer>
+  </body>
+</html>

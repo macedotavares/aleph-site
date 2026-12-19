@@ -1,0 +1,39 @@
+/* The whole look of the site. Change the values at the top to restyle it. */
+:root {
+  --text: #1c1c1e;
+  --muted: #6b6b70;
+  --background: #ffffff;
+  --accent: #3b5bdb;
+  --width: 40rem;
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ececee;
+    --muted: #9a9aa2;
+    --background: #161618;
+    --accent: #8ea2ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem/1.65 var(--font);
+}
+header, main, footer { max-width: var(--width); margin: 0 auto; padding: 1.25rem 1.5rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+header .name { font-weight: 650; color: var(--text); text-decoration: none; }
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current='page'] { color: var(--text); }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 2rem; margin-top: 1rem; }
+img { max-width: 100%; height: auto; }
+pre, code { font-family: var(--mono); font-size: 0.9em; }
+pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
+footer { color: var(--muted); font-size: 0.875rem; }

@@ -1,29 +1,36 @@
-# Aleph's website
+# Aleph's site
 
-The project page for [Aleph](https://github.com/macedotavares/aleph), built with Astro. This repository holds the site only. It was `packages/site` inside the Aleph repository until 2026-12-18, and its history came with it.
+A static site written in Markdown and built with [Astro](https://astro.build). It has no connection to the app's code.
 
-## Layout
+## Write
 
-The site reads Aleph's `@aleph/org` and `@aleph/shared` packages, and a few of the app's files (design tokens, glyphs, the e2e ink helper). Clone the two repositories side by side:
+Every page is a Markdown file in `src/pages/`. The file's name is its address (`notes.md` is `/notes`, `src/pages/guide/start.md` is `/guide/start`).
 
-```
-parent/
-  aleph/        github.com/macedotavares/aleph, installed with `pnpm install`
-  aleph-site/   this repository
-```
-
-## Commands
+A page starts with a few lines between `---` marks:
 
 ```
-pnpm install --ignore-workspace
-pnpm build          # static HTML into dist/
-pnpm test           # unit tests
-pnpm test:e2e       # Playwright
-pnpm content        # re-export the words and pictures from the workspace's CMS node
+---
+layout: ../layouts/Page.astro
+title: Notes
+menu: 3
+---
 ```
 
-## Known state
+- `title` is the browser tab's title and the menu's label.
+- `menu` puts the page in the menu, in that order. Leave it out and the page exists but stays off the menu.
+- `layout` stays as written. Pages inside a folder need one more `../` for each folder level.
+- `description` (optional) is the line search engines show.
 
-`test/glyphs.test.ts` and `test/tokens.test.ts` fail: the app's tokens and halo moved after the site copied them. The failures predate the move.
+Pictures go in `public/` and are written as `![what it shows](/photo.jpg)`.
 
-The words come from the author's private workspace, so this repository stays private.
+The look is `public/style.css`: its first lines hold the colours, the fonts and the page width.
+
+## Run
+
+```
+pnpm install
+pnpm dev        # a live preview at http://localhost:4321
+pnpm build      # the finished site, as plain files in dist/
+```
+
+Upload the contents of `dist/` to any web host.
