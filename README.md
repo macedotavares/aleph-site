@@ -62,3 +62,12 @@ The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pag
 ## The top bar
 
 The bar stays at the top of the screen. It slides away when you scroll down and returns at the first scroll up, at the top of the page, or when the keyboard moves focus into it. `pnpm check` tests this on every page. With scripts off the bar stays in place.
+
+## The changelog
+
+Claude writes the entry at every Aleph release (the author's standing instruction, 2026-12-19). Newest entry on top of `src/pages/changelog.md`.
+
+- Heading: `## Aleph <version> · <day month year>`, then one sentence saying what the release is about.
+- Sections, in this order, each left out when empty: **What's new** (features, each a bold phrase saying what you can do, then one sentence), **What's better** (things that got faster, clearer or easier, in the same words), **What's fixed** (a short bundle grouped by area, no causes, no file names), **Not here yet** (only when something people would expect is missing).
+- No stage codes, backlog numbers or code terms. Say what a person can do now.
+- Source: the commits and closed backlog items since the previous tag.
