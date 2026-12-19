@@ -35,6 +35,7 @@ The first release for everyone. Aleph is an outliner for thinking, with notes th
 - **Plain files you own.** Your notes are Org files in a folder. Open them in Emacs or any text editor, and Aleph reads your changes back. A folder synced by iCloud, Dropbox, OneDrive or Syncthing keeps several computers in step.
 - **An iPhone companion.** Read your whole graph, search it, and capture into today's page. Aleph on the Mac files what you capture. For now it installs from Xcode.
 - **Connect an AI app.** A switch in Settings lets an AI app read and write your workspace. It is off until you turn it on, and each change it makes can be undone.
+- **Print and export.** Print a page, or export it as PDF, Markdown or Word.
 - **Quick capture, a command palette and your own shortcuts.** Capture a thought from any app into today's page with a global shortcut, and rebind any key.
 
 ### What's better
@@ -53,7 +54,7 @@ The first release for everyone. Aleph is an outliner for thinking, with notes th
 ### Not here yet
 
 - Publishing blocks, sharing a node and working together live. These come in later phases.
-- Exporting to Markdown or HTML, and importing from other tools.
+- Importing from other tools, and exporting a whole workspace in one go.
 - A table view for search results.
 - Editing on the iPhone.
 - Windows and Linux installers exist but are unsigned and untested. The Mac app is the one to use today.

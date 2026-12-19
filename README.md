@@ -75,3 +75,11 @@ Claude writes the entry at every Aleph release (the author's standing instructio
 ## Every page is linked
 
 `pnpm check` fails when a page exists that no other page links to. Put a page in the menu (`menu: <number>`), in the footer (`footer: <number>`), or link to it from another page.
+
+## The roadmap
+
+Claude keeps `src/pages/roadmap.md` current (the author's standing instruction, 2026-12-19), at every release and whenever the plan moves: a phase starts, finishes or is reordered. The source is the app repository's roadmap and backlog.
+
+- Three horizons, Now, Next and Later, plus Maybe for ideas not scheduled. No dates.
+- Each item says what a person will be able to do. No stage codes, backlog numbers or code terms.
+- Move an item to the changelog's next entry when it ships, and take it off the roadmap.
