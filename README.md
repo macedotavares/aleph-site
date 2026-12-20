@@ -53,7 +53,7 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 
 - The pictures of the app are in `public/screenshots/`, two for each: `graph-light.png` and `graph-dark.png`. They come from the mock workspace (`mock-workspace/`, invented notes) through `scripts/mock-workspace-shots.mjs`, and `public/screenshots/` holds copies scaled to 1600 px wide.
 - In a page, write the name without the ending and give the link the title `shot`: `![What it shows](screenshots/graph "shot")`. The picture for the visitor's theme is drawn.
-- The footer has Auto, Light and Dark. Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. `pnpm check` tries all three on both kinds of screen.
+- The top bar has three icon buttons: a screen (Auto), a sun (Light) and a moon (Dark). Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. `pnpm check` tries all three on both kinds of screen.
 
 ## Publish
 
@@ -93,3 +93,7 @@ Claude keeps `src/pages/roadmap.md` current (the author's standing instruction, 
 ## The Download page
 
 Claude keeps these parts of `src/pages/download.md` current at every release (the author's standing instruction, 2026-12-19): the file names of the installers (the release's assets), the system requirements, the size of the Mac download, the state of the Windows, Linux and iPhone builds, and the build steps (copied from the app repository's README). The rest of the page is the author's.
+
+## Unpublished pages
+
+A page taken off the site lives in `unpublished/`, outside `src/pages/`, so it has no address and no menu entry. Move it back into `src/pages/` to publish it again.

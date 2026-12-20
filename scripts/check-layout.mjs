@@ -155,7 +155,7 @@ for (const page of pagesIn(dist)) {
     }
   }
 }
-// The theme choice in the footer: Dark and Light override the screen's scheme, stay after a reload, and Auto
+// The theme choice in the top bar: Dark and Light override the screen's scheme, stay after a reload, and Auto
 // hands the choice back to the screen. Each screenshot follows it, and only the one in use is fetched.
 {
   const shotsPage = pagesIn(dist).find(p => /features/.test(p)) ?? pagesIn(dist)[0]
@@ -180,7 +180,7 @@ for (const page of pagesIn(dist)) {
     expect('background', s.background, screen === 'dark' ? dark : light, 'Auto follows the screen')
     expect('screenshots', [...new Set(s.shots)], [screen], 'Auto follows the screen')
     for (const [choice, bg] of [['dark', dark], ['light', light]]) {
-      await tab.getByRole('button', { name: choice, exact: false }).click()
+      await tab.getByRole('button', { name: choice[0].toUpperCase() + choice.slice(1), exact: true }).click()
       s = await state(tab)
       expect(`background after ${choice}`, s.background, bg, 'the choice beats the screen')
       expect(`screenshots after ${choice}`, [...new Set(s.shots)], [choice], 'the pictures follow the choice')
@@ -188,7 +188,7 @@ for (const page of pagesIn(dist)) {
       s = await state(tab)
       expect(`${choice} after a reload`, [s.background, s.pressed], [bg, [choice]], 'the choice is kept')
     }
-    await tab.getByRole('button', { name: 'auto', exact: false }).click()
+    await tab.getByRole('button', { name: 'Auto, follow my screen' }).click()
     s = await state(tab)
     expect('background after Auto', s.background, screen === 'dark' ? dark : light, 'Auto hands the choice back')
     await context.close()
@@ -248,6 +248,43 @@ for (const scheme of ['light', 'dark']) {
   }, shot.toString('base64'))
   const off = (spots.icon[0] + spots.icon[1] - spots.letter[0] - spots.letter[1]) / 2 / 4
   if (Math.abs(off) > 0.75) problems.push(`the logo's icon and the name's capitals are ${Math.abs(off).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+  await reader.close()
+  await tab.close()
+}
+// The three theme icons share a centre line with the menu's capitals, measured from the pixels at 4x. Within 0.75 px, in both schemes.
+for (const scheme of ['light', 'dark']) {
+  const tab = await browser.newPage({ viewport: { width: 1200, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
+  await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
+  await tab.evaluate(() => document.fonts.ready)
+  const at = await tab.evaluate(() => {
+    const rect = e => e.getBoundingClientRect().toJSON()
+    return { header: rect(document.querySelector('header')), link: rect(document.querySelector('.menu nav a')), buttons: [...document.querySelectorAll('.theme button')].map(rect) }
+  })
+  const shot = await tab.screenshot({ clip: { x: at.header.x, y: at.header.y, width: at.header.width, height: at.header.height } })
+  const reader = await browser.newPage()
+  const centres = await reader.evaluate(async ({ base64, link, buttons, x0 }) => {
+    const img = new Image()
+    img.src = 'data:image/png;base64,' + base64
+    await img.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = img.width
+    canvas.height = img.height
+    const g = canvas.getContext('2d')
+    g.drawImage(img, 0, 0)
+    const d = g.getImageData(0, 0, canvas.width, canvas.height).data
+    const bg = [d[0], d[1], d[2]]
+    const inked = (x, y) => { const i = (y * canvas.width + x) * 4; return Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 60 }
+    const centre = (from, to) => {
+      let top = Infinity
+      let bottom = -1
+      for (let y = 0; y < canvas.height; y++)
+        for (let x = Math.round(from * 4); x < Math.round(to * 4); x++)
+          if (inked(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y) }
+      return (top + bottom) / 2 / 4
+    }
+    return { capital: centre(link.x - x0, link.x - x0 + 9), icons: buttons.map(b => centre(b.x - x0 + 8, b.x - x0 + b.width - 8)) }
+  }, { base64: shot.toString('base64'), link: at.link, buttons: at.buttons, x0: at.header.x })
+  for (const c of centres.icons) if (Math.abs(c - centres.capital) > 0.75) problems.push(`a theme icon and the menu's capitals are ${Math.abs(c - centres.capital).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
   await reader.close()
   await tab.close()
 }
