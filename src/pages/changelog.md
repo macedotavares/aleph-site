@@ -6,7 +6,7 @@ footer: 3
 
 # Changelog
 
-_What changed in each release, newest first. Every release is also on [GitHub](https://github.com/macedotavares/aleph/releases)._
+_Every release is also on [GitHub](https://github.com/macedotavares/aleph/releases)._
 
 ## Aleph 0.1.78 · 19 December 2026
 

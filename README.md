@@ -43,7 +43,7 @@ Upload the contents of `dist/` to any web host.
 
 ## Visit counts
 
-The site can count visits with [GoatCounter](https://www.goatcounter.com): no cookies, no personal data, no banner to accept. Create a free account, choose a site code, and write it in `site.config.mjs`. Until then the site counts nothing. `pnpm dev` never counts, only the built site does. Mention it on the Privacy page.
+The site can count visits with [GoatCounter](https://www.goatcounter.com): no cookies, no personal data, no banner to accept. Create a free account, choose a site code, and write it in `site.config.mjs`. Until then the site counts nothing. `pnpm dev` never counts, only the built site does. Mention it on the Privacy page, which is in `unpublished/` for now: publish it again before turning counting on.
 
 ## Look
 

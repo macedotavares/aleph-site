@@ -6,8 +6,6 @@ menu: 3
 
 # How it works
 
-_The idea behind Aleph, in plain words._
-
 ## Your notes are files
 
 Plain Org files in a folder you own. Open them in any editor, with or without Aleph.

@@ -6,11 +6,9 @@ menu: 4
 
 # Download
 
-_Aleph is free. The Mac app is the one to use today._
+## Mac
 
 [Download for Mac](https://github.com/macedotavares/aleph/releases/latest/download/Aleph.dmg "primary") [All releases](https://github.com/macedotavares/aleph/releases "secondary")
-
-## Mac
 
 For Macs with Apple silicon (M1 or later). The download is about 300 MB.
 
@@ -27,7 +25,7 @@ Installers for both are on the [releases page](https://github.com/macedotavares/
 - **Windows:** download `Aleph-Setup.exe`. Windows shows a SmartScreen warning at the first install. Choose More info, then Run anyway.
 - **Linux:** download the AppImage or the `.deb` package.
 
-If you try one and something breaks, [tell us](https://github.com/macedotavares/aleph/issues).
+If you try one and something breaks, [please tell me](https://github.com/macedotavares/aleph/issues).
 
 ## iPhone
 
@@ -35,9 +33,9 @@ There is no download for the iPhone companion yet. For now it is built onto a ph
 
 ## Updates
 
-On the Mac, Aleph checks for new versions in the background, downloads them, and installs them the next time you restart. You can turn automatic updates off and choose when to download. Aleph never installs an older version over a newer one. See [what changed in each release](./changelog).
+On the Mac, Aleph checks for new versions in the background, downloads them, and installs them the next time you restart. You can turn automatic updates off and choose when to download. See [what changed in each release](./changelog).
 
-## Your notes stay yours
+## Your notes are safe if you uninstall
 
 Your notes live in a folder, as plain text files. Uninstalling Aleph leaves that folder alone, and you can open the files in any text editor.
 

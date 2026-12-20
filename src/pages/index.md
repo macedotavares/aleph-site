@@ -11,14 +11,36 @@ Aleph works with bullets like [Workflowy](https://workflowy.com), is local-first
 
 >Although Linux and Windows ports are available, only the Mac version is properly tested. [See how you can help change that](./open-source.md).
 
-[Download](./download "primary") [See how it works](./how-it-works "secondary")
+[Download](./download "primary")
 
-## Three things to know
+## Some screenshots
 
-- **It’s currently being developed**, and will be for a long time. Right now, it’s local-only and single user. Check the [roadmap](./roadmap.md) for the long-term vision.
-- **I started to build Aleph for myself**, to scratch my own itches.
-- **Third thing.** One line or more.
+<div class="gallery">
 
-## A picture
+![The graph: notes, people, places and the links between them](screenshots/feature-graph "shot")
+Graph
 
-Add a screenshot or a short video of the app here: `![What it shows](/screenshot.png)`, with the file in `public/`.
+![A page with a cover, an emoji icon and a warm accent colour](screenshots/feature-customisation "shot")
+Make it yours
+
+![Trails between a book and a project, with the nodes along each path](screenshots/feature-trails "shot")
+Trails
+
+![The Notebook as an outline: nested rows, each of them a page of its own](screenshots/feature-outlines "shot")
+Outliner
+
+![The Map zoomed in on Bristol and Bath, with the notes made there beside it](screenshots/feature-map-zoom "shot")
+Map**
+
+![A PDF open in Aleph, with the passage clipped as a note under it](screenshots/feature-pdf-clippings "shot")
+PDF clippings
+
+![A day in the Calendar, with notes, a call and a formula that adds up the week's hours](screenshots/day "shot")
+Calendar and formulas
+
+![A saved search with its live results](screenshots/feature-search-saved "shot")
+Saved searches
+
+</div>
+
+See the full list on the [features page](./features).
