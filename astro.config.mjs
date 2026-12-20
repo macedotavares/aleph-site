@@ -26,6 +26,14 @@ function links() {
           if (!to.startsWith(BASE + '/') && to !== BASE) to = BASE + to
           node.url = to + (hash === undefined ? '' : '#' + hash)
         }
+        if (node.type === 'image' && node.title === 'shot') {
+          // A screenshot: ![What it shows](screenshots/graph "shot") draws public/screenshots/graph-light.png,
+          // and graph-dark.png when the theme is dark (the visitor's choice in the footer, or else their screen's).
+          const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          node.type = 'html'
+          node.value = `<span class="shot"><img class="for-light" src="${node.url}-light.png" alt="${alt}" width="1600" height="1025" loading="lazy"><img class="for-dark" src="${node.url}-dark.png" alt="${alt}" width="1600" height="1025" loading="lazy"></span>`
+          return
+        }
         if (node.type === 'link' && (node.title === 'primary' || node.title === 'secondary')) {
           props.className = ['button', node.title]
           node.title = null

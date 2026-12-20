@@ -142,7 +142,7 @@ for (const page of pagesIn(dist)) {
       // Every link, picture and file the page names exists at the address it names (once a page).
       if (width === WIDTHS[0] && scheme === 'light') {
         const addresses = await tab.evaluate(() =>
-          [...new Set([...document.querySelectorAll('a[href], img[src], link[href]')].map(e => e.href ?? e.src).filter(u => u.startsWith(location.origin)))],
+          [...new Set([...document.querySelectorAll('a[href], img[src], link[href], source[srcset]')].map(e => e.href || e.src || new URL(e.srcset, location.href).href).filter(u => u.startsWith(location.origin)))],
         )
         linkedFrom.set(page, addresses.map(url => new URL(url).pathname.replace(/\/$/, '')))
         for (const url of addresses) {
@@ -153,6 +153,45 @@ for (const page of pagesIn(dist)) {
       for (const f of found) problems.push(`${page} at ${width}px, ${scheme}: ${f}`)
       await tab.close()
     }
+  }
+}
+// The theme choice in the footer: Dark and Light override the screen's scheme, stay after a reload, and Auto
+// hands the choice back to the screen. Each screenshot follows it, and only the one in use is fetched.
+{
+  const shotsPage = pagesIn(dist).find(p => /features/.test(p)) ?? pagesIn(dist)[0]
+  const state = tab => tab.evaluate(() => {
+    const shown = [...document.querySelectorAll('.shot img')].filter(i => getComputedStyle(i).display !== 'none')
+    return {
+      background: getComputedStyle(document.body).backgroundColor,
+      shots: shown.map(i => (i.src.match(/-(light|dark)\.png/) ?? [])[1]),
+      pressed: [...document.querySelectorAll('.theme button[aria-pressed="true"]')].map(b => b.dataset.themeChoice),
+    }
+  })
+  const dark = 'rgb(22, 22, 24)', light = 'rgb(255, 255, 255)'
+  for (const screen of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 1024, height: 800 }, colorScheme: screen })
+    const tab = await context.newPage()
+    await tab.goto(origin + BASE + shotsPage, { waitUntil: 'networkidle' })
+    const expect = (what, got, want, why) => {
+      if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`theme switcher, screen ${screen}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)} (${why})`)
+    }
+    let s = await state(tab)
+    expect('Auto starts pressed', s.pressed, ['auto'], 'no choice made yet')
+    expect('background', s.background, screen === 'dark' ? dark : light, 'Auto follows the screen')
+    expect('screenshots', [...new Set(s.shots)], [screen], 'Auto follows the screen')
+    for (const [choice, bg] of [['dark', dark], ['light', light]]) {
+      await tab.getByRole('button', { name: choice, exact: false }).click()
+      s = await state(tab)
+      expect(`background after ${choice}`, s.background, bg, 'the choice beats the screen')
+      expect(`screenshots after ${choice}`, [...new Set(s.shots)], [choice], 'the pictures follow the choice')
+      await tab.reload({ waitUntil: 'networkidle' })
+      s = await state(tab)
+      expect(`${choice} after a reload`, [s.background, s.pressed], [bg, [choice]], 'the choice is kept')
+    }
+    await tab.getByRole('button', { name: 'auto', exact: false }).click()
+    s = await state(tab)
+    expect('background after Auto', s.background, screen === 'dark' ? dark : light, 'Auto hands the choice back')
+    await context.close()
   }
 }
 // The icon and the capital letters of the name share a centre line, measured from the pixels at 4x

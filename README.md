@@ -49,6 +49,12 @@ The site can count visits with [GoatCounter](https://www.goatcounter.com): no co
 
 The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Serif 4 for headings, all served from the site itself. The logo is `public/logo.svg`.
 
+## Screenshots and the theme
+
+- The pictures of the app are in `public/screenshots/`, two for each: `graph-light.png` and `graph-dark.png`. They come from the mock workspace (`mock-workspace/`, invented notes) through `scripts/mock-workspace-shots.mjs`, and `public/screenshots/` holds copies scaled to 1600 px wide.
+- In a page, write the name without the ending and give the link the title `shot`: `![What it shows](screenshots/graph "shot")`. The picture for the visitor's theme is drawn.
+- The footer has Auto, Light and Dark. Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. `pnpm check` tries all three on both kinds of screen.
+
 ## Publish
 
 The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pages` branch of the `aleph` repository. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`); the `/aleph` in front is added for you, from `site.config.mjs`.

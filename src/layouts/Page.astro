@@ -27,6 +27,10 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
     <title>{frontmatter.title}</title>
     {frontmatter.description && <meta name="description" content={frontmatter.description} />}
     <link rel="icon" type="image/svg+xml" href={BASE + '/logo.svg'} />
+    <script is:inline>
+      // The visitor's theme choice, applied before the page paints so it never flashes the other one.
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
+    </script>
     <link rel="stylesheet" href={BASE + '/style.css'} />
     {counting && <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>}
   </head>
@@ -52,8 +56,32 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
       <nav>
         {footerPages.map((p: any) => <a href={at(p.url)}>{p.frontmatter.title}</a>)}
       </nav>
+      <div class="theme" role="group" aria-label="Theme" hidden>
+        <button type="button" data-theme-choice="auto">Auto</button>
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+      </div>
       <p>© {new Date().getFullYear()} Miguel Tavares</p>
     </footer>
+    <script is:inline>
+      // Auto follows the screen; Light and Dark are remembered in this browser only (no cookie, nothing sent anywhere).
+      const picker = document.querySelector('.theme')
+      const saved = () => { try { return localStorage.getItem('theme') } catch { return null } }
+      const mark = () => {
+        const now = saved() === 'light' || saved() === 'dark' ? saved() : 'auto'
+        picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === now)))
+      }
+      picker.addEventListener('click', e => {
+        const choice = e.target.closest('button')?.dataset.themeChoice
+        if (!choice) return
+        try { choice === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', choice) } catch {}
+        if (choice === 'auto') delete document.documentElement.dataset.theme
+        else document.documentElement.dataset.theme = choice
+        mark()
+      })
+      mark()
+      picker.hidden = false
+    </script>
     <script is:inline>
       // The top bar slides away when you scroll down and comes back at the first scroll up, at the top of the page, or when a key puts focus in it.
       const bar = document.querySelector('.bar')
