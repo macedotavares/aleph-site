@@ -1,9 +1,24 @@
-// Screenshots of the mock workspace in a scratch build of Aleph, light and dark.
-//   node scripts/mock-workspace-shots.mjs [reuse|day]
-// ALEPH_REPO names the Aleph checkout (default: ../aleph, beside this repository); it needs its
-// packages installed. A scratch folder holds the copy of the workspace Aleph writes into.
+// Screenshots of the mock workspace in a build of Aleph, light and dark, one function per feature.
+//   node scripts/mock-workspace-shots.mjs [feature ...]      (no names: every feature)
+// Features, in the order they run (customisation last: it changes the colours and puts them back):
+//   home day map map-zoom outlines tags search graph trails formulas history pdf pinned customisation
+//
+// Environment:
+//   ALEPH_REPO   the Aleph checkout (default ../aleph beside this repository); its packages must be installed.
+//   ALEPH_APP    path of an Aleph.app (required), e.g. <repo>/packages/desktop/release/mac-arm64/Aleph.app.
+//   VISIBLE=1    a real window on the main display, captured by its own window id with `screencapture -l`
+//                (native material and traffic lights show; whatever stands in front stays out of the picture).
+//                Without it the app runs hidden and the pictures come from playwright's page.screenshot.
+//   ALEPH_DATA   (VISIBLE only) a user-data folder whose config.json opens a COPY of the workspace.
+//                Reset the copy with: rm -rf "<workspace>" && cp -R mock-workspace "<workspace>" && rm "<workspace>/README.md"
+//   ALEPH_WS     (pdf feature) the workspace copy's folder; defaults to the one config.json in ALEPH_DATA names.
+// Aleph writes into the copy it opens: never point this at a real workspace. The window is made the key
+// window before every capture, because macOS drops the sidebar's translucent material otherwise.
+// Driving goes through playwright's page API only; no OS-level keys or clicks.
+import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync, cpSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, cpSync, readFileSync, existsSync } from 'node:fs'
+import { deflateSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,70 +29,226 @@ const { _electron: electron } = require('playwright')
 const S = mkdtempSync(join(tmpdir(), 'aleph-mock-shots-'))
 const SRC = join(HERE, 'mock-workspace')
 const OUT = join(HERE, 'mock-workspace-shots')
-const parent = `${S}/mock/final`; const ws = `${parent}/Field Notes`, userData = `${parent}/data`
-const reuse = process.argv[2] === 'reuse'
-const dayOnly = process.argv[2] === 'day'
-if (!reuse && !dayOnly) { rmSync(parent, { recursive: true, force: true }); mkdirSync(userData, { recursive: true }); cpSync(SRC, ws, { recursive: true }); writeFileSync(`${userData}/config.json`, JSON.stringify({ workspaceDir: ws })) }
+const VISIBLE = process.env.VISIBLE === '1'
+const parent = `${S}/mock/final`; const ws = `${parent}/Field Notes`, userData = VISIBLE ? process.env.ALEPH_DATA : `${parent}/data`
+const wsDir = VISIBLE ? (process.env.ALEPH_WS ?? JSON.parse(readFileSync(join(userData, 'config.json'), 'utf8')).workspaceDir) : ws
+const wanted = process.argv.slice(2)
+const want = (name) => wanted.length === 0 || wanted.includes(name)
+if (!VISIBLE) { rmSync(parent, { recursive: true, force: true }); mkdirSync(userData, { recursive: true }); cpSync(SRC, ws, { recursive: true }); writeFileSync(`${userData}/config.json`, JSON.stringify({ workspaceDir: ws })) }
 mkdirSync(OUT, { recursive: true })
-// ALEPH_APP is the path of an Aleph.app built into a scratch folder (never the app you have open; see
-// docs/testing.md in the Aleph repository), e.g. <scratch>/release/mac-arm64/Aleph.app.
-if (!process.env.ALEPH_APP) throw new Error('Set ALEPH_APP to a scratch build of Aleph.app')
+if (!process.env.ALEPH_APP) throw new Error('Set ALEPH_APP to an Aleph.app (never package into the release folder while your own Aleph runs)')
 const app = await electron.launch({ executablePath: join(process.env.ALEPH_APP, 'Contents/MacOS/Aleph'),
   args: [`--user-data-dir=${userData}`, '--use-mock-keychain', '--force-device-scale-factor=2'],
-  env: { ...process.env, ALEPH_BACKGROUND: '1', ALEPH_UPDATES: '0' } })
+  env: { ...process.env, ...(VISIBLE ? {} : { ALEPH_BACKGROUND: '1' }), ALEPH_UPDATES: '0' } })
+const myPid = await app.evaluate(() => process.pid)
+console.log('app pid', myPid)
 const lines = []; app.on('console', m => lines.push(m.text()))
 const page = await app.firstWindow(); page.on('pageerror', e => lines.push('PAGEERROR ' + e.message))
-await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 0, y: 0, width: 1440, height: 1000 }))
+await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1440, height: 1000 }))
 await page.waitForSelector('.sidebar-item-label')
 await page.waitForTimeout(3000)
-if (reuse) { console.log('reopened; lines:', lines.join(' | ')); await app.close(); process.exit(0) }
 
-const bulletOf = async (name) => {
-  const h = await page.evaluateHandle((name) => {
-    const el = [...document.querySelectorAll('*')].find(e => e.textContent.trim().startsWith(name) && ![...e.children].some(c => c.textContent.trim().startsWith(name)) && e.closest('.outline-item'))
-    return el.closest('.outline-item').querySelector('.outline-item-bullet')
-  }, name)
-  await h.asElement().click(); await page.waitForTimeout(1000)
-}
-const unfoldAll = async (rounds = 3) => {
-  for (let r = 0; r < rounds; r++) {
-    const n = await page.locator('.outline-item-bullet-halo.is-shown').count()
-    for (let i = n - 1; i >= 0; i--) { await page.locator('.outline-item-bullet-halo.is-shown').nth(i).locator('xpath=..').locator('.outline-item-bullet').click().catch(() => {}); await page.waitForTimeout(250) }
+const sleep = (ms) => page.waitForTimeout(ms)
+// The window must be the key window, or the sidebar loses its translucent material.
+const focusWin = async () => {
+  if (!VISIBLE) return
+  // A locked screen or another app in front can hold focus for a while: keep trying for up to ~10 minutes.
+  for (let round = 0; round < 30; round++) {
+    for (let i = 0; i < 6; i++) {
+      await app.evaluate(({ app, BrowserWindow }) => { app.focus({ steal: true }); const w = BrowserWindow.getAllWindows()[0]; w.show(); w.moveTop(); w.focus() })
+      await sleep(700 + i * 150)
+      if (await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused())) return
+    }
+    console.log('window not key yet, waiting'); await sleep(20000)
   }
+  throw new Error('the window never became the key window')
 }
-const shot = async (name) => { if (dayOnly && !name.startsWith('day')) return; return shot0(name) }
-const shot0 = async (name) => { await page.waitForTimeout(1200); await page.screenshot({ path: `${OUT}/${name}.png` }) }
+const isKey = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused())
+const shot = async (name) => {
+  await page.mouse.move(1300, 5); await sleep(1200)
+  if (!VISIBLE) return page.screenshot({ path: `${OUT}/${name}.png` })
+  // Focus, capture at once, and keep the picture only if the window was key before and after.
+  for (let i = 0; i < 6; i++) {
+    await focusWin()
+    const wins = JSON.parse(execFileSync('osascript', ['-l', 'JavaScript', join(HERE, 'scripts/window-id.js'), String(myPid)]).toString())
+    const win = wins.filter(([, r, on]) => on && r.Height > 700).sort((a, b) => b[1].Height - a[1].Height)[0]
+    if (!win) throw new Error(`no window for pid ${myPid}`)
+    const before = await isKey()
+    execFileSync('screencapture', ['-x', '-o', '-l', String(win[0]), `${OUT}/${name}.png`])
+    if (before && await isKey()) { console.log('shot', name); return }
+    console.log('window lost focus around the capture of', name, '- retrying')
+  }
+  throw new Error(`could not capture ${name} with the window key`)
+}
 const theme = async (t) => {
   await page.getByRole('button', { name: 'Settings', exact: true }).click()
   await page.locator('.settings-pane-nav .sidebar-item', { hasText: 'Appearance' }).click()
   await page.getByRole('radio', { name: t === 'dark' ? 'Dark' : 'Light' }).click()
-  await page.waitForTimeout(2500)
+  await sleep(2500)
   await page.getByRole('button', { name: 'Close settings' }).click()
-  await page.waitForTimeout(800)
+  await sleep(800)
 }
-
-if (!dayOnly) {
-// Home: Reading and Projects open, the first search open too.
-await page.locator('.sidebar-item-label', { hasText: /^Notebook$/ }).first().click(); await page.waitForTimeout(2000)
-await page.locator('.outline-item-bullet').nth(1 /* Projects after Reading opens? */).count()
-await bulletOf('Projects'); await bulletOf('Reading')
-await bulletOf('Books I am reading')
-const chevron = page.getByText('Search', { exact: true }).first(); await chevron.click().catch(() => {})
-await page.mouse.move(1300, 5)
-await theme('light'); await shot('home-light')
-await theme('dark'); await shot('home-dark')
-
+// Both themes of one view: `setup` arranges the view once, then it is captured light and dark.
+const both = async (slug, setup) => {
+  await theme('light'); await setup(); await shot(`${slug}-light`)
+  await theme('dark'); await shot(`${slug}-dark`)
+  await theme('light')
 }
-// The rich day: Calendar, two days back from today (19 to 17 December).
-await theme('light')
-await page.locator('.sidebar-item-label', { hasText: /^Calendar$/ }).first().click(); await page.waitForTimeout(1500)
-await page.getByRole('button', { name: 'Today', exact: true }).click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(1000)
-await page.getByRole('button', { name: 'Previous day' }).click(); await page.waitForTimeout(800)
-await page.getByRole('button', { name: 'Previous day' }).click(); await page.waitForTimeout(1500)
-for (const y of [339, 284, 236, 209]) { await page.mouse.click(509, y); await page.waitForTimeout(900) }
-await page.mouse.move(1300, 5)
-console.log((await page.evaluate(() => document.body.innerText)).slice(0, 1800))
-await shot('day-light')
-await theme('dark'); await shot('day-dark')
-console.log(lines.join('\n'))
-await app.close()
+const nav = async (label) => {
+  await page.locator('.sidebar-item-label', { hasText: new RegExp(`^${label}$`) }).first().click(); await sleep(2000)
+  // A section reopens at the node last hoisted in it; Cmd+Shift+. goes up a level until the section's own page.
+  await page.mouse.move(900, 500); await page.mouse.wheel(0, -4000); await sleep(500)
+  for (let i = 0; i < 6 && label === 'Notebook' && (await page.locator('.hoist-title').count()) > 0; i++) { await page.keyboard.press('Meta+Shift+.'); await sleep(1200) }
+}
+const rowOf = (name) => page.locator('.outline-item', { has: page.locator(`:scope >> text="${name}"`) })
+// The row whose text starts with `name` and whose bullet is on top at its own centre (stale rows of
+// closed tabs stay in the DOM). Page-side code, passed as source.
+const FIND_ROW = `(name) => [...document.querySelectorAll('.outline-item')].find(it => {
+  if (it.closest('.sidebar, .sidebar-lists')) return false
+  if (!it.textContent.trim().replace(/^\\p{Extended_Pictographic}\\uFE0F?\\s*/u, '').startsWith(name)) return false
+  const b = it.querySelector('.outline-item-bullet'); if (!b) return false
+  const r = b.getBoundingClientRect(); if (!r.width) return false
+  const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+  return !!top && it.contains(top)
+})`
+const bulletOf = async (name) => (await page.evaluateHandle(`(${FIND_ROW})(${JSON.stringify(name)})?.querySelector('.outline-item-bullet')`)).asElement()
+const clickBullet = async (name) => { const b = await bulletOf(name); if (!b) { console.log('no visible bullet for', name); return }; await b.click(); await sleep(1500) }
+// A search node opens its results by its bullet; its query editor is the "Search" disclosure under it.
+const toggleFor = async (name) => (await page.evaluateHandle((name) => {
+  for (const t of document.querySelectorAll('.disclosure-toggle')) {
+    const owner = t.closest('.outline-item:not(.block-properties-item)')
+    if (owner && owner.textContent.trim().startsWith(name)) return t
+  }
+  return null
+}, name)).asElement()
+const searchOpen = async (name, editor) => {
+  let t = await toggleFor(name)
+  if (!t) { await clickBullet(name); t = await toggleFor(name) }
+  if (t && (await t.evaluate(e => e.classList.contains('is-expanded'))) !== editor) { await t.click(); await sleep(1000) }
+}
+// One tab, no side pane, nothing selected: the same start for every feature.
+const resetUi = async () => {
+  for (let i = 0; i < 12 && (await page.locator('.titlebar-tab').count()) > 1; i++) {
+    const tab = page.locator('.titlebar-tab').last(); await tab.hover(); await tab.locator('.titlebar-tab-close').click({ force: true }); await sleep(500)
+  }
+  const pane = page.locator('.titlebar-btn[aria-label="Close the side pane"], .titlebar-btn[aria-label="Close Connect"]')
+  for (let i = 0; i < 3 && (await pane.count()); i++) { await pane.first().click({ force: true }).catch(() => {}); await sleep(800) }
+  await page.keyboard.press('Escape'); await sleep(300)
+}
+// Opens a node by global search: Cmd+F, the title, Enter on the first result.
+const openNode = async (title, key = 'Enter') => {
+  await page.keyboard.press('Meta+f'); await sleep(700)
+  await page.keyboard.type(title, { delay: 40 }); await sleep(2500)
+  await page.keyboard.press(key); await sleep(2200)
+  if (await page.locator('.global-search-backdrop').count()) { await sleep(2500); await page.keyboard.press(key); await sleep(2200) }
+  if (await page.locator('.global-search-backdrop').count()) throw new Error(`global search for "${title}" did not open a node`)
+}
+// Fold state is kept in the workspace, so check before clicking: a bullet click toggles.
+const isExpanded = (name) => page.evaluate(`!!(${FIND_ROW})(${JSON.stringify(name)})?.querySelector(':scope > .outline-item-children')`)
+const setExpanded = async (name, want) => { if ((await isExpanded(name)) !== want) await clickBullet(name) }
+const hoist = async (name) => { await (await bulletOf(name)).dblclick(); await sleep(2000) }
+// Cmd+click on a pill or bullet opens a tab; Shift opens the side pane.
+
+// A row's menu (right-click), then an entry of it.
+const rowMenu = async (name, item, optional = false) => {
+  const el = await bulletOf(name); if (!el) throw new Error(`no visible row "${name}"`)
+  const b = await el.boundingBox()
+  await page.mouse.click(b.x + b.width + 120, b.y + b.height / 2, { button: 'right' }); await sleep(800)
+  const entry = page.getByText(item, { exact: true }).last()
+  if (optional && !(await entry.isVisible({ timeout: 1500 }).catch(() => false))) { await page.keyboard.press('Escape'); await sleep(500); return }
+  await entry.click(); await sleep(1800)
+}
+// The palette (Cmd+K): type an action, Enter.
+const palette = async (action) => { await page.keyboard.press('Meta+k'); await sleep(700); await page.keyboard.type(action, { delay: 40 }); await sleep(900); await page.keyboard.press('Enter'); await sleep(2200) }
+// A slider is a div with role=slider: keys move it.
+const setSlider = async (label, target) => {
+  const sl = page.getByRole('slider', { name: label }); await sl.focus()
+  const now = Number(await sl.getAttribute('aria-valuenow')); const key = target > now ? 'ArrowRight' : 'ArrowLeft'
+  for (let i = 0; i < Math.abs(target - now); i++) await page.keyboard.press(key)
+  await sleep(300)
+}
+// An invented cover picture (soft layered dunes), made here as a PNG so no real picture is needed.
+const makeCover = (path) => {
+  const W = 1600, H = 420, raw = Buffer.alloc((W * 3 + 1) * H)
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
+  const layers = [
+    { base: [233, 224, 205], top: [247, 238, 222], amp: 30, f: 0.004, ph: 0.3, y: 150 }, { base: [214, 189, 160], top: [226, 205, 178], amp: 36, f: 0.0055, ph: 1.7, y: 220 },
+    { base: [168, 150, 138], top: [188, 170, 156], amp: 30, f: 0.0075, ph: 3.1, y: 290 }, { base: [104, 98, 112], top: [128, 119, 132], amp: 22, f: 0.011, ph: 4.4, y: 350 }]
+  for (let y = 0; y < H; y++) { raw[y * (W * 3 + 1)] = 0
+    for (let x = 0; x < W; x++) { let c = mix([250, 244, 232], [240, 214, 190], y / H)
+      for (const L of layers) { const edge = L.y + L.amp * Math.sin(x * L.f + L.ph) + L.amp * 0.5 * Math.sin(x * L.f * 2.3 + L.ph * 2); if (y >= edge) c = mix(L.top, L.base, Math.min(1, (y - edge) / 120)) }
+      const o = y * (W * 3 + 1) + 1 + x * 3; raw[o] = c[0]; raw[o + 1] = c[1]; raw[o + 2] = c[2] } }
+  const crcT = new Int32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c })
+  const crc = (b) => { let c = -1; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0 }
+  const chunk = (t, d) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]) }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4); ihdr[8] = 8; ihdr[9] = 2
+  writeFileSync(path, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]))
+}
+// An invented one-page PDF (a short essay on rooms), written by hand as plain PDF objects.
+const makePdf = (path) => {
+  const lines = ['The Weight of Quiet', '', 'A room teaches you how to be in it before you have said a word.',
+    'The soft ones, with rugs and curtains, ask you to lower your voice.', 'The bare ones, all plaster and glass, hand every footstep back to you.', '',
+    'Designers talk about acoustics as if it were a number to be fixed.', 'Anyone who has waited in a good reading room knows better:', 'quiet is a material, and it has to be chosen with the same care as oak or lime.', '',
+    'Notes for the catalogue: measure less, listen longer, and write down what you hear.']
+  const esc = (t) => t.replace(/[\\()]/g, '\\$&')
+  const stream = 'BT /F1 13 Tf 72 740 Td 20 TL\n' + lines.map((l, i) => (i === 0 ? '/F1 20 Tf ' : i === 1 ? '/F1 13 Tf ' : '') + `(${esc(l)}) '`).join('\n') + '\nET'
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+  let out = '%PDF-1.4\n'; const offs = []
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n` })
+  const x = out.length
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`
+  writeFileSync(path, out, 'latin1')
+}
+// Drops a file on an element as a real drag would (Aleph copies a dropped picture into assets/).
+const dropFile = async (selector, path, name, type) => {
+  const b64 = readFileSync(path).toString('base64')
+  await page.evaluate(async ({ b64, selector, name, type }) => {
+    const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i)
+    const dt = new DataTransfer(); dt.items.add(new File([u], name, { type }))
+    const t = document.querySelector(selector); for (const n of ['dragenter', 'dragover', 'drop']) t.dispatchEvent(new DragEvent(n, { bubbles: true, cancelable: true, dataTransfer: dt }))
+  }, { b64, selector, name, type })
+  await sleep(3000)
+}
+const text = () => page.evaluate(() => document.body.innerText)
+
+const features = {
+  // Notebook, Reading and Projects open, two searches under Reading open with their results.
+  async home() {
+    await both('home', async () => {
+      await nav('Notebook'); await setExpanded('Reading', true); await setExpanded('Projects', true)
+      await searchOpen('Books I am reading', false); await searchOpen('Books waiting', false)
+      await setExpanded('Quiet Rooms catalogue', false)
+    })
+  },
+  // The rich day: Calendar, two days back from today (19 to 17 December).
+  async day() {
+    await both('day', async () => {
+      await nav('Calendar')
+      await page.getByRole('button', { name: 'Today', exact: true }).click({ timeout: 1500 }).catch(() => {}); await sleep(1000)
+      // The rich day is 17 December 2026, however many days ago that is.
+      const back = Math.round((Date.now() - Date.UTC(2026, 11, 17, 12)) / 864e5)
+      for (let i = 0; i < back; i++) { await page.getByRole('button', { name: 'Previous day' }).click(); await sleep(800) }
+      await sleep(1500)
+      // Unfold what is folded on the day, so its rows show.
+      for (let r = 0; r < 3; r++) {
+        const n = await page.locator('.outline-item-bullet-halo.is-shown').count()
+        for (let i = n - 1; i >= 0; i--) { await page.locator('.outline-item-bullet-halo.is-shown').nth(i).locator('xpath=..').locator('.outline-item-bullet').click().catch(() => {}); await sleep(250) }
+      }
+    })
+  },
+  async map() {
+    await both('map', async () => {
+      await nav('Map'); await sleep(1500); await page.getByRole('button', { name: 'Draw from the web' }).click({ timeout: 1500 }).catch(() => {}); await sleep(4000)
+      // The map keeps where it was last; zoom out to the whole of it.
+      await page.mouse.move(900, 500); for (let i = 0; i < 45; i++) { await page.mouse.wheel(0, 400); await sleep(120) }
+      await sleep(4000)
+    })
+  },
+}
+try {
+const ORDER = ['home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
+for (const name of ORDER) if (want(name)) { const fn = features[name]; console.log('feature', name); await resetUi(); await fn() }
+console.log(lines.filter(l => /PAGEERROR/.test(l)).join('\n'))
+} finally { await app.close().catch(() => {}) }
