@@ -1,0 +1,42 @@
+# Builds the site on every push to main and replaces the gh-pages branch of the aleph repository,
+# which GitHub serves at macedotavares.github.io/aleph/. The layout check runs first: a failure stops the deploy.
+name: Deploy the site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm check
+      - name: Replace gh-pages with dist/
+        env:
+          DEPLOY_KEY: ${{ secrets.ALEPH_PAGES_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=accept-new"
+          git clone --quiet --depth 1 --branch gh-pages git@github.com:macedotavares/aleph.git "$RUNNER_TEMP/pages"
+          cd "$RUNNER_TEMP/pages"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$GITHUB_WORKSPACE/dist/." .
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git -c user.name="aleph-site deploy" -c user.email="687343+macedotavares@users.noreply.github.com" commit --quiet -m "The site, built from aleph-site"
+          git push --quiet origin gh-pages
