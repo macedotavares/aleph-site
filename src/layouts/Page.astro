@@ -91,6 +91,16 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
       picker.dataset.ready = ''
     </script>
     <script is:inline>
+      // The email address is never written out in the page's source: it is put together here, so a program that only reads the HTML finds no address. Without the script, the page shows it spelled out.
+      document.querySelectorAll('.mail').forEach(el => {
+        const address = el.dataset.user + '@' + el.dataset.host
+        const link = document.createElement('a')
+        link.href = 'mailto:' + address
+        link.textContent = address
+        el.replaceWith(link)
+      })
+    </script>
+    <script is:inline>
       // The top bar slides away when you scroll down and comes back at the first scroll up, at the top of the page, or when a key puts focus in it.
       const bar = document.querySelector('.bar')
       let last = scrollY
