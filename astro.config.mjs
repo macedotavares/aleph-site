@@ -46,10 +46,55 @@ function links() {
   }
 }
 
+// An accordion: a part of a page that folds each of its sections into a question you open. Write
+// <!-- accordion --> before the first heading; the headings that follow at that heading's level become
+// the lines you click, and what sits under each, up to the next one, is its answer. The accordion ends at
+// <!-- /accordion -->, at a heading of a higher level, or at the end of the page. The markers are
+// comments, so the Markdown still reads plainly anywhere else. Each question is a <details>, so it works
+// with scripts off and from the keyboard, and the browser's find opens the answer it finds text in.
+function accordion() {
+  const marker = (node, word) => node.type === 'html' && new RegExp(`^<!--\\s*${word}\\s*-->$`).test(node.value.trim())
+  return tree => {
+    const out = []
+    let level = null // the heading level of the questions, while inside an accordion
+    let pending = false // after <!-- accordion -->, until its first heading
+    let open = null // the question being filled
+    for (const node of tree.children) {
+      if (marker(node, 'accordion')) {
+        pending = true
+        level = null
+        open = null
+        continue
+      }
+      if (marker(node, '/accordion')) {
+        pending = false
+        level = null
+        open = null
+        continue
+      }
+      if (node.type === 'heading' && pending) {
+        level = node.depth
+        pending = false
+      }
+      if (node.type === 'heading' && level !== null && node.depth < level) {
+        level = null
+        open = null
+      }
+      if (node.type === 'heading' && node.depth === level) {
+        open = { type: 'accordionItem', data: { hName: 'details', hProperties: { className: ['question'] } }, children: [] }
+        open.children.push({ type: 'accordionLabel', data: { hName: 'summary' }, children: [node] })
+        out.push(open)
+      } else if (open) open.children.push(node)
+      else out.push(node)
+    }
+    tree.children = out
+  }
+}
+
 // Static HTML into dist/.
 export default defineConfig({
   output: 'static',
   site: SITE,
   base: BASE,
-  markdown: { remarkPlugins: [links] },
+  markdown: { remarkPlugins: [links, accordion] },
 })

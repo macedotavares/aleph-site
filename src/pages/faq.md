@@ -6,6 +6,8 @@ footer: 1
 
 # FAQ
 
+<!-- accordion -->
+
 ## Is it free?
 Yes. Forever. I have absolutely no intention of making money with Aleph.
 

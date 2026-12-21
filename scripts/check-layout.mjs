@@ -194,6 +194,38 @@ for (const page of pagesIn(dist)) {
     await context.close()
   }
 }
+// An accordion (the FAQ): every answer starts closed, a click or Enter on its question opens and closes it,
+// a link to a question opens that one alone, and the line you click is tall enough to hit.
+for (const page of pagesIn(dist)) {
+  const tab = await browser.newPage({ viewport: { width: 375, height: 800 } })
+  await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+  const questions = tab.locator('main details.question')
+  const count = await questions.count()
+  if (count > 0) {
+    const fail = what => problems.push(`${page}, accordion: ${what}`)
+    const opened = () => tab.evaluate(() => [...document.querySelectorAll('main details.question')].map(d => d.open))
+    if ((await opened()).some(Boolean)) fail('an answer is open before anyone opens it')
+    for (let i = 0; i < count; i++) {
+      const summary = questions.nth(i).locator('summary')
+      if ((await summary.boundingBox()).height < 44) fail(`question ${i + 1} is under 44px tall`)
+      if ((await summary.locator('h1, h2, h3, h4, h5, h6').count()) !== 1) fail(`question ${i + 1} is not a heading`)
+    }
+    const first = questions.first().locator('summary')
+    await first.click()
+    if (!(await opened())[0]) fail('a click does not open the answer')
+    await first.click()
+    if ((await opened())[0]) fail('a second click does not close the answer')
+    await first.focus()
+    await tab.keyboard.press('Enter')
+    if (!(await opened())[0]) fail('Enter does not open the answer')
+    const id = await questions.last().locator('summary').locator('h1, h2, h3, h4, h5, h6').getAttribute('id')
+    await tab.goto('about:blank')
+    await tab.goto(origin + BASE + page + '#' + id, { waitUntil: 'networkidle' })
+    const state = await opened()
+    if (!state.at(-1) || state.slice(0, -1).some(Boolean)) fail(`a link to #${id} opens ${JSON.stringify(state)}, not the last answer alone`)
+  }
+  await tab.close()
+}
 // The icon and the capital letters of the name share a centre line, measured from the pixels at 4x
 // (a box proves nothing: line leading and glyph spacing sit inside it). Within 0.75 px, in both schemes.
 for (const scheme of ['light', 'dark']) {
