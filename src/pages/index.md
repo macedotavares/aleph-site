@@ -30,7 +30,7 @@ Trails
 Outliner
 
 ![The Map zoomed in on Bristol and Bath, with the notes made there beside it](screenshots/feature-map-zoom "shot")
-Map**
+Map
 
 ![A PDF open in Aleph, with the passage clipped as a note under it](screenshots/feature-pdf-clippings "shot")
 PDF clippings

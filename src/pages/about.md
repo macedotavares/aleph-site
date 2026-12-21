@@ -7,9 +7,7 @@ menu: 8
 # About
 
 ## The maker
-I’m Miguel Tavares, a UX/UI designer living in Porto and working at [Metyis](https://metyis.com). 
-
-I’m in my forties, and I like taking notes since elementary school.
+I’m Miguel Tavares, a UX/UI designer living in Porto and working at [Metyis](https://metyis.com). I’m in my forties, and I like taking notes since elementary school.
 
 ## Why it exists
 Over the years, I tried *many* notes apps, from the most popular to the really niche ones. 
@@ -21,13 +19,9 @@ I’ve dreamed of building my own for a long time. Decades, actually. I wanted t
 That’s what Aleph is becoming *for me* now. Sharing it with others is just a natural step: someone may appreciate it as much as I do; and [feedback](./open-source.md) from other users will help make it better.
 
 ## How I’m building it
-I couldn’t code an app to save my life. I did write a few nifty automations in Python, Bash and Javascript, but something like Aleph was way above me. Until Claude Code came along, that is.
+I couldn’t code an app to save my life. I did write a few nifty automations in Python, Bash and Javascript over the years, but something like Aleph was beyond my capabilities. Until Claude Code came along, that is.
 
-My stance on this (2020s) generation of AI is a nuanced one. I abhor the hype, the false promises, the *existential threat* fear mongering, the copyright violations; I worry that society and the economy are becoming its hostages, I fear the environmental impact of its uncontrolled growth. The list goes on.
-
-But I also find the technology fascinating and truly impressive. And, like so many people, I find myself professionally obligated to use it.
-
-So I try to make my own silver lining, i.e. use it in the best way possible to do some good.
+My stance on the 2020s generation of AI is a mixed bag[^1], but in the end it came down to whether I’d build *anything* at all using AI, or pass on the opportunity.
 
 > So, this is just AI slop?
 
@@ -49,9 +43,8 @@ Here is what that adds up to, as of 20 December 2026. I counted it from the git 
 
 None of this proves the code is good. I’m just taking Claude’s word for it. It does show, however, that the code is planned, tested, and used: **I run Aleph on my own notes every day**, and the code is [public](./open-source.md), so you can read it, judge, and **improve it**.
 
- 
-
-
 ## Get in touch
 
 I’m not big on social media. You can find me on [Mastodon](https://pkm.social/@migueltavares), though. Or write to <span class="mail" data-user="miguel" data-host="tavar.es">miguel at tavar dot es</span>.
+
+[^1]: I abhor the hype, the false promises, the fear mongering, the copyright violations; I worry that society and the economy are becoming its hostages, I fear the environmental impact of its uncontrolled growth (the list goes on). But I also find the technology fascinating and truly impressive, and I see a lot of valid use cases.
