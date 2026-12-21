@@ -118,3 +118,7 @@ Claude keeps these parts of `src/pages/download.md` current at every release (th
 ## Unpublished pages
 
 A page taken off the site lives in `unpublished/`, outside `src/pages/`, so it has no address and no menu entry. Move it back into `src/pages/` to publish it again.
+
+## Push by itself
+
+A background job on the Mac runs `scripts/autopush.sh` every 2 minutes. When `src/pages` has changes and none was saved in the last 5 minutes, it builds and checks the site, commits those pages and pushes; the push deploys the site. A page that fails the check stays unpushed and a notification says so. Its log is `~/Library/Logs/aleph-site-autopush.log`. Only `src/pages` is watched: styles and scripts are committed by hand. The job is `~/Library/LaunchAgents/com.aleph.site-autopush.plist`; stop it with `launchctl bootout gui/$(id -u)/com.aleph.site-autopush`.
