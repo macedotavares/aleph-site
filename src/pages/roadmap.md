@@ -32,9 +32,9 @@ Aleph is single-player first on purpose. Features that need a server wait until 
 
 ## Later
 
-**Phase 4: working together.** Share a node with someone and edit it live, the same node in both of your outlines, with changes arriving in a fraction of a second and each person's cursor visible.
+**Phase 4: working together.** Share a node with someone and edit it live. The same node appears in both of your outlines, changes arrive in a fraction of a second, and you see each person's cursor.
 
-**Phase 5: the Aleph Federation Network.** Every workspace becomes a node in an open network of addressable blocks. You can link to, browse and search blocks that live in other people's workspaces, without a central company in the middle.
+**Phase 5: the Aleph Federation Network.** Every workspace becomes a node in an open network of addressable blocks. You can link to, browse and search blocks that live in other people's workspaces. No central company runs the network.
 
 ## Follow along
 
