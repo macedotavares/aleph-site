@@ -65,6 +65,27 @@ The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pag
 - A link to another site (`https://…`) opens in a new tab.
 - A link titled `primary` or `secondary` is drawn as a button: `[Download](./download "primary") [See how it works](./how-it-works "secondary")`. Buttons placed side by side on one line sit in a row.
 
+## Accordions
+
+A part of a page can fold into questions you open one by one, as the FAQ does. Write `<!-- accordion -->` on a line of its own before the first heading of that part:
+
+```
+<!-- accordion -->
+
+## Is it free?
+Yes.
+
+## Does it work offline?
+Yes.
+
+<!-- /accordion -->
+```
+
+- Each heading at the level of the first one becomes a line you click; what sits under it, up to the next one, is its answer.
+- The accordion ends at `<!-- /accordion -->`, at a heading of a higher level (a `#` under `##` questions), or at the end of the page. Leave the closing line out when the accordion runs to the end.
+- The markers are comments, so GitHub and any other Markdown reader show the page as plain headings.
+- A link to a question (`/faq#is-it-free`) opens its answer. `pnpm check` tests every accordion: answers start closed, a click or Enter opens one, a link opens the one it names.
+
 ## The top bar
 
 The bar stays at the top of the screen. It slides away when you scroll down and returns at the first scroll up, at the top of the page, or when the keyboard moves focus into it. `pnpm check` tests this on every page. With scripts off the bar stays in place.

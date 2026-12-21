@@ -6,6 +6,8 @@ footer: 1
 
 # FAQ
 
+<!-- accordion -->
+
 ## Is it free?
 Yes. Forever. I have absolutely no intention of making money with Aleph.
 
@@ -28,4 +30,6 @@ Aleph’s biggest strength is combining the best parts of several other apps, wi
 
 In short: Tana, which in my opinion is one of the best out there, is cloud-based and a paid subscription. Aleph is local-first and completely free.
 
-In addition to this, I also added some features I missed, like map and graph views, Trails, Excel-style formulas, etc. See the full list in the [Features](./features.md) page.
+In addition to this, I also added some features I missed, like map and graph views, Trails, Excel-style formulas, etc.
+
+See the full list in the [Features](./features.md) page.
