@@ -21,7 +21,7 @@ Your notes stay as plain files in a local folder. Aleph is free and open source.
 
 </div>
 
-Aleph works with bullets like [Workflowy](https://workflowy.com), is local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/).
+Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s some more  magic sprinkled on top.
 
 <div class="points">
 
