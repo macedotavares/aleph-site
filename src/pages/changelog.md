@@ -19,22 +19,22 @@ The first release for everyone. Aleph is an outliner for thinking, with notes th
 - **Write in an outline.** Every line is a block you can nest under another. Any block can turn into a page, a tag, a field, a saved search or a link, so one tool covers notes, lists and structured data.
 - **Fold, zoom and split.** Click a bullet to fold a row, double-click it to open the row as its own page, and open anything in a new tab or a side pane to work on two things at once.
 - **Show one block in several places.** A block can live under many parents and you edit it from any of them. Because the block is never copied, no copy can go out of date.
-- **Link with @.** Mention any block while you type, and every block shows where it is mentioned, cloned and linked from.
+- **Link with @.** Mention any block while you type, and every block shows where it's mentioned, cloned and linked from.
 - **Tag anything.** Type # to give a block a tag. A tag has its own page with fields, a template, a colour and a parent tag, so blocks of one kind share their shape.
 - **Fields that fit the data.** Choose text, numbers, dates, yes/no, fixed options or links to other blocks. Make a field required, give it a default, or let it fill itself from the row above.
-- **Templates that follow.** Add template rows to a tag and every tagged block gets them. When you change the template later, the copies you did not touch change too.
+- **Templates that follow.** Add template rows to a tag and every tagged block gets them. When you change the template later, the copies you didn't touch change too.
 - **Tasks.** Turn any row into a to-do with a checkbox, see progress on the row above ("2/5"), and set tasks to repeat. A tag can make all its blocks tasks.
 - **Formulas.** Type = in a row or a field to total, average, count and compare. Point at other rows to read them, put a live number inside a sentence with {= … }.
 - **Saved searches that stay live.** Build a search from tags, fields, links, words, meaning, dates and task state, and keep it as a block whose results update by themselves. It can also be a pinned list or the options of a field.
 - **Search by words and by meaning.** Cmd+F finds blocks despite typos and accents. Search by meaning runs on your Mac, so nothing you write leaves it.
-- **Related blocks.** Each page ends with blocks close in meaning that nothing links yet, so you can find connections you have not made.
+- **Related blocks.** Each page ends with blocks close in meaning that nothing links yet, so you can find connections you haven't made.
 - **Connect….** Pick two blocks and Aleph shows up to five paths between them and explains each step. Keep a path on today's page and ask again later.
 - **A calendar and a graph.** Every day, month and year is a page, scrolled in one continuous list. The graph shows how tagged and linked blocks connect, with a local view around one block.
 - **History and Trash.** Browse every earlier version of a page and restore it, and bring back deleted blocks from the Trash.
 - **Attachments.** Drop in images, audio, video and PDFs. Read PDFs inside Aleph and clip passages into quote blocks. Keep a web page as a page of your own.
 - **Plain files you own.** Your notes are Org files in a folder. Open them in Emacs or any text editor, and Aleph reads your changes back. A folder synced by iCloud, Dropbox, OneDrive or Syncthing keeps several computers in step.
 - **An iPhone companion.** Read your whole graph, search it, and capture into today's page. Aleph on the Mac files what you capture. For now it installs from Xcode.
-- **Connect an AI app.** A switch in Settings lets an AI app read and write your workspace. It is off until you turn it on, and each change it makes can be undone.
+- **Connect an AI app.** A switch in Settings lets an AI app read and write your workspace. It's off until you turn it on, and each change it makes can be undone.
 - **Print and export.** Print a page, or export it as PDF, Markdown or Word.
 - **Quick capture, a command palette and your own shortcuts.** Capture a thought from any app into today's page with a global shortcut, and rebind any key.
 

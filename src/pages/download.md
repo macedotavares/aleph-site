@@ -14,13 +14,13 @@ For Macs with Apple silicon (M1 or later). The download is about 300 MB.
 
 1. Open the disk image you downloaded.
 2. Drag Aleph into your Applications folder.
-3. Open Aleph. It is signed and notarized by Apple, so macOS opens it without extra steps.
+3. Open Aleph. It's signed and notarized by Apple, so macOS opens it without extra steps.
 
-Intel Macs are not supported.
+Intel Macs aren't supported.
 
 ## Windows and Linux
 
-Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They are unsigned and have not been tested yet, so expect rough edges.
+Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They're unsigned and haven't been tested yet, so expect rough edges.
 
 - **Windows:** download `Aleph-Setup.exe`. Windows shows a SmartScreen warning at the first install. Choose More info, then Run anyway.
 - **Linux:** download the AppImage or the `.deb` package.
@@ -29,7 +29,7 @@ If you try one and something breaks, [please tell me](https://github.com/macedot
 
 ## iPhone
 
-There is no download for the iPhone companion yet. For now it is built onto a phone with Xcode, from the [repository](https://github.com/macedotavares/aleph).
+There's no download for the iPhone companion yet. For now it is built onto a phone with Xcode, from the [repository](https://github.com/macedotavares/aleph).
 
 ## Updates
 

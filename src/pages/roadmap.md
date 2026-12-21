@@ -16,9 +16,9 @@ Aleph is single-player first on purpose. Features that need a server wait until 
 
 ## Now
 
-**⁣ Aleph for one person on one computer**, is a signed and notarized download for the Mac, with updates and a guided first run for people who start from an empty workspace. Find it on the [download page](./download).
+**Aleph for one person on one computer** is a signed and notarized download for the Mac, with updates and a guided first run for people who start from an empty workspace. Find it on the [download page](./download).
 
-**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. It is ready to move on when nothing you write can be lost or misplaced, the gestures you use every day always work, it stays fast with 100,000+ blocks, and two weeks of daily use turn up nothing new.
+**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. It's ready to move on when nothing you write can be lost or misplaced, the gestures you use every day always work, it stays fast with 100,000+ blocks, and two weeks of daily use turn up nothing new.
 
 - **Dependable.** Fixing the bugs and rough edges that daily use turns up, led by anything that could lose or move notes.
 - **Formulas that read further.** Text functions are being added to formulas now: length, case, joining, finding and replacing, and patterns. After them come formulas that read whole lists and the nodes around a row, and date functions.
@@ -38,4 +38,4 @@ Aleph is single-player first on purpose. Features that need a server wait until 
 
 ## Follow along
 
-Aleph is open source. Watch the [repository](https://github.com/macedotavares/aleph) for what is being worked on, and open an issue to say what you would like to see.
+Aleph is open source. Watch the [repository](https://github.com/macedotavares/aleph) for what's being worked on, and open an issue to say what you'd like to see.
