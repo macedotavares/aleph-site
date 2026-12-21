@@ -3,17 +3,39 @@ layout: ../layouts/Page.astro
 title: Aleph
 ---
 
-# Aleph
+<div class="hero">
 
-_A free and open-source outliner app for note-taking and knowledge management._
+# An outliner for thinking
+
+Your notes stay as plain files in a folder you own. Aleph is free and open source.
+
+[Download for Mac](./download "primary") [See the features](./features "secondary")
+
+<p class="hero-note">Apple silicon Macs, about 300 MB. <a href="./open-source">Windows and Linux builds</a> exist but are less tested.</p>
+
+</div>
+
+<div class="hero-shot">
+
+![The Notebook as an outline: nested rows with tags, task counts and saved searches](screenshots/home "shot")
+
+</div>
 
 Aleph works with bullets like [Workflowy](https://workflowy.com), is local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/).
 
->Although Linux and Windows ports are available, only the Mac version is properly tested. [See how you can help change that](./open-source.md).
+<div class="points">
 
-[Download](./download "primary")
+**Everything is a block.** Nest any line under another, and turn any block into a page, a tag, a field, a saved search or a link.
 
-## Some screenshots
+**Plain files you own.** Your notes are text files in a folder you choose. Uninstall Aleph and the folder stays, readable in any editor.
+
+**One block, many places.** Show a block under several parents and edit it from any of them. It's never copied, so no copy goes out of date.
+
+**Search by meaning.** Find notes by what they say as well as the words in them. It runs on your Mac, so nothing you write leaves it.
+
+</div>
+
+## More screenshots
 
 <div class="gallery">
 
