@@ -7,7 +7,7 @@ menu: 2
 # Features
 
 ## Outliner
-Every block is a page, a tag, a field, a search or a link. Blocks can be nested inside other blocks infinitely, or opened as a page.
+Everything you write in Aleph is a block, and a block can be many things: a page, a tag, a field, a saved search, a link, a task, a formula, a quote, a code snippet, a trail between two nodes, or an attachment such as an image, a PDF, audio or video. Blocks nest inside other blocks without limit, and any of them can be opened as a page of its own.
 
 ![The Notebook as an outline: nested rows, each of them a page of its own](screenshots/feature-outlines "shot")
 

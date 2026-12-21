@@ -6,7 +6,7 @@ menu: 6
 
 # Roadmap
 
-_Where Aleph is going, and in what order. See what already shipped in the [changelog](./changelog)._
+_See what already shipped in the [changelog](./changelog)._
 
 ## The aim
 
