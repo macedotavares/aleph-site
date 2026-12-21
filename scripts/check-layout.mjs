@@ -58,6 +58,8 @@ for (const page of pagesIn(dist)) {
         const doc = document.documentElement
         if (doc.scrollWidth > doc.clientWidth) out.push(`the page scrolls sideways (${doc.scrollWidth}px in ${doc.clientWidth}px)`)
         if (!document.querySelector('header nav a')) out.push('no menu: the page has no layout, or no page has a menu number')
+        // The stylesheet's address changes with its content, or a browser that kept the old one draws a new page with old styles.
+        if (!document.querySelector('link[rel="stylesheet"][href*="style.css?v="]')) out.push('the stylesheet is linked without its fingerprint (?v=), so browsers can keep an old copy')
         for (const a of document.querySelectorAll('header a, footer a, main .button')) {
           const r = a.getBoundingClientRect()
           const line = parseFloat(getComputedStyle(a).lineHeight) || 24
