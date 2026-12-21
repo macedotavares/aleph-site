@@ -7,7 +7,7 @@ title: Aleph
 
 # An outliner for thinking
 
-Your notes stay as plain files in a folder you own. Aleph is free and open source.
+Your notes stay as plain files in a local folder. Aleph is free and open source.
 
 [Download for Mac](./download "primary") [See the features](./features "secondary")
 
@@ -25,7 +25,7 @@ Aleph works with bullets like [Workflowy](https://workflowy.com), is local-first
 
 <div class="points">
 
-**Everything is a block.** Nest any line under another, and turn any block into a page, a tag, a field, a saved search or a link.
+**Everything is a block.** A block can be a page, a tag, a field, a saved search, a link, a task, a formula, a quote, a code snippet, a trail between two nodes, or an attachment such as an image, a PDF, audio or video. Blocks nest inside other blocks without limit.
 
 **Plain files you own.** Your notes are text files in a folder you choose. Uninstall Aleph and the folder stays, readable in any editor.
 
