@@ -29,7 +29,7 @@ Well, I hope not.
 
 It’s been 9 months now (ha! funny that), so it’s very far from a one-shot prompted app at least.
 
-I spent about a week writing the spec document before I even fired up Claude. Then I hit a few walls, including a very costly false start with Tauri. Since then, every change has gone through the same loop. I describe what I want, Claude Code plans it, builds it, and a stack of checks decides whether it stays.
+I spent about a week writing the spec document before I even fired up Claude. Then I hit a few walls, including a very costly false start with Tauri. Since then, every change has gone through the same loop. I describe what I want, Claude Code plans it, I review the plan, it builds it, and a stack of checks (plus my own testing) decide whether changes are needed.
 
 Here is what that adds up to, as of 20 December 2026. I counted it from the git history, the test files, the project's backlog and Claude Code's own transcripts of what I typed.
 
