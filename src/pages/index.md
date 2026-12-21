@@ -31,7 +31,7 @@ Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-firs
 
 **One block, many places.** Show a block under several parents and edit it from any of them. It's never copied, so no copy goes out of date.
 
-**Notes turn up where you need them.** Every page lists the blocks that mention it, clone it or hold it in a field, so a person's page shows their meetings without you filing anything. Name the other end of a field once ("Books" on an author) and both ends list each other. Say that a city is part of its country, and the country lists its cities. Unlinked mentions and related blocks suggest links you haven't made yet, and the graph shows the whole web.
+**Notes turn up where you need them.** A person's page lists their meetings, a country lists its cities, and a book lists everyone who recommended it. The graph draws the whole web, and unlinked mentions suggest links you haven't made.
 
 </div>
 
