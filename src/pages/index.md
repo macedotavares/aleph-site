@@ -27,7 +27,7 @@ Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-firs
 
 **Everything is a block.** A block can be a page, a tag, a field, a saved search, a link, a task, a formula, a quote, a code snippet, a trail between two nodes, or an attachment such as an image, a PDF, audio or video. Blocks nest inside other blocks without limit.
 
-**Plain files you own.** Your notes are text files in a folder you choose. Uninstall Aleph and the folder stays, readable in any editor.
+**Plain files you own.** Your notes are Org files in a folder you choose. Org is the format behind Emacs's org-mode, which has been around for over twenty years. Aleph adds a few conventions of its own on top, and Emacs or any text editor still opens the files. If Aleph disappeared tomorrow, your notes would still be there and still readable.
 
 **One block, many places.** Show a block under several parents and edit it from any of them. It's never copied, so no copy goes out of date.
 
