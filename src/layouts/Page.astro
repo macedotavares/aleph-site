@@ -8,7 +8,12 @@ import '@fontsource-variable/source-serif-4/opsz-italic.css'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { BASE, GOATCOUNTER_CODE } from '../../site.config.mjs'
-const { frontmatter } = Astro.props
+import ContentsList from './ContentsList.astro'
+const { frontmatter, headings = [] } = Astro.props
+// A page with `contents: true` in its front matter lists its sections: its ## headings, with the ### under them. The
+// footnotes' own heading is left out. On a wide screen the list sits in the margin and stays in view; on a narrower
+// one a row under the top bar's name and menu opens it.
+const contents = frontmatter.contents === true ? headings.filter((h: any) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label') : []
 const counting = import.meta.env.PROD && GOATCOUNTER_CODE !== ''
 const pages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
   .filter((p: any) => p.frontmatter.menu !== undefined)
@@ -58,9 +63,40 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
         <svg class="icon-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
       </button>
     </header>
+    {
+      contents.length > 0 && (
+        <div class="contents-row">
+          <button type="button" class="contents-button" popovertarget="page-contents">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></svg>
+            <span class="contents-button-text">Contents</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+        </div>
+      )
+    }
     </div>
+    {
+      contents.length > 0 && (
+        <div id="page-contents" class="contents-panel" popover>
+          <nav aria-label="Contents">
+            <p class="contents-label" aria-hidden="true">Contents</p>
+            <ContentsList items={contents} />
+          </nav>
+        </div>
+      )
+    }
     <main>
       <slot />
+      {
+        contents.length > 0 && (
+          <aside class="contents">
+            <nav aria-label="Contents">
+              <p class="contents-label" aria-hidden="true">Contents</p>
+              <ContentsList items={contents} />
+            </nav>
+          </aside>
+        )
+      }
     </main>
     <footer>
       {footerPages.length > 0 && <nav>{footerPages.map((p: any) => <a href={at(p.url)}>{p.frontmatter.title}</a>)}</nav>}
@@ -151,13 +187,89 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
           const y = Math.max(scrollY, 0)
           const moved = y - last
           bar.classList.toggle('scrolled', y > 0)
-          if (y <= bar.offsetHeight || moved < -4) bar.classList.remove('away')
+          // The bar stays while the table of contents' panel hangs from it.
+          const panelOpen = document.querySelector('.contents-panel')?.matches(':popover-open') ?? false
+          if (y <= bar.offsetHeight || moved < -4 || panelOpen) bar.classList.remove('away')
           else if (moved > 4 && !bar.contains(document.activeElement)) bar.classList.add('away')
           last = y
           waiting = false
         })
       }, { passive: true })
       bar.addEventListener('focusin', () => bar.classList.remove('away'))
+      // A link to a heading lands it just below the bar. The bar grows when the menu wraps on a narrow screen, and a
+      // jump back up brings the bar back, so the space kept above the heading is the bar's own height.
+      const keepClear = () => { document.documentElement.style.scrollPaddingTop = bar.offsetHeight + 16 + 'px' }
+      keepClear()
+      new ResizeObserver(keepClear).observe(bar)
+    </script>
+    <script is:inline>
+      // The table of contents marks the section you are reading: the last heading that has passed the top quarter of the screen,
+      // or the last one of all once the page is scrolled to its end. Above the first heading nothing is marked.
+      const contentsLinks = [...document.querySelectorAll('.contents-list a')]
+      if (contentsLinks.length > 0) {
+        const bar = document.querySelector('.bar')
+        const idOf = a => decodeURIComponent(a.hash.slice(1))
+        const sections = [...new Set(contentsLinks.map(idOf))].map(id => document.getElementById(id)).filter(Boolean)
+        let pending = false
+        const mark = () => {
+          pending = false
+          const line = innerHeight / 4
+          const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+          let current = null
+          for (const heading of sections) if (heading.getBoundingClientRect().top <= line) current = heading
+          if (atEnd && sections.length > 0) current = sections.at(-1)
+          for (const a of contentsLinks) {
+            if (current && idOf(a) === current.id) a.setAttribute('aria-current', 'location')
+            else a.removeAttribute('aria-current')
+          }
+        }
+        const soon = () => { if (!pending) { pending = true; requestAnimationFrame(mark) } }
+        addEventListener('scroll', soon, { passive: true })
+        addEventListener('resize', soon)
+        addEventListener('hashchange', soon)
+        mark()
+        // A section chosen below the one in view lands near the top, since the bar slides away as the page moves
+        // down. One chosen above lands under the bar, which comes back as the page moves up. The browser does the
+        // jump itself, with the space above the heading set for it, so the address and the next Tab follow as usual.
+        for (const a of contentsLinks)
+          a.addEventListener('click', () => {
+            const heading = document.getElementById(idOf(a))
+            if (!heading) return
+            const under = bar.offsetHeight + 16
+            const down = heading.getBoundingClientRect().top > under + 4
+            document.documentElement.style.scrollPaddingTop = (down ? 24 : under) + 'px'
+            requestAnimationFrame(() => { document.documentElement.style.scrollPaddingTop = under + 'px' })
+          })
+        // The panel the row's button opens hangs just under the bar, on the frame's left edge, and scrolls its own
+        // list to the section you are reading. Choosing a section closes it, and so does a screen wide enough for the
+        // list in the margin.
+        const panel = document.querySelector('.contents-panel')
+        if (panel) {
+          panel.addEventListener('beforetoggle', event => {
+            if (event.newState !== 'open') return
+            const header = document.querySelector('header')
+            const frame = header.getBoundingClientRect()
+            const style = getComputedStyle(header)
+            const left = frame.left + parseFloat(style.paddingLeft), right = frame.right - parseFloat(style.paddingRight)
+            panel.style.top = bar.getBoundingClientRect().bottom + 8 + 'px'
+            panel.style.left = left + 'px'
+            panel.style.width = Math.min(320, right - left) + 'px'
+          })
+          panel.addEventListener('toggle', event => {
+            if (event.newState !== 'open') return
+            const current = panel.querySelector('[aria-current]')
+            if (current) panel.scrollTop = current.offsetTop - panel.clientHeight / 2
+          })
+          // Closing hands focus back to the button, which would hold the bar on screen; letting it go leaves the next
+          // Tab to start from the chosen section.
+          panel.addEventListener('click', event => {
+            if (!event.target.closest('a')) return
+            panel.hidePopover()
+            document.activeElement?.blur()
+          })
+          matchMedia('(width >= 88rem)').addEventListener('change', wide => { if (wide.matches) panel.hidePopover() })
+        }
+      }
     </script>
   </body>
 </html>

@@ -261,6 +261,190 @@ for (const page of pagesIn(dist)) {
   }
   await tab.close()
 }
+// The table of contents, on a page with `contents: true`. On a wide screen (1440) its list sits in the margin, clear of the text
+// and the pictures, and stays in view as you scroll; a click on a section brings that heading to the top and marks its
+// link alone. On a narrower one (390, 1024) the list is hidden, and a row under the top bar's name and menu has a
+// button that opens it in a panel under the bar that fits the screen. Escape closes the panel, and so does choosing a
+// section, which brings that heading into view clear of the bar, going down and going back up. A page without the
+// setting has neither the list nor the row.
+const contentsPages = []
+const nextFrames = tab => tab.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+for (const page of pagesIn(dist)) {
+  const fail = what => problems.push(`${page}, table of contents: ${what}`)
+  const wide = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  await wide.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+  if ((await wide.locator('main .contents').count()) === 0) {
+    if ((await wide.locator('.contents-row, .contents-panel').count()) > 0) fail('the top bar has a contents row on a page without a table of contents')
+    await wide.close()
+    continue
+  }
+  contentsPages.push(page)
+  const links = wide.locator('main .contents a')
+  const sections = await links.count()
+  const headings = await wide.evaluate(() => [...document.querySelectorAll('main h2, main h3')].filter(h => !h.closest('.contents') && h.id !== 'footnote-label').length)
+  if (sections !== headings) fail(`the list has ${sections} links for ${headings} headings`)
+  const spot = await wide.evaluate(() => {
+    const list = document.querySelector('main .contents nav').getBoundingClientRect()
+    const content = Math.max(...[...document.querySelector('main').children].filter(e => !e.matches('.contents')).map(e => e.getBoundingClientRect().right))
+    return { left: list.left, right: list.right, content, width: document.documentElement.clientWidth, row: getComputedStyle(document.querySelector('.contents-row')).display }
+  })
+  if (spot.left < spot.content + 16) fail(`at 1440px the list starts ${Math.round(spot.content + 16 - spot.left)}px too close to the text and pictures`)
+  if (spot.right > spot.width + 0.5) fail('at 1440px the list runs off the screen')
+  if (spot.row !== 'none') fail("at 1440px the top bar's contents row shows beside the list in the margin")
+  const pick = Math.min(3, sections - 1)
+  const id = decodeURIComponent((await links.nth(pick).getAttribute('href')).slice(1))
+  await links.nth(pick).click()
+  // The bar slides away and the list follows it up, both in 0.2 s.
+  await wide.waitForTimeout(400)
+  const after = await wide.evaluate(id => ({
+    top: document.getElementById(id).getBoundingClientRect().top,
+    marked: [...document.querySelectorAll('main .contents a[aria-current]')].map(a => decodeURIComponent(a.hash.slice(1))),
+    list: document.querySelector('main .contents nav').getBoundingClientRect().top,
+  }), id)
+  if (after.top < 0 || after.top > 200) fail(`at 1440px a click on "${id}" leaves its heading at ${Math.round(after.top)}px`)
+  if (JSON.stringify(after.marked) !== JSON.stringify([id])) fail(`at 1440px a click on "${id}" marks ${JSON.stringify(after.marked)}`)
+  if (after.list < 0 || after.list > 120) fail(`at 1440px the list is at ${Math.round(after.list)}px after the page scrolled, out of view`)
+  await wide.close()
+  for (const width of [390, 1024]) {
+    const at = `at ${width}px`
+    const tab = await browser.newPage({ viewport: { width, height: 800 } })
+    await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+    if (await tab.locator('main .contents nav').isVisible()) fail(`${at} the list in the margin shows`)
+    const button = tab.locator('.bar .contents-row .contents-button')
+    if (!(await button.isVisible())) {
+      fail(`${at} the top bar has no contents row`)
+      await tab.close()
+      continue
+    }
+    const open = () => tab.evaluate(() => document.querySelector('.contents-panel').matches(':popover-open'))
+    // The bar comes back at a small scroll up, as it does for a reader, before the button is pressed.
+    const showBar = async () => {
+      await tab.evaluate(() => window.scrollBy(0, -20))
+      await tab.waitForFunction(() => Math.abs(document.querySelector('.bar').getBoundingClientRect().top) <= 1, null, { timeout: 3000 }).catch(() => {})
+    }
+    const choose = async n => {
+      await button.click()
+      const target = decodeURIComponent((await tab.locator('.contents-panel a').nth(n).getAttribute('href')).slice(1))
+      await tab.locator('.contents-panel a').nth(n).click()
+      await tab.waitForTimeout(400)
+      const seen = await tab.evaluate(id => ({ top: document.getElementById(id).getBoundingClientRect().top, bar: document.querySelector('.bar').getBoundingClientRect().bottom }), target)
+      if (await open()) fail(`${at} choosing "${target}" leaves the panel open`)
+      if (seen.top < Math.max(seen.bar, 0) - 1 || seen.top > Math.max(seen.bar, 0) + 200) fail(`${at} choosing "${target}" leaves its heading at ${Math.round(seen.top)}px, with the bar's bottom at ${Math.round(seen.bar)}px`)
+    }
+    await button.click()
+    if (!(await open())) fail(`${at} the button does not open the panel`)
+    const box = await tab.evaluate(() => {
+      const r = document.querySelector('.contents-panel').getBoundingClientRect()
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, bar: document.querySelector('.bar').getBoundingClientRect().bottom, width: document.documentElement.clientWidth, height: innerHeight }
+    })
+    if (box.left < 0 || box.right > box.width + 0.5 || box.bottom > box.height + 0.5) fail(`${at} the panel runs off the screen`)
+    if (box.top < box.bar) fail(`${at} the panel covers the top bar`)
+    await tab.keyboard.press('Escape')
+    if (await open()) fail(`${at} Escape does not close the panel`)
+    await choose(Math.min(pick + 2, sections - 1))
+    await showBar()
+    await choose(Math.max(pick - 2, 0))
+    await tab.close()
+  }
+}
+// The mark beside the section you are reading centres on its link's capitals, measured from the pixels at 4x within
+// the link's own line. Within 0.75 px, in both schemes.
+for (const page of contentsPages.slice(0, 1))
+  for (const scheme of ['light', 'dark']) {
+    const tab = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 4, colorScheme: scheme })
+    await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+    await tab.evaluate(() => document.fonts.ready)
+    const link = tab.locator('main .contents a').nth(Math.min(3, (await tab.locator('main .contents a').count()) - 1))
+    await link.click()
+    await tab.mouse.move(0, 0)
+    await tab.waitForTimeout(400)
+    // The marked link's box, the place its text starts, and the scheme's background behind it.
+    const at = await link.evaluate(a => {
+      const r = a.getBoundingClientRect()
+      return { x: r.x, y: r.y, width: r.width, height: r.height, text: r.x + parseFloat(getComputedStyle(a).paddingLeft) }
+    })
+    const shot = await tab.screenshot({ clip: { x: at.x - 2, y: at.y - 4, width: at.width + 4, height: at.height + 8 } })
+    const reader = await browser.newPage()
+    const centres = await reader.evaluate(async ({ base64, at }) => {
+      const img = new Image()
+      img.src = 'data:image/png;base64,' + base64
+      await img.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = img.width
+      canvas.height = img.height
+      const g = canvas.getContext('2d')
+      g.drawImage(img, 0, 0)
+      const d = g.getImageData(0, 0, canvas.width, canvas.height).data
+      const bg = [d[(canvas.width - 1) * 4], d[(canvas.width - 1) * 4 + 1], d[(canvas.width - 1) * 4 + 2]]
+      const inked = (x, y) => { const i = (y * canvas.width + x) * 4; return Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 120 }
+      const centre = (from, to) => {
+        let top = Infinity
+        let bottom = -1
+        for (let y = 0; y < canvas.height; y++)
+          for (let x = Math.round(from * 4); x < Math.round(to * 4); x++)
+            if (inked(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y) }
+        return (top + bottom) / 2 / 4
+      }
+      // The mark is the link's left border (2px), from 2px into the picture; the capital is the text's first 6px.
+      return { mark: centre(2, 4), capital: centre(at.text - at.x + 2, at.text - at.x + 8) }
+    }, { base64: shot.toString('base64'), at })
+    const off = Math.abs(centres.mark - centres.capital)
+    if (!Number.isFinite(off)) problems.push(`${page}, table of contents, ${scheme}: the mark beside the marked section is missing`)
+    else if (off > 0.75) problems.push(`${page}, table of contents: the mark and its link's capitals are ${off.toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+    await reader.close()
+    await tab.close()
+  }
+// The contents row's list icon and chevron share a centre line with the capitals of the word Contents between them,
+// measured from the pixels at 4x within the row. Within 0.75 px, at 390 and 1024, in both schemes.
+for (const page of contentsPages.slice(0, 1))
+  for (const width of [390, 1024])
+    for (const scheme of ['light', 'dark']) {
+      const tab = await browser.newPage({ viewport: { width, height: 600 }, deviceScaleFactor: 4, colorScheme: scheme })
+      await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+      await tab.evaluate(() => document.fonts.ready)
+      const at = await tab.evaluate(() => {
+        const rect = e => e.getBoundingClientRect().toJSON()
+        const button = document.querySelector('.contents-row .contents-button')
+        const [icon, chevron] = button.querySelectorAll('svg')
+        return { button: rect(button), icon: rect(icon), chevron: rect(chevron), name: rect(button.querySelector('.contents-button-text')) }
+      })
+      const shot = await tab.screenshot({ clip: { x: at.button.x, y: at.button.y, width: at.button.width, height: at.button.height } })
+      const reader = await browser.newPage()
+      const centres = await reader.evaluate(async ({ base64, at }) => {
+        const img = new Image()
+        img.src = 'data:image/png;base64,' + base64
+        await img.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = img.width
+        canvas.height = img.height
+        const g = canvas.getContext('2d')
+        g.drawImage(img, 0, 0)
+        const d = g.getImageData(0, 0, canvas.width, canvas.height).data
+        const bg = [d[0], d[1], d[2]]
+        const inked = (x, y) => { const i = (y * canvas.width + x) * 4; return Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 90 }
+        const centre = (from, to) => {
+          let top = Infinity
+          let bottom = -1
+          for (let y = 0; y < canvas.height; y++)
+            for (let x = Math.max(0, Math.round(from * 4)); x < Math.min(canvas.width, Math.round(to * 4)); x++)
+              if (inked(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y) }
+          return (top + bottom) / 2 / 4
+        }
+        const x0 = at.button.x
+        return {
+          icon: centre(at.icon.x - x0, at.icon.x - x0 + at.icon.width),
+          capital: centre(at.name.x - x0, at.name.x - x0 + 6),
+          chevron: centre(at.chevron.x - x0, at.chevron.x - x0 + at.chevron.width),
+        }
+      }, { base64: shot.toString('base64'), at })
+      for (const mark of ['icon', 'chevron']) {
+        const off = Math.abs(centres[mark] - centres.capital)
+        if (!Number.isFinite(off)) problems.push(`${page} at ${width}px, ${scheme}: the contents row's ${mark} or its word Contents is missing`)
+        else if (off > 0.75) problems.push(`${page} at ${width}px, the contents row's ${mark} and the capitals of its word Contents are ${off.toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+      }
+      await reader.close()
+      await tab.close()
+    }
 // The icon and the capital letters of the name share a centre line, measured from the pixels at 4x
 // (a box proves nothing: line leading and glyph spacing sit inside it). Within 0.75 px, in both schemes.
 for (const scheme of ['light', 'dark']) {
@@ -318,19 +502,20 @@ for (const scheme of ['light', 'dark']) {
   await reader.close()
   await tab.close()
 }
-// The theme icon shares a centre line with the capitals beside it: the menu's after its last link (1024), the
-// name's on a narrow screen (390). Measured from the pixels at 4x, within the icon's own line, so a row above or
-// below can't count. Within 0.75 px, in both schemes.
+// The theme icon shares a centre line with the capitals beside it: the menu's after its last link (1024), the name's
+// on a narrow screen (390). Measured from the pixels at 4x, within the icon's own line, so a row above or below can't
+// count. Within 0.75 px, in both schemes.
+for (const [name, button, page] of [['theme', '.theme', '/']])
 for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals"], [390, 'header .name span', "the name's capitals"]])
   for (const scheme of ['light', 'dark']) {
     const tab = await browser.newPage({ viewport: { width, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
-    await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
+    await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
     await tab.evaluate(() => document.fonts.ready)
-    const at = await tab.evaluate(beside => {
+    const at = await tab.evaluate(({ beside, button }) => {
       const rect = e => e.getBoundingClientRect().toJSON()
-      const icon = [...document.querySelectorAll('.theme svg')].find(s => getComputedStyle(s).display !== 'none')
+      const icon = [...document.querySelectorAll(button + ' svg')].find(s => getComputedStyle(s).display !== 'none')
       return { header: rect(document.querySelector('header')), text: rect(document.querySelector(beside)), icon: rect(icon) }
-    }, beside)
+    }, { beside, button })
     const shot = await tab.screenshot({ clip: { x: at.header.x, y: at.header.y, width: at.header.width, height: at.header.height } })
     const reader = await browser.newPage()
     const centres = await reader.evaluate(async ({ base64, text, icon, x0, y0 }) => {
@@ -358,8 +543,8 @@ for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals
       return { capital: centre(text.x - x0, text.x - x0 + 9), icon: centre(icon.x - x0, icon.x - x0 + icon.width) }
     }, { base64: shot.toString('base64'), text: at.text, icon: at.icon, x0: at.header.x, y0: at.header.y })
     const off = Math.abs(centres.icon - centres.capital)
-    if (!Number.isFinite(off)) problems.push(`at ${width}px, ${scheme}: the theme icon is not on the line of ${what}`)
-    else if (off > 0.75) problems.push(`at ${width}px, the theme icon and ${what} are ${off.toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+    if (!Number.isFinite(off)) problems.push(`${page} at ${width}px, ${scheme}: the ${name} icon is not on the line of ${what}`)
+    else if (off > 0.75) problems.push(`${page} at ${width}px, the ${name} icon and ${what} are ${off.toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
     await reader.close()
     await tab.close()
   }

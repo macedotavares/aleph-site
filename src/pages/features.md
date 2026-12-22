@@ -2,6 +2,7 @@
 layout: ../layouts/Page.astro
 title: Features
 menu: 2
+contents: true
 ---
 
 # Features

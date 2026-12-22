@@ -1,0 +1,9 @@
+---
+// The list of a page's sections, one link to each heading. The layout draws it twice: in the margin on a wide
+// screen, and in the panel the top bar's button opens on a narrower one. A ### heading sits indented under its ##.
+const { items } = Astro.props
+---
+
+<ol class="contents-list">
+  {items.map((h: any) => <li data-depth={h.depth}><a href={'#' + h.slug}>{h.text}</a></li>)}
+</ol>

@@ -21,6 +21,7 @@ menu: 3
 - `layout` stays as written. Pages inside a folder need one more `../` for each folder level.
 - `footer` puts the page in the footer links, in that order, for pages that need no place in the menu.
 - `description` (optional) is the line search engines show.
+- `contents: true` (optional) lists the page's sections beside it, for a long page: see The table of contents.
 
 Pictures go in `public/` and are written as `![what it shows](/photo.jpg)`.
 
@@ -91,6 +92,14 @@ Yes.
 - The accordion ends at `<!-- /accordion -->`, at a heading of a higher level (a `#` under `##` questions), or at the end of the page. Leave the closing line out when the accordion runs to the end.
 - The markers are comments, so GitHub and any other Markdown reader show the page as plain headings.
 - A link to a question (`/faq#is-it-free`) opens its answer. `pnpm check` tests every accordion: answers start closed, a click or Enter opens one, a link opens the one it names.
+
+## The table of contents
+
+A long page can list its sections, so a reader can see what's on it and jump to any part. Write `contents: true` among the lines between the `---` marks at the top of the page. The list holds the page's `##` headings, with any `###` under them indented.
+
+On a screen at least 88rem (1408 px) wide, the list sits in the margin to the right of the page and stays in view as you scroll, just under the top bar, or at the top while the bar is away. On a narrower screen there's no room beside the page, so the top bar gets a second row under the name and the menu, which stay where they are on every page. That row holds a button called Contents, which opens the same list in a panel under the bar. In both places the section you're reading is marked with a line in the accent colour. A section chosen further down lands near the top of the screen, because the bar slides away as the page moves down. One chosen higher up lands just under the bar, which comes back.
+
+`pnpm check` tests every page that asks for a table of contents. On a wide screen it checks that the list stays clear of the text and the pictures, stays in view after a scroll, and marks the section you click. On a narrow one it checks that the panel opens, fits the screen, and closes with Escape or a choice, and that a chosen heading is never left under the bar, going down or back up. It also measures from the pixels that the mark, the row's two icons and the word Contents share one centre line, within 0.75 px. A page without the setting gets neither the list nor the row.
 
 ## The top bar
 
