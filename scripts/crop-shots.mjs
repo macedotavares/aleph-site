@@ -8,16 +8,16 @@ const require = createRequire(import.meta.url)
 const sharp = createRequire(require.resolve('astro/package.json'))('sharp')
 const HERE = fileURLToPath(new URL('..', import.meta.url))
 const CROPS = {
-  outline: ['feature-outlines-page', [474, 66, 726, 426]],
-  tags: ['feature-tags-and-fields-page', [474, 66, 726, 354]],
-  day: ['day', [474, 66, 726, 420]],
-  formulas: ['feature-formulas', [474, 66, 480, 236]],
-  search: ['feature-search-saved', [474, 66, 726, 412]],
+  outline: ['feature-outlines-page', [444, 54, 786, 456]],
+  tags: ['feature-tags-and-fields-page', [444, 54, 786, 384]],
+  day: ['day', [444, 54, 786, 446]],
+  formulas: ['feature-formulas', [444, 54, 540, 274]],
+  search: ['feature-search-saved', [444, 54, 786, 440]],
   graph: ['feature-graph', [420, 190, 830, 595]],
   map: ['feature-map-zoom', [222, 52, 612, 520]],
-  trails: ['feature-trails', [838, 40, 592, 560]],
-  pdf: ['feature-pdf-viewer', [210, 262, 1010, 404]],
-  history: ['feature-history', [474, 60, 726, 300]],
+  trails: ['feature-trails', [796, 2, 640, 600]],
+  pdf: ['feature-pdf-viewer', [190, 236, 1070, 450]],
+  history: ['feature-history', [444, 52, 786, 324]],
   customisation: ['feature-customisation', [420, 90, 800, 546]],
 }
 await Promise.all(Object.entries(CROPS).flatMap(([name, [from, [x, y, w, h]]]) => ['light', 'dark'].map(theme =>

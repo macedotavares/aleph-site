@@ -13,8 +13,6 @@ Aleph is a free and open-source outliner that keeps your notes as plain files in
 
 [Download for Mac](./download "primary") [See the features](./features "secondary")
 
-<p class="hero-note">For Macs with Apple silicon. There are also <a href="./download#windows-and-linux">builds for Windows and Linux</a>.</p>
-
 </div>
 
 <div class="hero-shot">

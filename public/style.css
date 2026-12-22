@@ -112,17 +112,15 @@ main > p:has(> .shot) { max-width: 100%; margin: 1rem 0 3.5rem; }
   :root:not([data-theme='light']) .shot .for-light { display: none; }
   :root:not([data-theme='light']) .shot .for-dark { display: block; }
 }
-/* A close-up (a picture titled "crop"): a part of the app at a size you can read, on a panel tinted with the logo's
-   colours. The picture reaches the panel's bottom and right edges, so it reads as a part of a larger window. A click
-   opens it large. On a phone it keeps its left part, at a size that can still be read. */
-:root { --panel: linear-gradient(135deg, rgb(88 184 174 / 0.2), rgb(90 128 220 / 0.16) 55%, rgb(122 114 238 / 0.24)); }
-.crop { position: relative; overflow: hidden; padding: 1.75rem 0 0 1.75rem; border-radius: 1rem; background: var(--panel); cursor: zoom-in; }
-.crop img { border-radius: 0.75rem 0 0 0; filter: none; box-shadow: 0 0 0 1px rgb(28 28 30 / 0.08), 0 0.75rem 2rem rgb(28 28 60 / 0.16); }
-/* A fine line all round, over the picture, so its white never runs into a white page. */
-.crop::after { content: ''; position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); border-radius: inherit; pointer-events: none; }
+/* A close-up (a picture titled "crop"): a part of the app at a size you can read. It fills a panel tinted with the
+   logo's colours and fades into the tint on all four sides, so no edge of the crop can be taken for the window's own.
+   A click opens it large. On a phone it keeps its left part, at a size that can still be read. */
+:root { --panel: linear-gradient(135deg, rgb(88 184 174 / 0.2), rgb(90 128 220 / 0.16) 55%, rgb(122 114 238 / 0.24)); --fade: 1.75rem; }
+.crop { overflow: hidden; border-radius: 1rem; background: var(--panel); cursor: zoom-in; }
+.crop img { filter: none; mask: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent), linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-composite: intersect; }
 .crop:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 40rem) {
-  .crop { padding: 1.25rem 0 0 1.25rem; }
+  :root { --fade: 1.125rem; }
   .crop img { aspect-ratio: 1 / 1; object-fit: cover; object-position: left top; }
 }
 /* A silent recording, with its pause button in the corner. */
@@ -256,7 +254,6 @@ main > .hero > h1 { max-width: 100%; text-wrap: wrap; }
 .hero h1 { font-size: var(--size-headline); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 1.5rem; }
 .hero p { font-size: var(--size-sub); line-height: 1.45; color: var(--muted); margin: 0; }
 .hero p:has(> .button) { margin: 2.5rem 0 0.75rem; font-size: 1.0625rem; }
-.hero .hero-note { font-size: 0.9375rem; margin: 0; }
 main > .hero-shot { max-width: 100%; position: relative; isolation: isolate; margin: 2.5rem 0 3rem; }
 .hero-shot::before { content: ''; position: absolute; inset: 6% 0 -4%; z-index: -1; filter: blur(48px); opacity: 0.55;
   background: radial-gradient(55% 60% at 20% 35%, #58b8ae, transparent), radial-gradient(55% 60% at 82% 70%, #7a72ee, transparent); }
