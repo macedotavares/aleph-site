@@ -5,9 +5,9 @@ title: Aleph
 
 <div class="hero">
 
-# An outliner for thinking
+# Every note, from every angle
 
-Your notes stay as plain files in a local folder. Aleph is free and open source.
+Aleph is a free and open-source outliner that keeps your notes as plain files in a local folder.
 
 [Download for Mac](./download "primary") [See the features](./features "secondary")
 
@@ -21,7 +21,7 @@ Your notes stay as plain files in a local folder. Aleph is free and open source.
 
 </div>
 
-Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s some more  magic sprinkled on top.
+Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s some more  magic sprinkled on top. What magic, you ask? Check out the full list of [features](./features).
 
 ## 4 things to know
 
@@ -48,8 +48,6 @@ Show a block under several parents and edit it from any of them. A meeting note 
 A person's page lists their meetings, a country lists its cities, and a book lists everyone who recommended it. The graph draws the whole web, and unlinked mentions suggest links you haven't made.
 
 </div>
-
-Check out the full list of [features](./features).
 
 ## Some screenshots
 
