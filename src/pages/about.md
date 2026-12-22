@@ -1,8 +1,10 @@
 ---
 layout: ../layouts/Page.astro
 title: About
+searchTitle: "About Aleph and how it is made"
 description: "Who makes Aleph and why, and how a designer who doesn't write code builds it with Claude Code, in numbers."
 menu: 9
+footer: 10
 ---
 
 # About

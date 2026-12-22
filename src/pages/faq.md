@@ -1,8 +1,9 @@
 ---
 layout: ../layouts/Page.astro
 title: FAQ
+searchTitle: "Aleph FAQ: price, offline use, files and platforms"
 description: "Answers about Aleph: what it costs, whether it works offline, where your notes live, which systems it runs on, and where its name comes from."
-menu: 8
+footer: 11
 ---
 
 # FAQ

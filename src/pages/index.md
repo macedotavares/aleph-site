@@ -1,18 +1,19 @@
 ---
 layout: ../layouts/Page.astro
 title: Aleph
-description: "Aleph is a free and open-source outliner that keeps your notes as plain text files in a folder on your computer."
+searchTitle: "Aleph: a free, open-source outliner for plain-text notes"
+description: "Aleph is a free and open-source outliner that keeps your notes as plain text files in a folder on your computer. It runs on Macs and works offline."
 ---
 
 <div class="hero">
 
-# Every note, from every angle
+# Every note,<br>from every angle
 
 Aleph is a free and open-source outliner that keeps your notes as plain files in a local folder.
 
 [Download for Mac](./download "primary") [See the features](./features "secondary")
 
-<p class="hero-note">Aleph runs on Macs with Apple silicon, and the download is about 300 MB. <a href="./download#windows-and-linux">Builds for Windows and Linux</a> exist, and nobody has tested them yet.</p>
+<p class="hero-note">For Macs with Apple silicon. There are also <a href="./download#windows-and-linux">builds for Windows and Linux</a>.</p>
 
 </div>
 
@@ -20,9 +21,11 @@ Aleph is a free and open-source outliner that keeps your notes as plain files in
 
 ![The Notebook as an outline: a search node showing the books being read, a book with a quote under it, a project with its properties and tasks, a code snippet, and a trip budget added up by formulas](screenshots/home "shot")
 
+![A project open as a page, with its properties, five tasks and a node of decisions](screenshots/crop-outline "crop")
+
 </div>
 
-## Four things to know
+## An outline that connects your notes
 
 <div class="points">
 
@@ -48,32 +51,48 @@ Links work in both directions. A meeting note that links to a person also appear
 
 </div>
 
-## Some screenshots
+## Change it once
 
-<div class="gallery">
+This task belongs to a project, and it's also on the list of follow-ups from a call. Aleph keeps one task in two places, so ticking it in either place ticks it in both.
 
-![The graph: notes, people, places and the links between them](screenshots/feature-graph "shot")
-Graph
+![A task shown under its project and in a day's follow-ups: ticked on the left, it's ticked on the right as well, and unticked on the right, it's unticked on the left](clips/clone "clip")
 
-![A page with a cover, an emoji icon and a warm accent colour](screenshots/feature-customisation "shot")
-Make it yours
+## The same notes, seen another way
 
-![Trails between a book and a project, with the nodes along each path](screenshots/feature-trails "shot")
-Trails
+The graph draws your notes as dots and the links between them as lines, so you can see which notes hold a subject together and which ones nothing links to yet.
 
-![The Notebook as an outline: nested nodes, each of them a page of its own](screenshots/feature-outlines "shot")
-Outliner
+![The graph: notes, people, places and the links between them](screenshots/crop-graph "crop")
 
-![The Map zoomed in on Bristol and Bath, with the notes made there beside it](screenshots/feature-map-zoom "shot")
-Map
+<div class="pair">
 
-![A PDF open in Aleph, with the passage clipped as a note under it](screenshots/feature-pdf-clippings "shot")
-PDF clippings
+<div>
 
-![A day in the Calendar, with notes, a call and a formula that adds up the week's hours](screenshots/day "shot")
-Calendar and formulas
+![A search node called Books waiting, with its conditions and the three books that match](screenshots/crop-search "crop")
 
-![A search node with its live results](screenshots/feature-search-saved "shot")
-Search nodes
+### Searches that stay current
+Save a search as a node, and its results change along with your notes.
+
+</div>
+
+<div>
+
+![Trails between a book and a project, with the nodes along each path](screenshots/crop-trails "crop")
+
+### Trails between two notes
+Aleph finds the paths that connect any two nodes, and says how each step is related to the next.
+
+</div>
+
+</div>
+
+[See all the features](./features "secondary")
+
+<div class="closing">
+
+## Get Aleph for your Mac
+
+Aleph is free, and there's no account to create. Your notes go into a folder you choose.
+
+[Download for Mac](./download "primary") [Read the FAQ](./faq "secondary")
 
 </div>

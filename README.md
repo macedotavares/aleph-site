@@ -16,11 +16,12 @@ menu: 3
 ---
 ```
 
-- `title` is the browser tab's title and the menu's label.
+- `title` is the menu's and the footer's label.
+- `searchTitle` is the browser tab's title, which search engines show too. Keep it under 65 characters, and name Aleph in it. Without it the tab says the title and Aleph.
 - `menu` puts the page in the menu, in that order. Leave it out and the page exists but stays off the menu.
 - `layout` stays as written. Pages inside a folder need one more `../` for each folder level.
-- `footer` puts the page in the footer links, in that order, for pages that need no place in the menu.
-- `description` (optional) is the line search engines show.
+- `footer` puts the page in the footer, in that order: numbers under 10 go in the column called Aleph, 10 and over in the one called The project. The GitHub link, and Download as a button, are in the menu on every page.
+- `description` is the line search engines and shared links show, and what `llms.txt` says about the page. `pnpm check` asks for one of 50 characters or more.
 - `contents: true` (optional) lists the page's sections beside it, for a long page: see The table of contents.
 
 Pictures go in `public/` and are written as `![what it shows](/photo.jpg)`.
@@ -54,7 +55,24 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 
 - The pictures of the app are in `public/screenshots/`, two for each: `graph-light.png` and `graph-dark.png`. They come from the mock workspace (`mock-workspace/`, invented notes) through `scripts/mock-workspace-shots.mjs`, and `public/screenshots/` holds copies scaled to 1600 px wide. A picture can be any height: the page reads each one's size from its file. Run the script without `VISIBLE=1` and the app stays hidden; its sidebar then takes the colour Aleph paints in place of the macOS material, and the window's three buttons and rounded corners are drawn in, with the sizes and colours read from a capture of the real window.
 - In a page, write the name without the ending and give the link the title `shot`: `![What it shows](screenshots/graph "shot")`. The picture for the visitor's theme is drawn.
-- One theme button shows the theme in use, in the accent colour: a screen (Auto), a sun (Light) or a moon (Dark). Each click steps to the next, in that order. Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. The button sits in the top bar, after the menu's last link. Below 832 px (52rem), where the name, the menu and the button no longer fit on one line, it stays on the name's line at the right and the menu takes the rows below, so it's never alone on a row. `pnpm check` steps through all three themes on both kinds of screen, in both places, and fails if the button lands on a row of its own or its icon sits more than 0.75 px off the capitals beside it.
+- One theme button shows the theme in use, in the accent colour: a screen (Auto), a sun (Light) or a moon (Dark). Each click steps to the next, in that order. Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. The button sits in the top bar, after the menu's last link. Below 704 px (44rem), where the name, the menu and the button no longer fit on one line, it stays on the name's line at the right and the menu takes the rows below, so it's never alone on a row. `pnpm check` steps through all three themes on both kinds of screen, in both places, and fails if the button lands on a row of its own or its icon sits more than 0.75 px off the capitals beside it.
+
+## Close-ups and the recording
+
+- A picture titled `crop` is a close-up on a tinted panel, and a click opens it large: `![What it shows](screenshots/crop-search "crop")`. The close-ups are cut from the full captures by `pnpm crops` (`scripts/crop-shots.mjs`, which holds each one's region). Run it again after new captures.
+- A picture titled `clip` is a silent recording: `![What it shows](clips/clone "clip")` plays `public/clips/clone-light.mp4` or `clone-dark.mp4`, with the PNG of the same name as its still. It plays while it's on screen and has a pause button. A visitor who asked for less motion sees the still. `scripts/mock-workspace-shots.mjs clone-light` and `clone-dark` record it from the hidden app (needs `ffmpeg`).
+- `<div class="points">` sets a close-up beside its heading and text, as it does for the illustrations. `<div class="pair">` sets two side by side, and `<div class="closing">` is the band with the Download button at the end of a page.
+
+## Search engines and agents
+
+These are made from the pages at every build, so there's nothing to keep in step:
+
+- each page's title, description, address and picture for shared links, and its structured data (the app and its newest version from the changelog on the home page and Download, the questions on the FAQ);
+- each page as plain Markdown, at its address with `.md` after it (`/features.md`);
+- `llms.txt`, a guide to the site for language models, and `llms-full.txt`, the whole site as one text;
+- `sitemap.xml` and `robots.txt`.
+
+Crawlers read `robots.txt` only at the root of a domain, and look for `llms.txt` there first, so those two start to count once the site has its own domain. Changing `SITE` and `BASE` in `site.config.mjs` moves every address in these files. `pnpm social` draws the picture for shared links (`public/social.png`): run it when the headline changes. `pnpm check` fails when any of this is missing.
 
 ## Illustrations
 

@@ -1,6 +1,7 @@
 // Screenshots of the mock workspace in a build of Aleph, light and dark, one function per feature.
 //   node scripts/mock-workspace-shots.mjs [feature ...]      (no names: every feature)
 // Features, in the order they run (customisation last: it changes the colours and puts them back):
+//   clone-light clone-dark (the home page's recording, only when named; needs ffmpeg)
 //   home day map map-zoom outlines tags search graph trails formulas history pdf pinned customisation
 //
 // Environment:
@@ -33,7 +34,7 @@ const VISIBLE = process.env.VISIBLE === '1'
 const parent = `${S}/mock/final`; const ws = `${parent}/Field Notes`, userData = VISIBLE ? process.env.ALEPH_DATA : `${parent}/data`
 const wsDir = VISIBLE ? (process.env.ALEPH_WS ?? JSON.parse(readFileSync(join(userData, 'config.json'), 'utf8')).workspaceDir) : ws
 const wanted = process.argv.slice(2)
-const want = (name) => wanted.length === 0 || wanted.includes(name)
+const want = (name) => wanted.length === 0 ? !name.startsWith('clone-') : wanted.includes(name)
 if (!VISIBLE) { rmSync(parent, { recursive: true, force: true }); mkdirSync(userData, { recursive: true }); cpSync(SRC, ws, { recursive: true }); writeFileSync(`${userData}/config.json`, JSON.stringify({ workspaceDir: ws })) }
 mkdirSync(OUT, { recursive: true })
 if (!process.env.ALEPH_APP) throw new Error('Set ALEPH_APP to an Aleph.app (never package into the release folder while your own Aleph runs)')
@@ -247,6 +248,47 @@ const dropFile = async (selector, path, name, type) => {
 }
 const text = () => page.evaluate(() => document.body.innerText)
 
+// The home page's recording, in one theme. A picture is taken after every step, so the hidden app's own speed never
+// shows, and ffmpeg puts them together with the time each one stays on screen.
+const record = async (t) => {
+  const frames = []
+  const pointer = async (x, y) => {
+    await page.mouse.move(x, y)
+    await page.evaluate(([x, y]) => {
+      let p = document.getElementById('shot-pointer')
+      if (!p) {
+        p = document.createElement('div'); p.id = 'shot-pointer'
+        p.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;width:22px;height:22px'
+        p.innerHTML = '<svg viewBox="0 0 22 22" width="22" height="22"><path d="M3 2v15l4-3.6 2.6 5.8 2.7-1.2-2.6-5.7 5.3-.4z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'
+        document.body.append(p)
+      }
+      p.style.transform = `translate(${x - 3}px, ${y - 2}px)`
+    }, [x, y])
+  }
+  const frame = async (seconds) => { const path = `${S}/${t}-${String(frames.length).padStart(4, '0')}.png`; await page.screenshot({ path }); frames.push([path, seconds]) }
+  const glide = async (from, to, steps = 22) => { for (let i = 1; i <= steps; i++) { const k = i / steps, e = k * k * (3 - 2 * k); await pointer(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e); await frame(1 / 30) } }
+  const task = () => page.evaluate(() => [...document.querySelectorAll('.outline-item')].filter(e => /^Send the revised/.test(e.textContent.trim()) && e.querySelector('.task-checkbox')).map(e => { const c = e.querySelector('.task-checkbox').getBoundingClientRect(); return { x: c.x + c.width / 2, y: c.y + c.height / 2, text: e.textContent.trim() } }).sort((a, b) => a.x - b.x))
+  await theme(t)
+  await openNode('Quiet Rooms catalogue'); await openNode('Follow-ups', 'Shift+Enter'); await sleep(1000)
+  await page.getByRole('button', { name: 'Hide sidebar' }).click(); await sleep(1500)
+  const fold = page.locator('.block-properties-item .disclosure-toggle.is-expanded'); if (await fold.count()) { await fold.first().click(); await sleep(1000) }
+  await drawFrame(t); await page.evaluate(() => { document.documentElement.style.clipPath = '' })
+  let [left, right] = await task()
+  const start = [right.x + 150, right.y + 190]
+  await pointer(...start); await sleep(500); await frame(1)
+  await glide(start, [left.x, left.y]); await frame(0.25)
+  await page.mouse.down(); await page.mouse.up(); await sleep(700); await frame(1.5)
+  await glide([left.x, left.y], [right.x, right.y], 30); await frame(0.4)
+  await page.mouse.down(); await page.mouse.up(); await sleep(700); await frame(1.5)
+  await glide([right.x, right.y], start, 30); await frame(0.6)
+  console.log(t, JSON.stringify(await task()))
+  const list = `${S}/${t}.txt`
+  writeFileSync(list, frames.map(([f, d]) => `file '${f}'\nduration ${d.toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1)[0]}'\n`)
+  const clips = join(HERE, 'public/clips'); mkdirSync(clips, { recursive: true })
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,scale=1824:-2:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-movflags', '+faststart', '-an', join(clips, `clone-${t}.mp4`)])
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', frames[0][0], '-vf', 'scale=1824:-2', join(clips, `clone-${t}.png`)])
+}
+const cloneWindow = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1140, height: 480 }))
 const features = {
   // The home page's first picture: the Notebook with a row of every kind in sight. Reading shows a
   // saved search with its results and a book with its quote; Projects shows a project's properties,
@@ -300,9 +342,14 @@ const features = {
       await sleep(4000)
     })
   },
+  // The recording on the home page: a project in the main pane and a day's follow-ups in the side pane, which hold the
+  // same task. The pointer ticks it on the left, then unticks it on the right, and ends where it began, so the loop has no jump. 
+  // Run each theme in an app of its own, since the recording changes the workspace: `clone-light`, then `clone-dark`.
+  async 'clone-light'() { await cloneWindow(); await record('light') },
+  async 'clone-dark'() { await cloneWindow(); await record('dark') },
 }
 try {
-const ORDER = ['home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
+const ORDER = ['clone-light', 'clone-dark', 'home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
 for (const name of ORDER) if (want(name)) { const fn = features[name]; console.log('feature', name); await resetUi(); await fn() }
 console.log(lines.filter(l => /PAGEERROR/.test(l)).join('\n'))
 } finally { await app.close().catch(() => {}); rmSync(S, { recursive: true, force: true }) }
