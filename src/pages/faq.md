@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: FAQ
-footer: 1
+menu: 8
 ---
 
 # FAQ

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Changelog
-footer: 3
+menu: 5
 ---
 
 # Changelog

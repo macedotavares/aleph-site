@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: About
-menu: 8
+menu: 9
 ---
 
 # About

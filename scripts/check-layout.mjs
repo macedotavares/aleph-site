@@ -9,7 +9,8 @@ import { chromium } from 'playwright'
 import { BASE } from '../site.config.mjs'
 
 const dist = resolve('dist')
-const WIDTHS = [320, 375, 480, 600, 768, 1024, 1440]
+// 1088 is where the theme button starts to float (68rem), the narrowest margin it gets.
+const WIDTHS = [320, 375, 480, 600, 768, 1024, 1088, 1440]
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' }
 
 function pagesIn(dir, base = '') {
@@ -101,6 +102,22 @@ for (const page of pagesIn(dist)) {
             const a = links[i], b = links[j]
             if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push('two header links overlap')
           }
+        // The theme button floats at the screen's bottom right only where the page leaves it a free margin beside
+        // the frame, so it never covers the text or a picture; elsewhere it sits in the top bar.
+        const theme = document.querySelector('.theme')
+        const t = theme.getBoundingClientRect()
+        if (getComputedStyle(theme).position === 'fixed') {
+          const main = document.querySelector('main')
+          const column = main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight)
+          if (t.left < column) out.push(`the floating theme button reaches ${Math.round(column - t.left)}px into the page's column`)
+          // The body's right edge, which leaves out the scrollbar's space even on a page too short to scroll (where
+          // clientWidth does not).
+          const edge = document.body.getBoundingClientRect().right
+          if (Math.abs(edge - t.right - 16) > 0.5 || Math.abs(innerHeight - t.bottom - 16) > 0.5) out.push('the floating theme button is not 16px from the bottom right corner')
+        } else {
+          const bar = document.querySelector('header').getBoundingClientRect()
+          if (t.top < bar.top || t.bottom > bar.bottom) out.push('the theme button sits outside the top bar')
+        }
         return [...new Set(out)]
       })
       // The header and the text column sit in the same place on every page.
@@ -170,44 +187,50 @@ for (const page of pagesIn(dist)) {
     }
   }
 }
-// The theme choice in the top bar: Dark and Light override the screen's scheme, stay after a reload, and Auto
-// hands the choice back to the screen. Each screenshot follows it, and only the one in use is fetched.
+// The theme button: it starts on Auto, which follows the screen; each click steps to Light, Dark and back to
+// Auto. Light and Dark override the screen's scheme and stay after a reload. Each screenshot follows the theme,
+// only the one in use is fetched, and the button shows the icon of the theme in use. Tried in the top bar (1024)
+// and floating (1440).
 {
   const shotsPage = pagesIn(dist).find(p => /features/.test(p)) ?? pagesIn(dist)[0]
   const state = tab => tab.evaluate(() => {
     const shown = [...document.querySelectorAll('.shot img')].filter(i => getComputedStyle(i).display !== 'none')
+    const button = document.querySelector('.theme')
     return {
       background: getComputedStyle(document.body).backgroundColor,
       shots: shown.map(i => (i.src.match(/-(light|dark)\.png/) ?? [])[1]),
-      pressed: [...document.querySelectorAll('.theme button[aria-pressed="true"]')].map(b => b.dataset.themeChoice),
+      label: button.getAttribute('aria-label'),
+      icons: [...button.querySelectorAll('svg')].filter(i => getComputedStyle(i).display !== 'none').map(i => i.getAttribute('class')),
     }
   })
   const dark = 'rgb(22, 22, 24)', light = 'rgb(255, 255, 255)'
-  for (const screen of ['light', 'dark']) {
-    const context = await browser.newContext({ viewport: { width: 1024, height: 800 }, colorScheme: screen })
-    const tab = await context.newPage()
-    await tab.goto(origin + BASE + shotsPage, { waitUntil: 'networkidle' })
-    const expect = (what, got, want, why) => {
-      if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`theme switcher, screen ${screen}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)} (${why})`)
-    }
-    let s = await state(tab)
-    expect('Auto starts pressed', s.pressed, ['auto'], 'no choice made yet')
-    expect('background', s.background, screen === 'dark' ? dark : light, 'Auto follows the screen')
-    expect('screenshots', [...new Set(s.shots)], [screen], 'Auto follows the screen')
-    for (const [choice, bg] of [['dark', dark], ['light', light]]) {
-      await tab.getByRole('button', { name: choice[0].toUpperCase() + choice.slice(1), exact: true }).click()
+  for (const width of [1024, 1440])
+    for (const screen of ['light', 'dark']) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: screen })
+      const tab = await context.newPage()
+      await tab.goto(origin + BASE + shotsPage, { waitUntil: 'networkidle' })
+      const expect = (what, got, want, why) => {
+        if (JSON.stringify(got) !== JSON.stringify(want)) problems.push(`theme button at ${width}px, screen ${screen}: ${what} is ${JSON.stringify(got)}, expected ${JSON.stringify(want)} (${why})`)
+      }
+      const follows = screen === 'dark' ? dark : light
+      let s = await state(tab)
+      expect('the start', [s.label, s.icons, s.background], ['Theme: Auto', ['icon-auto'], follows], 'Auto follows the screen until a choice is made')
+      expect('screenshots', [...new Set(s.shots)], [screen], 'Auto follows the screen')
+      for (const [choice, bg] of [['light', light], ['dark', dark]]) {
+        await tab.locator('.theme').click()
+        s = await state(tab)
+        const name = choice[0].toUpperCase() + choice.slice(1)
+        expect(`after a click to ${choice}`, [s.label, s.icons, s.background], [`Theme: ${name}`, [`icon-${choice}`], bg], 'the choice beats the screen')
+        expect(`screenshots after ${choice}`, [...new Set(s.shots)], [choice], 'the pictures follow the choice')
+        await tab.reload({ waitUntil: 'networkidle' })
+        s = await state(tab)
+        expect(`${choice} after a reload`, [s.label, s.background], [`Theme: ${name}`, bg], 'the choice is kept')
+      }
+      await tab.locator('.theme').click()
       s = await state(tab)
-      expect(`background after ${choice}`, s.background, bg, 'the choice beats the screen')
-      expect(`screenshots after ${choice}`, [...new Set(s.shots)], [choice], 'the pictures follow the choice')
-      await tab.reload({ waitUntil: 'networkidle' })
-      s = await state(tab)
-      expect(`${choice} after a reload`, [s.background, s.pressed], [bg, [choice]], 'the choice is kept')
+      expect('after a click back to Auto', [s.label, s.icons, s.background], ['Theme: Auto', ['icon-auto'], follows], 'Auto hands the choice back')
+      await context.close()
     }
-    await tab.getByRole('button', { name: 'Auto, follow my screen' }).click()
-    s = await state(tab)
-    expect('background after Auto', s.background, screen === 'dark' ? dark : light, 'Auto hands the choice back')
-    await context.close()
-  }
 }
 // An accordion (the FAQ): every answer starts closed, a click or Enter on its question opens and closes it,
 // a link to a question opens that one alone, and the line you click is tall enough to hit.
@@ -298,14 +321,14 @@ for (const scheme of ['light', 'dark']) {
   await reader.close()
   await tab.close()
 }
-// The three theme icons share a centre line with the menu's capitals, measured from the pixels at 4x. Within 0.75 px, in both schemes.
+// In the top bar, the theme icon shares a centre line with the menu's capitals, measured from the pixels at 4x. Within 0.75 px, in both schemes.
 for (const scheme of ['light', 'dark']) {
-  const tab = await browser.newPage({ viewport: { width: 1200, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
+  const tab = await browser.newPage({ viewport: { width: 1024, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
   await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
   await tab.evaluate(() => document.fonts.ready)
   const at = await tab.evaluate(() => {
     const rect = e => e.getBoundingClientRect().toJSON()
-    return { header: rect(document.querySelector('header')), link: rect(document.querySelector('.menu nav a')), buttons: [...document.querySelectorAll('.theme button')].map(rect) }
+    return { header: rect(document.querySelector('header')), link: rect(document.querySelector('.menu nav a')), buttons: [rect(document.querySelector('.theme'))] }
   })
   const shot = await tab.screenshot({ clip: { x: at.header.x, y: at.header.y, width: at.header.width, height: at.header.height } })
   const reader = await browser.newPage()
@@ -331,7 +354,7 @@ for (const scheme of ['light', 'dark']) {
     }
     return { capital: centre(link.x - x0, link.x - x0 + 9), icons: buttons.map(b => centre(b.x - x0 + 8, b.x - x0 + b.width - 8)) }
   }, { base64: shot.toString('base64'), link: at.link, buttons: at.buttons, x0: at.header.x })
-  for (const c of centres.icons) if (Math.abs(c - centres.capital) > 0.75) problems.push(`a theme icon and the menu's capitals are ${Math.abs(c - centres.capital).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+  for (const c of centres.icons) if (Math.abs(c - centres.capital) > 0.75) problems.push(`the theme icon and the menu's capitals are ${Math.abs(c - centres.capital).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
   await reader.close()
   await tab.close()
 }
