@@ -8,14 +8,14 @@ const require = createRequire(import.meta.url)
 const sharp = createRequire(require.resolve('astro/package.json'))('sharp')
 const HERE = fileURLToPath(new URL('..', import.meta.url))
 const CROPS = {
-  outline: ['feature-outlines-page', [444, 54, 786, 456]],
-  tags: ['feature-tags-and-fields-page', [444, 54, 786, 384]],
-  day: ['day', [444, 54, 786, 446]],
-  formulas: ['feature-formulas', [444, 54, 540, 274]],
+  outline: ['feature-outlines-page', [444, 54, 786, 440]],
+  tags: ['feature-tags-and-fields-page', [444, 54, 786, 366]],
+  day: ['day', [444, 54, 786, 434]],
+  formulas: ['feature-formulas', [444, 54, 540, 242]],
   search: ['feature-search-saved', [444, 54, 786, 440]],
   graph: ['feature-graph', [420, 190, 830, 595]],
   map: ['feature-map-zoom', [222, 52, 612, 520]],
-  trails: ['feature-trails', [796, 2, 640, 600]],
+  trails: ['feature-trails', [838, 2, 594, 601]],
   pdf: ['feature-pdf-viewer', [190, 236, 1070, 450]],
   history: ['feature-history', [444, 52, 786, 324]],
   customisation: ['feature-customisation', [420, 90, 800, 546]],

@@ -48,7 +48,7 @@ function links() {
         if (node.type === 'image' && (node.title === 'shot' || node.title === 'crop')) {
           // A screenshot: ![What it shows](screenshots/graph "shot") draws public/screenshots/graph-light.png,
           // and graph-dark.png when the theme is dark (the visitor's choice in the top bar, or else their screen's).
-          // Titled "crop", it is a close-up: it sits on a tinted panel, and a click opens it large.
+          // Titled "crop", it is a close-up, and a click opens it large.
           const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const size = theme => {
             const { width, height } = pngSize(resolve(PUBLIC, node.url.slice(BASE.length + 1) + `-${theme}.png`))
