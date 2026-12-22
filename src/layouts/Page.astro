@@ -43,22 +43,20 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
     <div class="bar">
     <header>
       <a class="name" href={BASE + '/'}><img src={BASE + '/logo.svg'} alt="" width="28" height="28" /><span>Aleph</span></a>
-      <div class="menu">
-        <nav>
-          {
-            pages.map((p: any) => (
-              <a href={at(p.url)} aria-current={at(p.url).replace(/\/$/, '') === here ? 'page' : undefined}>
-                {p.frontmatter.title}
-              </a>
-            ))
-          }
-        </nav>
-        <button type="button" class="theme" aria-label="Theme: Auto">
-          <svg class="icon-auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
-          <svg class="icon-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
-          <svg class="icon-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
-        </button>
-      </div>
+      <nav>
+        {
+          pages.map((p: any) => (
+            <a href={at(p.url)} aria-current={at(p.url).replace(/\/$/, '') === here ? 'page' : undefined}>
+              {p.frontmatter.title}
+            </a>
+          ))
+        }
+      </nav>
+      <button type="button" class="theme" aria-label="Theme: Auto">
+        <svg class="icon-auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+        <svg class="icon-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        <svg class="icon-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
+      </button>
     </header>
     </div>
     <main>
@@ -154,11 +152,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
           const moved = y - last
           bar.classList.toggle('scrolled', y > 0)
           if (y <= bar.offsetHeight || moved < -4) bar.classList.remove('away')
-          else if (moved > 4 && !bar.contains(document.activeElement)) {
-            // The bar slides up by its own height, which grows when the menu wraps on a narrow screen.
-            bar.style.setProperty('--bar-height', bar.offsetHeight + 'px')
-            bar.classList.add('away')
-          }
+          else if (moved > 4 && !bar.contains(document.activeElement)) bar.classList.add('away')
           last = y
           waiting = false
         })

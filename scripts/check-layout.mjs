@@ -9,8 +9,8 @@ import { chromium } from 'playwright'
 import { BASE } from '../site.config.mjs'
 
 const dist = resolve('dist')
-// 1088 is where the theme button starts to float (68rem), the narrowest margin it gets.
-const WIDTHS = [320, 375, 480, 600, 768, 1024, 1088, 1440]
+// 832 (52rem) is the narrowest width that holds the name, the menu and the theme button on one line.
+const WIDTHS = [320, 375, 390, 480, 600, 768, 832, 1024, 1440]
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' }
 
 function pagesIn(dir, base = '') {
@@ -102,22 +102,19 @@ for (const page of pagesIn(dist)) {
             const a = links[i], b = links[j]
             if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push('two header links overlap')
           }
-        // The theme button floats at the screen's bottom right only where the page leaves it a free margin beside
-        // the frame, so it never covers the text or a picture; elsewhere it sits in the top bar.
+        // The theme button shares a line: the menu's, after its last link, or the name's, at the right, where the
+        // menu takes the rows below. Never a row of its own.
+        const middle = el => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2 }
         const theme = document.querySelector('.theme')
-        const t = theme.getBoundingClientRect()
-        if (getComputedStyle(theme).position === 'fixed') {
-          const main = document.querySelector('main')
-          const column = main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight)
-          if (t.left < column) out.push(`the floating theme button reaches ${Math.round(column - t.left)}px into the page's column`)
-          // The body's right edge, which leaves out the scrollbar's space even on a page too short to scroll (where
-          // clientWidth does not).
-          const edge = document.body.getBoundingClientRect().right
-          if (Math.abs(edge - t.right - 16) > 0.5 || Math.abs(innerHeight - t.bottom - 16) > 0.5) out.push('the floating theme button is not 16px from the bottom right corner')
-        } else {
-          const bar = document.querySelector('header').getBoundingClientRect()
-          if (t.top < bar.top || t.bottom > bar.bottom) out.push('the theme button sits outside the top bar')
-        }
+        const lastLink = [...document.querySelectorAll('header nav a')].at(-1)
+        const besideName = Math.abs(middle(theme) - middle(document.querySelector('header .name'))) < 2
+        const besideMenu = Math.abs(middle(theme) - middle(lastLink)) < 2 && theme.getBoundingClientRect().left > lastLink.getBoundingClientRect().right
+        if (!besideName && !besideMenu) out.push('the theme button sits on a row of its own')
+        // On the name's line, the icon ends where the frame's text ends.
+        const icon = [...theme.querySelectorAll('svg')].find(s => getComputedStyle(s).display !== 'none')
+        const header = document.querySelector('header')
+        const textEdge = header.getBoundingClientRect().right - parseFloat(getComputedStyle(header).paddingRight)
+        if (besideName && !besideMenu && Math.abs(icon.getBoundingClientRect().right - textEdge) > 0.5) out.push(`the theme icon ends ${Math.round(textEdge - icon.getBoundingClientRect().right)}px short of the frame's right edge`)
         return [...new Set(out)]
       })
       // The header and the text column sit in the same place on every page.
@@ -189,8 +186,8 @@ for (const page of pagesIn(dist)) {
 }
 // The theme button: it starts on Auto, which follows the screen; each click steps to Light, Dark and back to
 // Auto. Light and Dark override the screen's scheme and stay after a reload. Each screenshot follows the theme,
-// only the one in use is fetched, and the button shows the icon of the theme in use. Tried in the top bar (1024)
-// and floating (1440).
+// only the one in use is fetched, and the button shows the icon of the theme in use. Tried on the name's line
+// (390) and after the menu (1024).
 {
   const shotsPage = pagesIn(dist).find(p => /features/.test(p)) ?? pagesIn(dist)[0]
   const state = tab => tab.evaluate(() => {
@@ -204,7 +201,7 @@ for (const page of pagesIn(dist)) {
     }
   })
   const dark = 'rgb(22, 22, 24)', light = 'rgb(255, 255, 255)'
-  for (const width of [1024, 1440])
+  for (const width of [390, 1024])
     for (const screen of ['light', 'dark']) {
       const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: screen })
       const tab = await context.newPage()
@@ -321,43 +318,51 @@ for (const scheme of ['light', 'dark']) {
   await reader.close()
   await tab.close()
 }
-// In the top bar, the theme icon shares a centre line with the menu's capitals, measured from the pixels at 4x. Within 0.75 px, in both schemes.
-for (const scheme of ['light', 'dark']) {
-  const tab = await browser.newPage({ viewport: { width: 1024, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
-  await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
-  await tab.evaluate(() => document.fonts.ready)
-  const at = await tab.evaluate(() => {
-    const rect = e => e.getBoundingClientRect().toJSON()
-    return { header: rect(document.querySelector('header')), link: rect(document.querySelector('.menu nav a')), buttons: [rect(document.querySelector('.theme'))] }
-  })
-  const shot = await tab.screenshot({ clip: { x: at.header.x, y: at.header.y, width: at.header.width, height: at.header.height } })
-  const reader = await browser.newPage()
-  const centres = await reader.evaluate(async ({ base64, link, buttons, x0 }) => {
-    const img = new Image()
-    img.src = 'data:image/png;base64,' + base64
-    await img.decode()
-    const canvas = document.createElement('canvas')
-    canvas.width = img.width
-    canvas.height = img.height
-    const g = canvas.getContext('2d')
-    g.drawImage(img, 0, 0)
-    const d = g.getImageData(0, 0, canvas.width, canvas.height).data
-    const bg = [d[0], d[1], d[2]]
-    const inked = (x, y) => { const i = (y * canvas.width + x) * 4; return Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 60 }
-    const centre = (from, to) => {
-      let top = Infinity
-      let bottom = -1
-      for (let y = 0; y < canvas.height; y++)
-        for (let x = Math.round(from * 4); x < Math.round(to * 4); x++)
-          if (inked(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y) }
-      return (top + bottom) / 2 / 4
-    }
-    return { capital: centre(link.x - x0, link.x - x0 + 9), icons: buttons.map(b => centre(b.x - x0 + 8, b.x - x0 + b.width - 8)) }
-  }, { base64: shot.toString('base64'), link: at.link, buttons: at.buttons, x0: at.header.x })
-  for (const c of centres.icons) if (Math.abs(c - centres.capital) > 0.75) problems.push(`the theme icon and the menu's capitals are ${Math.abs(c - centres.capital).toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
-  await reader.close()
-  await tab.close()
-}
+// The theme icon shares a centre line with the capitals beside it: the menu's after its last link (1024), the
+// name's on a narrow screen (390). Measured from the pixels at 4x, within the icon's own line, so a row above or
+// below can't count. Within 0.75 px, in both schemes.
+for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals"], [390, 'header .name span', "the name's capitals"]])
+  for (const scheme of ['light', 'dark']) {
+    const tab = await browser.newPage({ viewport: { width, height: 400 }, deviceScaleFactor: 4, colorScheme: scheme })
+    await tab.goto(origin + BASE + '/', { waitUntil: 'networkidle' })
+    await tab.evaluate(() => document.fonts.ready)
+    const at = await tab.evaluate(beside => {
+      const rect = e => e.getBoundingClientRect().toJSON()
+      const icon = [...document.querySelectorAll('.theme svg')].find(s => getComputedStyle(s).display !== 'none')
+      return { header: rect(document.querySelector('header')), text: rect(document.querySelector(beside)), icon: rect(icon) }
+    }, beside)
+    const shot = await tab.screenshot({ clip: { x: at.header.x, y: at.header.y, width: at.header.width, height: at.header.height } })
+    const reader = await browser.newPage()
+    const centres = await reader.evaluate(async ({ base64, text, icon, x0, y0 }) => {
+      const img = new Image()
+      img.src = 'data:image/png;base64,' + base64
+      await img.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = img.width
+      canvas.height = img.height
+      const g = canvas.getContext('2d')
+      g.drawImage(img, 0, 0)
+      const d = g.getImageData(0, 0, canvas.width, canvas.height).data
+      const bg = [d[0], d[1], d[2]]
+      const inked = (x, y) => { const i = (y * canvas.width + x) * 4; return Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 60 }
+      // The icon's line: its box with 6px to spare above and below.
+      const fromY = Math.max(0, Math.round((icon.y - y0 - 6) * 4)), toY = Math.min(canvas.height, Math.round((icon.y - y0 + icon.height + 6) * 4))
+      const centre = (from, to) => {
+        let top = Infinity
+        let bottom = -1
+        for (let y = fromY; y < toY; y++)
+          for (let x = Math.round(from * 4); x < Math.round(to * 4); x++)
+            if (inked(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y) }
+        return (top + bottom) / 2 / 4
+      }
+      return { capital: centre(text.x - x0, text.x - x0 + 9), icon: centre(icon.x - x0, icon.x - x0 + icon.width) }
+    }, { base64: shot.toString('base64'), text: at.text, icon: at.icon, x0: at.header.x, y0: at.header.y })
+    const off = Math.abs(centres.icon - centres.capital)
+    if (!Number.isFinite(off)) problems.push(`at ${width}px, ${scheme}: the theme icon is not on the line of ${what}`)
+    else if (off > 0.75) problems.push(`at ${width}px, the theme icon and ${what} are ${off.toFixed(2)}px apart in ${scheme} (limit 0.75px)`)
+    await reader.close()
+    await tab.close()
+  }
 // Every page is reached from at least one other page (the menu, the footer or a link in the text).
 for (const page of pagesIn(dist)) {
   if (page === '/') continue
