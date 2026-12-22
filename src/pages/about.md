@@ -35,7 +35,7 @@ I spent several weeks writing the spec document before I even fired up Claude. T
 As of 20 December 2026, the loop had produced these numbers. I counted them from the git history, the test files, the project's backlog and Claude Code's own transcripts of what I typed.
 
 - **3,600+ commits**, made on 117 different days since 12 March. Of those, 964 are fixes, 778 are features and 156 are performance work.
-- **At least 1,500 prompts** that I typed myself. Claude Code keeps transcripts for only part of the project, so the true number is higher.
+- **At least 3,000 prompts** that I typed myself. Claude Code keeps transcripts for only part of the project, so the true number is higher.
 - **238 planning documents**, written before any of the code they cover.
 - **619 unit-test files holding about 5,900 tests**, and **326 end-to-end test files holding about 1,370 tests** that open the real app and use it as a person would.
 - **192,000 lines of test code beside 225,000 lines of app code**: 85 lines of tests for every 100 lines of the app.
