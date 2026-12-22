@@ -191,7 +191,7 @@ html { scroll-padding-top: 5rem; }
 main > .hero > * { max-width: 36rem; }
 .hero h1 { font-size: var(--size-headline); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 1.5rem; }
 .hero p { font-size: var(--size-sub); line-height: 1.45; color: var(--muted); margin: 0; }
-.hero p:has(> .button) { margin: 1.75rem 0 0.75rem; font-size: 1.0625rem; }
+.hero p:has(> .button) { margin: 2.5rem 0 0.75rem; font-size: 1.0625rem; }
 .hero .hero-note { font-size: 0.9375rem; margin: 0; }
 main > .hero-shot { max-width: 100%; position: relative; isolation: isolate; margin: 2.5rem 0 3rem; }
 .hero-shot::before { content: ''; position: absolute; inset: 6% 0 -4%; z-index: -1; filter: blur(48px); opacity: 0.55;
