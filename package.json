@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro build && node scripts/check-layout.mjs",
+    "illustrations": "node scripts/illustrations.mjs",
     "publish-site": "node scripts/publish.mjs"
   },
   "dependencies": {

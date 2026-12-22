@@ -55,6 +55,12 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 - In a page, write the name without the ending and give the link the title `shot`: `![What it shows](screenshots/graph "shot")`. The picture for the visitor's theme is drawn.
 - The top bar has three icon buttons: a screen (Auto), a sun (Light) and a moon (Dark). Auto follows the visitor's screen. Light and Dark are kept in that browser only (no cookie, nothing sent anywhere), and the screenshots follow the choice. `pnpm check` tries all three on both kinds of screen.
 
+## Illustrations
+
+The drawings beside the home page's points are in `src/illustrations/`, one SVG each. A page shows one with `![What it shows](illustrations/blocks "art")`, and the drawing goes into the page itself, so its text is set in the site's fonts and its colours change with the theme.
+
+They are made by `pnpm illustrations` (`scripts/illustrations.mjs`) from the app's own parts: rows, bullets, tag chips, clone diamonds and the graph. Their colours are the `--ill-*` values at the top of `public/style.css`, which are the app icon's teal, blue and violet disc and its coral to orchid pill. To change a drawing, change the script and run it again: don't edit the SVG files by hand.
+
 ## Publish
 
 The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pages` branch of the `aleph` repository. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`); the `/aleph` in front is added for you, from `site.config.mjs`.

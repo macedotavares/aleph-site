@@ -1,19 +1,31 @@
+import { readFileSync } from 'node:fs'
 import { posix, relative, resolve, dirname } from 'node:path'
 import { defineConfig } from 'astro/config'
 import { BASE, SITE } from './site.config.mjs'
 
 const PAGES = resolve('src/pages')
+const ILLUSTRATIONS = resolve('src/illustrations')
 
 // What a Markdown link or picture becomes, so you write the simplest address:
 // - [Download](./download), [Roadmap](roadmap.md) or [Guide](/guide) all reach the page, whatever the
 //   site's address is (a link relative to the page, with or without .md, or from the site's root);
 // - a link to another site opens in a new tab;
-// - a link titled "primary" or "secondary" is drawn as a button: [Download](./download "primary").
+// - a link titled "primary" or "secondary" is drawn as a button: [Download](./download "primary");
+// - a picture titled "art" is one of the illustrations in src/illustrations/, drawn into the page so it takes
+//   the site's fonts and the theme's colours: ![What it shows](illustrations/blocks "art"). They are made by
+//   scripts/illustrations.mjs.
 function links() {
   const external = url => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url)
   return (tree, file) => {
     const dir = posix.dirname(relative(PAGES, file.path).split('\\').join('/'))
     const walk = node => {
+      if (node.type === 'image' && node.title === 'art') {
+        const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+        const svg = readFileSync(resolve(ILLUSTRATIONS, posix.basename(node.url) + '.svg'), 'utf8')
+        node.type = 'html'
+        node.value = `<span class="art">${svg.trim().replace('<svg ', `<svg role="img" aria-label="${alt}" `)}</span>`
+        return
+      }
       if (node.type === 'link' || node.type === 'image') {
         const url = node.url
         const props = {}

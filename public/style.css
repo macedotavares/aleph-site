@@ -12,6 +12,14 @@
   --font: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --title: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* The illustrations' colours: the app icon's teal, blue and violet disc and its coral to orchid pill.
+     Each -deep is for text on a tint of its colour. scripts/illustrations.mjs draws with these. */
+  --ill-card: #ffffff; --ill-edge: rgb(28 28 30 / 0.08); --ill-ink: #1c1c1e; --ill-muted: #6b6b70; --ill-guide: rgb(28 28 30 / 0.12);
+  --ill-tint: 0.14; --ill-shadow: 0.13; --ill-glow: 0.22;
+  --ill-teal: #58b8ae; --ill-teal-deep: #1f7a70; --ill-sky: #4f93c6; --ill-sky-deep: #2a689a;
+  --ill-blue: #5a80dc; --ill-blue-deep: #3453b0; --ill-violet: #7a72ee; --ill-violet-deep: #4b40c4;
+  --ill-orchid: #b85acf; --ill-orchid-deep: #8a2fa6; --ill-magenta: #e0488c; --ill-magenta-deep: #ad1f66;
+  --ill-coral: #fd4a6c; --ill-coral-deep: #c81f45;
 }
 /* The dark values apply when the visitor chose Dark in the top bar, or chose nothing and their screen is dark. */
 :root[data-theme='dark'] {
@@ -24,6 +32,12 @@
   --on-accent: #161618;
   --accent-mid: #8fb4ff;
   --gradient: linear-gradient(135deg, #6fd0c4, #8fb4ff 50%, #a79bff);
+  --ill-card: #222226; --ill-edge: rgb(255 255 255 / 0.09); --ill-ink: #ececee; --ill-muted: #9a9aa2; --ill-guide: rgb(255 255 255 / 0.14);
+  --ill-tint: 0.2; --ill-shadow: 0.45; --ill-glow: 0.3;
+  --ill-teal: #6fd0c4; --ill-teal-deep: #8fe0d6; --ill-sky: #7fc2ee; --ill-sky-deep: #a3d4f5;
+  --ill-blue: #8fb4ff; --ill-blue-deep: #b0caff; --ill-violet: #a79bff; --ill-violet-deep: #c4bbff;
+  --ill-orchid: #d08aea; --ill-orchid-deep: #e2adf2; --ill-magenta: #ff7aae; --ill-magenta-deep: #ffa3c6;
+  --ill-coral: #ff8fa0; --ill-coral-deep: #ffb0bc;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -36,6 +50,12 @@
     --on-accent: #161618;
     --accent-mid: #8fb4ff;
     --gradient: linear-gradient(135deg, #6fd0c4, #8fb4ff 50%, #a79bff);
+    --ill-card: #222226; --ill-edge: rgb(255 255 255 / 0.09); --ill-ink: #ececee; --ill-muted: #9a9aa2; --ill-guide: rgb(255 255 255 / 0.14);
+    --ill-tint: 0.2; --ill-shadow: 0.45; --ill-glow: 0.3;
+    --ill-teal: #6fd0c4; --ill-teal-deep: #8fe0d6; --ill-sky: #7fc2ee; --ill-sky-deep: #a3d4f5;
+    --ill-blue: #8fb4ff; --ill-blue-deep: #b0caff; --ill-violet: #a79bff; --ill-violet-deep: #c4bbff;
+    --ill-orchid: #d08aea; --ill-orchid-deep: #e2adf2; --ill-magenta: #ff7aae; --ill-magenta-deep: #ffa3c6;
+    --ill-coral: #ff8fa0; --ill-coral-deep: #ffb0bc;
   }
 }
 * { box-sizing: border-box; }
@@ -171,3 +191,6 @@ main > .points { max-width: 100%; display: grid; grid-template-columns: repeat(2
 .points p { margin: 0; font-size: 1rem; line-height: 1.55; }
 .points strong { display: block; font-family: var(--title); font-size: 1.1875rem; font-weight: 600; margin-bottom: 0.25rem; }
 @media (max-width: 40rem) { main > .points { grid-template-columns: minmax(0, 1fr); } }
+/* An illustration, drawn into the page so it takes the site's fonts and the theme's colours. */
+.art { display: block; margin: 0 0 0.75rem; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
