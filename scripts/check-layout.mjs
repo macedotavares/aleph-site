@@ -564,6 +564,40 @@ for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals
   }
 })())
 jobs.push((async () => {
+// The fonts, held back for a second as a slow connection would: the page asks for both ahead of everything else, no
+// text is drawn in another font meanwhile, and nothing on the page's first screen moves when they arrive.
+for (const width of [390, 1200]) {
+  const tab = await browser.newPage({ viewport: { width, height: 800 } })
+  let release
+  const held = new Promise(done => { release = done })
+  await tab.route('**/*.woff2', async route => { await held; await route.continue().catch(() => {}) })
+  await tab.goto(origin + BASE + '/', { waitUntil: 'commit' })
+  await tab.waitForSelector('.hero .button.primary')
+  await tab.waitForTimeout(700)
+  const look = () => tab.evaluate(() => ({
+    preloads: document.querySelectorAll('link[rel="preload"][as="font"]').length,
+    displays: [...document.fonts].filter(f => !/stand-in/.test(f.family)).map(f => f.display),
+    loaded: [...document.fonts].filter(f => !/stand-in/.test(f.family) && f.status === 'loaded').length,
+    standIns: [...document.fonts].filter(f => /stand-in/.test(f.family)).every(f => f.status === 'loaded'),
+    headline: Math.round(document.querySelector('.hero h1').getBoundingClientRect().height),
+    button: Math.round(document.querySelector('.hero .button.primary').getBoundingClientRect().top),
+  }))
+  const before = await look()
+  release()
+  await tab.waitForFunction(() => document.fonts.check("600 96px 'Source Serif 4 Variable'") && document.fonts.check("17px 'Geist Variable'"))
+  await tab.waitForTimeout(200)
+  const after = await look()
+  const fail = what => problems.push(`the fonts at ${width}px: ${what}`)
+  if (before.loaded > 0) fail('they arrived while held back, so this check proves nothing')
+  if (before.preloads < 2) fail('the page does not ask for its two typefaces ahead of the rest')
+  if (before.displays.length === 0 || before.displays.some(d => d !== 'block')) fail('text can show in another font first (font-display is not block)')
+  // The stand-ins are Georgia and Arial, which GitHub's machines may not have: then there's nothing to hold the place.
+  if (before.standIns && (before.headline !== after.headline || Math.abs(before.button - after.button) > 1)) fail(`the first screen moves when they arrive (the button from ${before.button}px to ${after.button}px)`)
+  if (!before.standIns) console.log(`The fonts at ${width}px: no Georgia or Arial here, so whether the page moves was not checked.`)
+  await tab.close()
+}
+})())
+jobs.push((async () => {
 // A close-up opens large with a click or Enter, and closes with a click or Escape, with motion and without it.
 for (const reducedMotion of ['no-preference', 'reduce']) {
   const page = pagesIn(dist).find(p => /features/.test(p))

@@ -49,7 +49,7 @@ The site can count visits with [GoatCounter](https://www.goatcounter.com): no co
 
 ## Look
 
-The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Serif 4 for headings, all served from the site itself. The logo is `public/logo.svg`.
+The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Serif 4 for headings, all served from the site itself. `src/fonts.css` declares them so that text waits for its own font and never shows in another one first, and `pnpm check` holds the fonts back to prove it. The logo is `public/logo.svg`.
 
 ## Screenshots and the theme
 
