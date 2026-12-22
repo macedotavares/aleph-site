@@ -68,9 +68,39 @@ const focusWin = async () => {
   throw new Error('the window never became the key window')
 }
 const isKey = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].isFocused())
+// A hidden window has no native frame to capture, so the picture gets the frame drawn in: the three window
+// buttons where the app asks macOS for them (trafficLightPosition 20, 19 in electron/main/index.ts; 14 points
+// wide, 23 apart) and the window's rounded corners, 17 points. Their sizes and colours were read from the
+// pixels of a capture of the real window (VISIBLE=1, macOS 26, a focused window): each button's colour near
+// its top and near its bottom, and its rim, darker in the light theme and lighter in the dark, at half strength as the capture shows it; the corner
+// from the curve of the window's edge.
+const BUTTONS = {
+  light: [['223 108 99', '224 140 133', '169 11 11'], ['234 185 62', '243 212 85', '136 10 10'], ['141 206 70', '179 221 131', '39 86 10']],
+  dark: [['215 88 79', '210 105 97', '245 153 144'], ['233 178 0', '241 205 68', '251 219 82'], ['110 190 15', '127 194 72', '168 239 109']],
+}
+const drawFrame = (theme) => page.evaluate(({ buttons }) => {
+  document.getElementById('shot-frame')?.remove()
+  const frame = document.createElement('div')
+  frame.id = 'shot-frame'
+  frame.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none'
+  // The capture is tagged Adobe RGB (1998), so its values are read in that space.
+  const c = (v, alpha = 1) => `color(a98-rgb ${v.split(' ').map(n => (n / 255).toFixed(4)).join(' ')} / ${alpha})`
+  buttons.forEach(([top, bottom, rim], i) => {
+    const b = document.createElement('span')
+    b.style.cssText = `position:absolute;left:${20 + 23 * i}px;top:19px;width:14px;height:14px;border-radius:50%;corner-shape:round;` +
+      `background:linear-gradient(${c(top)} 30%, ${c(bottom)} 75%);box-shadow:inset 0 0 0 0.5px ${c(rim, 0.5)}`
+    frame.append(b)
+  })
+  document.body.append(frame)
+  document.documentElement.style.clipPath = 'inset(0 round 17px)'
+}, { buttons: BUTTONS[theme] })
 const shot = async (name) => {
   await page.mouse.move(1300, 5); await sleep(1200)
-  if (!VISIBLE) return page.screenshot({ path: `${OUT}/${name}.png` })
+  if (!VISIBLE) {
+    await drawFrame(name.endsWith('-dark') ? 'dark' : 'light'); await sleep(200)
+    await page.screenshot({ path: `${OUT}/${name}.png`, omitBackground: true })
+    return page.evaluate(() => { document.getElementById('shot-frame')?.remove(); document.documentElement.style.clipPath = '' })
+  }
   // Focus, capture at once, and keep the picture only if the window was key before and after.
   for (let i = 0; i < 6; i++) {
     await focusWin()
