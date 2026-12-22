@@ -123,22 +123,35 @@ for (const page of pagesIn(dist)) {
           filler.style.height = '4000px'
           document.querySelector('main').append(filler)
         })
-        const barTop = () => tab.evaluate(() => document.querySelector('.bar').getBoundingClientRect().top)
-        const scrollTo = async y => {
-          await tab.evaluate(y => window.scrollTo(0, y), y)
-          await tab.waitForTimeout(450)
+        // A scroll, then two frames: the bar's script reads the scroll in the frame after it, so the next scroll is
+        // seen as a move of its own.
+        const scrollTo = y => tab.evaluate(y => {
+          window.scrollTo(0, y)
+          return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+        }, y)
+        // The bar slides for 0.2 s, and a busy machine can hold a frame back for longer (GitHub's runner did, on
+        // 2026-12-22). So the check waits up to 3 s for the bar to arrive, and only a bar that never arrives fails it.
+        const barReaches = async (place, problem) => {
+          const arrived = await tab.waitForFunction(place, null, { timeout: 3000 }).then(() => true, () => false)
+          if (arrived) return
+          const seen = await tab.evaluate(() => {
+            const bar = document.querySelector('.bar')
+            return `its top at ${Math.round(bar.getBoundingClientRect().top)}px, the page scrolled ${Math.round(scrollY)}px, its classes "${bar.className}"`
+          })
+          found.push(`${problem} (after 3 s: ${seen})`)
         }
+        const top = () => document.querySelector('.bar').getBoundingClientRect().top
         await scrollTo(0)
-        if ((await barTop()) !== 0) found.push('the top bar is not at the top of the page')
+        await barReaches(`(${top})() === 0`, 'the top bar is not at the top of the page')
         await scrollTo(300)
-        if ((await barTop()) >= -1) found.push('the top bar does not hide when scrolling down')
+        await barReaches(`(${top})() < -1`, 'the top bar does not hide when scrolling down')
         await scrollTo(1500)
         await scrollTo(1450)
-        if (Math.abs(await barTop()) > 1) found.push('the top bar does not return when scrolling up')
+        await barReaches(`Math.abs((${top})()) <= 1`, 'the top bar does not return when scrolling up')
         await scrollTo(3000)
+        await barReaches(`(${top})() < -1`, 'the top bar does not hide again when scrolling down')
         await tab.focus('.bar nav a')
-        await tab.waitForTimeout(450)
-        if (Math.abs(await barTop()) > 1) found.push('the top bar does not return when a link in it takes focus')
+        await barReaches(`Math.abs((${top})()) <= 1`, 'the top bar does not return when a link in it takes focus')
         await tab.setViewportSize({ width, height: 800 })
       }
       // Every link, picture and file the page names exists at the address it names (once a page).
