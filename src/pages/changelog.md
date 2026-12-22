@@ -37,6 +37,7 @@ This release teaches formulas to read the rest of your outline, and lets a tag w
 - **Cards:** a click on the empty part of a card's title opens its page and leaves no cursor behind in the card.
 - **Graph:** the preview that Option opens stays open while the pointer moves onto it.
 - **Files:** a node whose text starts with a space, and a property that points to a node with Org's special characters in its name, come back the same after a save and a reload. So does a month renamed in another app.
+- **History:** a version's date and the line under it sit together, level with Older and Newer.
 - **Tags:** a node's tags are listed in name order everywhere.
 - **Search nodes:** a folded search node with no results no longer looks as if it hides nodes.
 - **Properties:** a property you added by hand leaves the table as soon as you remove it.
