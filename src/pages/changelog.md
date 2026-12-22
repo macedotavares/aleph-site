@@ -1,8 +1,10 @@
 ---
 layout: ../layouts/Page.astro
 title: Changelog
+searchTitle: "Aleph changelog: what is new in each release"
 description: "What changed in each release of Aleph, starting with 0.1.77, the first version anyone can download."
 menu: 5
+footer: 3
 ---
 
 # Changelog

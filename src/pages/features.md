@@ -1,75 +1,115 @@
 ---
 layout: ../layouts/Page.astro
 title: Features
+searchTitle: "Aleph features: outliner, tags, search, graph, map and formulas"
 description: "What Aleph does, from the outline and its tags and properties to search, the graph, the map, formulas and the Emacs package."
 menu: 2
+footer: 1
 contents: true
 ---
 
 # Features
 
-## Outliner
-Everything you write in Aleph is a node, whether it's one line or a whole book, and nodes nest inside each other as deep as you need. Any node can open as a page of its own, so a line on today's page can grow into a whole project without being moved. The sections below cover the jobs a node can do, such as tagging other nodes, holding a formula or running a search.
+## Write and organise
 
-![The Notebook as an outline: nested nodes, each of them a page of its own](screenshots/feature-outlines "shot")
+### Outliner
+Everything you write in Aleph is a node, whether it's one line or a whole book, and nodes nest inside each other as deep as you need. Any node can open as a page of its own, so a line on today's page can grow into a whole project without being moved.
 
-## Tags and properties
-Each tag you create can bring its own properties and any content template to the nodes that you tag with it.
+![A project open as a page, with its properties, five tasks and a node of decisions](screenshots/crop-outline "crop")
 
-![A book page with its Author, Status, Rating and Finished properties](screenshots/feature-tags-and-fields-page "shot")
+<div class="points">
 
-## Search
-Search nodes with live results from across your workspace; fuzzy global search; search by meaning.
+![A book page with its Author, Status, Rating and Finished properties](screenshots/crop-tags "crop")
 
-![A search node with its live results](screenshots/feature-search-saved "shot")
+### Tags and properties
+A tag says what a node is. It can bring its own properties, so every book you tag has an author, a status and a rating to fill in. A tag can also hold a template, and its content is added to each node you tag.
 
-## Graph
-A visual representation of how your notes connect.
+![Thursday 17 December in the Calendar, with morning notes and a call](screenshots/crop-day "crop")
 
-![The graph: notes, people, places and the links between them](screenshots/feature-graph "shot")
+### Calendar
+Every day has a page of its own, where you can write before you know where a note belongs. The notes of a call can stay on the day it happened and also sit under their project, because one node can have several places.
 
-## Map
-See where notes were taken, and what else is around.
+![A trip budget whose formulas add up the nodes under it](screenshots/crop-formulas "crop")
 
-![The Map zoomed in on Bristol and Bath, with the notes made there beside it](screenshots/feature-map-zoom "shot")
+### Formulas
+You can write a formula in any node, with the syntax you know from Excel. In this trip budget, the total adds up the costs above it.
 
-## Trails
-Pick a starting node and a destination; Aleph shows you all the possible paths that connect them.
+</div>
 
-![Trails between a book and a project, with the nodes along each path](screenshots/feature-trails "shot")
+## Find and connect
 
-## Formulas
-Excel-style syntax that can be used anywhere on your workspace and computes values worked out from your notes.
+### Graph
+The graph draws your notes as dots and the links between them as lines. The colours come from your tags, so people, places and books are easy to tell apart.
 
-![A trip budget whose formulas add up the nodes under it](screenshots/feature-formulas "shot")
+![The graph: notes, people, places and the links between them](screenshots/crop-graph "crop")
 
-## PDF clippings
-Read and highlight PDFs inside Aleph. Your annotations are kept in the document, and turned into special clipping notes.
+### Search
+Cmd+F searches your whole workspace as you type, and it allows for typos. It can also look for notes that are close in meaning to what you typed, and it does that on your own computer.
 
-![A PDF open in Aleph, with the passage clipped as a note under it](screenshots/feature-pdf-clippings "shot")
+![Global search in Aleph: the word catalogue is typed with a mistake, the Quiet Rooms catalogue is found, and Enter opens it](clips/search "clip")
 
-## History
-Aleph keeps every past version of your notes, and they can be restored individually.
+<div class="points">
 
-![An earlier version of a node, with a button to restore it](screenshots/feature-history "shot")
+![A search node with its conditions and its live results](screenshots/crop-search "crop")
 
-## Customisation
-Dark and light themes, full control over accent colour and chrome tint, page covers and emoji.
+### Search nodes
+A search node keeps a question and its answers together, such as the books you haven't read yet. You choose the conditions once, and the results change along with your notes.
 
-![A page with a cover, an emoji icon and a warm accent colour](screenshots/feature-customisation "shot")
+![Trails between a book and a project, with the nodes along each path](screenshots/crop-trails "crop")
 
-## Pinned, recents, tabs and side pane
-Making it easier to find your notes and keep them at hand.
+### Trails
+Pick a starting node and a destination, and Aleph lists the paths that connect them. Each step says how one node is related to the next, for example by a mention or by a similar meaning.
+
+![The Map zoomed in on Bristol, with pins where notes were made](screenshots/crop-map "crop")
+
+### Map
+The map shows where your notes were taken, and groups the ones that sit close together. You can search it for a place, and zoom in to see what else is around. <small>Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.</small>
+
+</div>
+
+## Read and look back
+
+<div class="points">
+
+![A PDF open in Aleph, with a sentence selected and a button to clip it](screenshots/crop-pdf "crop")
+
+### PDF clippings
+You can read PDFs inside Aleph. A passage you clip becomes a note of its own, with an arrow that takes you back to its page. Aleph marks each clipping on the page whenever you open the PDF there.
+
+![An earlier version of a node, with buttons to step through versions and restore one](screenshots/crop-history "crop")
+
+### History
+Aleph keeps the past versions of your notes. You can open any node's page as it was, step back through its versions, and restore the one you want.
+
+</div>
+
+## Make it yours
+
+<div class="points">
+
+![A page with a cover, an emoji icon and a warm accent colour](screenshots/crop-customisation "crop")
+
+### Customisation
+Aleph has a light and a dark theme, and you can change the accent colour and the tint of the window. Any page can have a cover and an emoji.
+
+</div>
+
+### Pinned, recents, tabs and side pane
+Pin the nodes you return to, and they stay in the sidebar above the ones you opened last. Tabs and a side pane let you keep several pages open at once.
 
 ![Pinned nodes, recents, three tabs and a side pane open at once](screenshots/feature-pinned-recents-tabs-sidepane "shot")
 
-## Emacs
-Your notes are Org files, so Emacs opens them without any help from Aleph. For people who use Emacs, I also made [a free package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that lays the workspace out the way Aleph does, with the sidebar, the calendar's days and your search nodes, and lets you follow links from note to note. It only reads the files and never changes them, and it doesn't need Aleph to be installed.
+## Beyond the app
 
-## Phone
-The iPhone companion for quick captures and edits. (Coming *very* soon)
+### Emacs
+Your notes are Org files, so Emacs opens them without any help from Aleph. For people who use Emacs, I also made [a free package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that lays the workspace out the way Aleph does, with the sidebar, the calendar's days and your search nodes, and lets you follow links from note to note. You can keep reading and editing your workspace with it even if you stop using Aleph. The laid-out view is read-only, so you can't damage a file by accident. To edit a file, press `C-x C-q` to see it as it's written, and press the same keys to go back. If you still use Aleph, it picks up your edits.
 
-## Other features
+### Phone
+I'm also making an iPhone companion for quick captures and edits. It's coming soon, and the [roadmap](./roadmap) says what it can do so far.
+
+## More features
+
+<div class="more">
 
 **Writing and structure**
 - **Clones.** The same node can sit under several parents, and editing it under any of them changes it everywhere.
@@ -92,7 +132,6 @@ The iPhone companion for quick captures and edits. (Coming *very* soon)
 **Finding things**
 - **Command palette and slash commands.** Find any action by its name in one box, or type / in a node to pick one.
 - **Search by location.** When you turn on Locations in Settings, each new note records where you wrote it. A search for notes made in England then also finds the ones made in Bristol, because Aleph knows that Bristol is part of England.
-- **Time travel.** See a page as it was on a past date.
 - **Trash.** Deleted nodes wait in the Trash, and you can restore them from there.
 
 **Files and attachments**
@@ -109,3 +148,15 @@ The iPhone companion for quick captures and edits. (Coming *very* soon)
 - **Links from other apps.** Every node has an aleph:// address, and opening it from any app takes you to that node in Aleph.
 - **Connect an AI assistant.** A switch in Settings lets AI assistants read and write your workspace through MCP, and every change they make can be undone.
 - **Automatic updates.** The Mac app downloads new versions by itself and installs each one the next time you quit and reopen Aleph.
+
+</div>
+
+<div class="closing">
+
+## Get Aleph for your Mac
+
+Aleph is free, and there's no account to create. Your notes go into a folder you choose.
+
+[Download for Mac](./download "primary") [See the roadmap](./roadmap "secondary")
+
+</div>

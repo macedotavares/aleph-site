@@ -1,19 +1,20 @@
 ---
 // The frame around every Markdown page: a header with the menu, the page, a footer.
 // The menu lists every page that has a `menu` number in its front matter, in that order.
-import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
-import '@fontsource-variable/source-serif-4/opsz.css'
-import '@fontsource-variable/source-serif-4/opsz-italic.css'
+import '../fonts.css'
+import sans from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { BASE, GOATCOUNTER_CODE } from '../../site.config.mjs'
+import { BASE, DOWNLOAD, GOATCOUNTER_CODE, REPO, SITE } from '../../site.config.mjs'
+import { pages as allPages, plain } from '../lib/site.mjs'
 import ContentsList from './ContentsList.astro'
 const { frontmatter, headings = [] } = Astro.props
+// The closing band's heading and the footnotes' are left out of it.
 // A page with `contents: true` in its front matter lists its sections: its ## headings, with the ### under them. The
 // footnotes' own heading is left out. On a wide screen the list sits in the margin and stays in view; on a narrower
 // one a row under the top bar's name and menu opens it.
-const contents = frontmatter.contents === true ? headings.filter((h: any) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label') : []
+const contents = frontmatter.contents === true ? headings.filter((h: any) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label' && h.slug !== 'get-aleph-for-your-mac') : []
 const counting = import.meta.env.PROD && GOATCOUNTER_CODE !== ''
 const pages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
   .filter((p: any) => p.frontmatter.menu !== undefined)
@@ -21,11 +22,41 @@ const pages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }
 const footerPages = Object.values(import.meta.glob('../pages/**/*.md', { eager: true }))
   .filter((p: any) => p.frontmatter.footer !== undefined)
   .sort((a: any, b: any) => a.frontmatter.footer - b.frontmatter.footer)
+// The footer's columns. Aleph and The project hold the pages whose front matter has a `footer` number (under 10, and
+// 10 or over); Elsewhere holds the places outside the site.
+const footerColumns = [
+  { title: 'Aleph', links: footerPages.filter((p: any) => p.frontmatter.footer < 10).map((p: any) => ({ text: p.frontmatter.title, page: p.url })) },
+  { title: 'The project', links: footerPages.filter((p: any) => p.frontmatter.footer >= 10).map((p: any) => ({ text: p.frontmatter.title, page: p.url })) },
+  { title: 'Elsewhere', links: [{ text: 'GitHub', href: REPO }, { text: 'Report a problem', href: REPO + '/issues' }, { text: 'Mastodon', href: 'https://pkm.social/@migueltavares' }] },
+]
 // A page's address as the site is served: the base path, then the page.
 const at = (url: string) => BASE + (url.startsWith(BASE + '/') ? url.slice(BASE.length) : url || '/')
 // The stylesheet's address carries a fingerprint of its content, so a browser that kept the old one
 // (GitHub Pages lets it keep files for ten minutes) fetches the new one at once, never a new page on old styles.
 const styleVersion = createHash('sha256').update(readFileSync('public/style.css')).digest('hex').slice(0, 10)
+// The browser tab and a shared link name the app as well as the page.
+const isHome = Astro.url.pathname.replace(/\/$/, '') === BASE
+const fullTitle = frontmatter.searchTitle ?? `${frontmatter.title} · Aleph`
+const address = SITE + Astro.url.pathname.replace(/\/$/, '') + (isHome ? '/' : '')
+// What the page is, in the form search engines and agents read (schema.org). The home page and Download describe the
+// app, with the newest version the changelog names; the FAQ lists its questions; every other page says what it is.
+const author = { '@type': 'Person', name: 'Miguel Tavares', url: `${SITE}${BASE}/about` }
+const version = allPages.find((p: any) => p.name === 'changelog')?.raw.match(/^## Aleph (\d[\d.]*)/m)?.[1]
+const app = {
+  '@type': 'SoftwareApplication', name: 'Aleph', url: `${SITE}${BASE}/`, applicationCategory: 'ProductivityApplication', operatingSystem: 'macOS',
+  description: allPages.find((p: any) => p.name === 'index')?.description, softwareVersion: version, downloadUrl: DOWNLOAD, isAccessibleForFree: true,
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  screenshot: `${SITE}${BASE}/screenshots/home-light.png`, image: `${SITE}${BASE}/social.png`, sameAs: REPO, author,
+}
+const name = isHome ? 'index' : Astro.url.pathname.replace(/\/$/, '').split('/').at(-1)
+const source = allPages.find((p: any) => p.name === name)
+const questions = name === 'faq' && source
+  ? [...plain(source).split(/^## /m).slice(1)].map((part: string) => { const [question, ...answer] = part.split('\n'); return { question, answer: answer.join('\n').trim() } }).filter((q: any) => q.question.endsWith('?') && !q.question.startsWith('Still'))
+  : []
+const about = questions.length > 0
+  ? { '@type': 'FAQPage', mainEntity: questions.map((q: any) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[_*]/g, '') } })) }
+  : isHome || name === 'download' ? app : { '@type': 'WebPage', name: fullTitle, description: frontmatter.description, url: address, about: { '@type': 'SoftwareApplication', name: 'Aleph', url: `${SITE}${BASE}/` }, author }
+const structured = JSON.stringify({ '@context': 'https://schema.org', ...about }).replace(/</g, '\\u003c')
 const here = Astro.url.pathname.replace(/\/$/, '') || BASE
 ---
 
@@ -34,9 +65,26 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{frontmatter.title}</title>
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
     {frontmatter.description && <meta name="description" content={frontmatter.description} />}
+    <link rel="canonical" href={address} />
+    {source && <link rel="alternate" type="text/markdown" href={source.markdown} title="This page as Markdown" />}
+    <link rel="sitemap" type="application/xml" href={BASE + '/sitemap.xml'} />
+    <script is:inline type="application/ld+json" set:html={structured} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aleph" />
+    <meta property="og:title" content={fullTitle} />
+    {frontmatter.description && <meta property="og:description" content={frontmatter.description} />}
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={`${SITE}${BASE}/social.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aleph: every note, from every angle, beside a page of the app" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={BASE + '/logo.svg'} />
+    <link rel="apple-touch-icon" href={BASE + '/apple-touch-icon.png'} />
     <script is:inline>
       // The visitor's theme choice, applied before the page paints so it never flashes the other one.
       try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}
@@ -56,7 +104,9 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
             </a>
           ))
         }
+        <a href={REPO} target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
+      <a class="get" href={BASE + '/download'} aria-current={here === BASE + '/download' ? 'page' : undefined}>Download</a>
       <button type="button" class="theme" aria-label="Theme: Auto">
         <svg class="icon-auto" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
         <svg class="icon-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
@@ -99,8 +149,21 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
       }
     </main>
     <footer>
-      {footerPages.length > 0 && <nav>{footerPages.map((p: any) => <a href={at(p.url)}>{p.frontmatter.title}</a>)}</nav>}
-      <p>© {new Date().getFullYear()} Miguel Tavares</p>
+      <div class="footer-columns">
+        <div class="footer-about">
+          <p class="footer-name">Aleph</p>
+          <p>A free and open-source outliner that keeps your notes as plain files.</p>
+        </div>
+        {
+          footerColumns.map(column => (
+            <nav aria-label={column.title}>
+              <p class="footer-title">{column.title}</p>
+              {column.links.map((link: any) => (link.page ? <a href={at(link.page)}>{link.text}</a> : <a href={link.href} target="_blank" rel="noopener noreferrer">{link.text}</a>))}
+            </nav>
+          ))
+        }
+      </div>
+      <p class="footer-end">© {new Date().getFullYear()} Miguel Tavares. The code is under the <a href={REPO + '/blob/main/LICENSE'} target="_blank" rel="noopener noreferrer">GPL-3.0</a>.</p>
     </footer>
     <script is:inline>
       // One button steps through the three themes: Auto follows the screen, then Light, then Dark. It shows the
@@ -125,8 +188,9 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
       picker.dataset.ready = ''
     </script>
     <script is:inline>
-      // A picture in the gallery opens large over the page (the one for the theme in use); a click, Escape or Enter closes it.
-      const shots = document.querySelectorAll('.gallery .shot')
+      // A close-up opens large over the page (the one for the theme in use); a click, Escape or Enter closes it.
+      // It grows from its place and shrinks back to it, where the browser can and the visitor hasn't asked for less motion.
+      const shots = document.querySelectorAll('.shot.crop')
       if (shots.length > 0) {
         const box = document.createElement('dialog')
         box.className = 'lightbox'
@@ -138,13 +202,29 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
         close.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>'
         box.append(big, close)
         document.body.append(box)
-        const open = shot => {
-          const shown = [...shot.querySelectorAll('img')].find(i => getComputedStyle(i).display !== 'none')
-          if (!shown) return
-          big.src = shown.src
-          big.alt = shown.alt
-          box.showModal()
+        const shownIn = shot => [...shot.querySelectorAll('img')].find(i => getComputedStyle(i).display !== 'none')
+        // One picture turns into the other: both carry the same name, one before the change and one after it.
+        const turn = (from, to, change) => {
+          if (!document.startViewTransition || !from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+          from.style.viewTransitionName = 'close-up'
+          const done = () => { from.style.viewTransitionName = to.style.viewTransitionName = '' }
+          const transition = document.startViewTransition(async () => {
+            from.style.viewTransitionName = ''
+            change()
+            to.style.viewTransitionName = 'close-up'
+            await to.decode().catch(() => {})
+          })
+          transition.ready.catch(() => {})
+          transition.finished.then(done, done)
         }
+        let opened = null
+        const open = shot => {
+          const shown = shownIn(shot)
+          if (!shown || box.open) return
+          opened = shot
+          turn(shown, big, () => { big.src = shown.src; big.alt = shown.alt; box.showModal() })
+        }
+        const shut = () => { if (box.open) turn(big, opened && shownIn(opened), () => box.close()) }
         shots.forEach(shot => {
           shot.tabIndex = 0
           shot.setAttribute('role', 'button')
@@ -152,7 +232,38 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
           shot.addEventListener('click', () => open(shot))
           shot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(shot) } })
         })
-        box.addEventListener('click', () => box.close())
+        box.addEventListener('click', shut)
+        box.addEventListener('cancel', e => { e.preventDefault(); shut() })
+      }
+    </script>
+    <script is:inline>
+      // A recording plays while it's on screen, in the theme in use, and its button pauses it. A visitor who asked their
+      // system for less motion gets the still and starts it with the button. With scripts off the still stays.
+      const clips = document.querySelectorAll('.clip')
+      if (clips.length > 0) {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+        const pause = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1" /><rect x="13.5" y="6" width="3.5" height="12" rx="1" /></svg>'
+        const play = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7Z" /></svg>'
+        clips.forEach(clip => {
+          const button = clip.querySelector('button')
+          const videos = [...clip.querySelectorAll('video')]
+          let wanted = !calm
+          let seen = false
+          const update = () => {
+            for (const video of videos) {
+              if (wanted && seen && getComputedStyle(video).display !== 'none') video.play().catch(() => {})
+              else video.pause()
+            }
+            button.innerHTML = wanted ? pause : play
+            button.setAttribute('aria-label', wanted ? 'Pause the recording' : 'Play the recording')
+          }
+          button.hidden = false
+          button.addEventListener('click', () => { wanted = !wanted; update() })
+          new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; update() }, { threshold: 0.4 }).observe(clip)
+          new MutationObserver(update).observe(document.documentElement, { attributeFilter: ['data-theme'] })
+          matchMedia('(prefers-color-scheme: dark)').addEventListener('change', update)
+          update()
+        })
       }
     </script>
     <script is:inline>

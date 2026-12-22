@@ -1,8 +1,9 @@
 ---
 layout: ../layouts/Page.astro
 title: Download
+searchTitle: "Download Aleph for Mac, Windows and Linux"
 description: "Download Aleph for Macs with Apple silicon, or build it yourself from the code. Builds for Windows and Linux exist too."
-menu: 4
+footer: 2
 ---
 
 # Download

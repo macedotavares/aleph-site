@@ -1,8 +1,9 @@
 ---
 layout: ../layouts/Page.astro
 title: Roadmap
+searchTitle: "Aleph roadmap: what is being built next"
 description: "Where Aleph is going, in five phases: from a dependable app for one person to publishing, working together and an open network."
-menu: 6
+footer: 4
 ---
 
 # Roadmap

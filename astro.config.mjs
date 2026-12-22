@@ -45,16 +45,30 @@ function links() {
           if (!to.startsWith(BASE + '/') && to !== BASE) to = BASE + to
           node.url = to + (hash === undefined ? '' : '#' + hash)
         }
-        if (node.type === 'image' && node.title === 'shot') {
+        if (node.type === 'image' && (node.title === 'shot' || node.title === 'crop')) {
           // A screenshot: ![What it shows](screenshots/graph "shot") draws public/screenshots/graph-light.png,
-          // and graph-dark.png when the theme is dark (the visitor's choice in the footer, or else their screen's).
+          // and graph-dark.png when the theme is dark (the visitor's choice in the top bar, or else their screen's).
+          // Titled "crop", it is a close-up, and a click opens it large.
           const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
           const size = theme => {
             const { width, height } = pngSize(resolve(PUBLIC, node.url.slice(BASE.length + 1) + `-${theme}.png`))
             return `width="${width}" height="${height}"`
           }
+          const kind = node.title === 'crop' ? 'shot crop' : 'shot'
           node.type = 'html'
-          node.value = `<span class="shot"><img class="for-light" src="${node.url}-light.png" alt="${alt}" ${size('light')} loading="lazy"><img class="for-dark" src="${node.url}-dark.png" alt="${alt}" ${size('dark')} loading="lazy"></span>`
+          node.value = `<span class="${kind}"><img class="for-light" src="${node.url}-light.png" alt="${alt}" ${size('light')} loading="lazy"><img class="for-dark" src="${node.url}-dark.png" alt="${alt}" ${size('dark')} loading="lazy"></span>`
+          return
+        }
+        if (node.type === 'image' && node.title === 'clip') {
+          // A silent recording: ![What it shows](clips/clone "clip") plays public/clips/clone-light.mp4, or the dark
+          // one, with clone-light.png as its still. The layout's script plays the one in use while it's on screen.
+          const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const video = theme => {
+            const { width, height } = pngSize(resolve(PUBLIC, node.url.slice(BASE.length + 1) + `-${theme}.png`))
+            return `<video class="for-${theme}" src="${node.url}-${theme}.mp4" poster="${node.url}-${theme}.png" width="${width}" height="${height}" aria-label="${alt}" muted loop playsinline preload="none"></video>`
+          }
+          node.type = 'html'
+          node.value = `<span class="shot clip">${video('light')}${video('dark')}<button type="button" class="clip-button" hidden></button></span>`
           return
         }
         if (node.type === 'link' && (node.title === 'primary' || node.title === 'secondary')) {
@@ -114,11 +128,11 @@ function accordion() {
   }
 }
 
-// The home page's points: inside <div class="points">, each illustration and the heading and text after it
+// Points, on the home page and Features: inside <div class="points">, each illustration or close-up and the heading and text after it
 // become one point, <div class="point">, with the heading and text together in <div class="point-text">, so the
 // stylesheet can set the picture beside its words. A point needs no picture: a heading alone starts one.
 function points() {
-  const isArt = node => node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image' && node.children[0].title === 'art'
+  const isArt = node => node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image' && ['art', 'crop'].includes(node.children[0].title)
   const opens = node => node.type === 'html' && /^<div class="points">$/.test(node.value.trim())
   const closes = node => node.type === 'html' && node.value.trim() === '</div>'
   const point = () => {

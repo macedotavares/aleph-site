@@ -11,3 +11,9 @@ export const GOATCOUNTER_CODE = 'aleph-website'
 // get it added for you. Move to a domain of your own and BASE becomes '' with SITE changed.
 export const SITE = 'https://macedotavares.github.io'
 export const BASE = '/aleph'
+
+// The project's home on GitHub, for the menu and the footer.
+export const REPO = 'https://github.com/macedotavares/aleph'
+
+// Where the Mac download is, for the structured data search engines and agents read.
+export const DOWNLOAD = REPO + '/releases/latest/download/Aleph.dmg'

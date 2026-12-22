@@ -1,8 +1,9 @@
 ---
 layout: ../layouts/Page.astro
 title: Open source
+searchTitle: "Aleph is open source: code, licence and contributing"
 description: "Aleph's code is on GitHub under the GPL. How to test it, suggest ideas or write code, and the open-source projects it's built on."
-menu: 7
+footer: 12
 ---
 
 # Open source

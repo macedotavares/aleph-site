@@ -9,8 +9,8 @@ import { chromium } from 'playwright'
 import { BASE } from '../site.config.mjs'
 
 const dist = resolve('dist')
-// 832 (52rem) is the narrowest width that holds the name, the menu and the theme button on one line.
-const WIDTHS = [320, 375, 390, 480, 600, 768, 832, 1024, 1440]
+// 704 (44rem) is the narrowest width that holds the name, the menu and the buttons on one line.
+const WIDTHS = [320, 375, 390, 480, 600, 704, 768, 1024, 1440]
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.gif': 'image/gif' }
 
 function pagesIn(dir, base = '') {
@@ -49,7 +49,9 @@ const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars']
 const anchors = new Map()
 const linkedFrom = new Map()
 const problems = []
-for (const page of pagesIn(dist)) {
+// The checks below don't depend on one another, so they run side by side.
+const jobs = []
+const checkPage = async page => {
   for (const scheme of ['light', 'dark']) {
     for (const width of WIDTHS) {
       const tab = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: scheme })
@@ -184,6 +186,10 @@ for (const page of pagesIn(dist)) {
     }
   }
 }
+// Three pages at a time: fast, and light enough that a busy machine still draws every frame the checks wait for.
+const waitingPages = pagesIn(dist)
+jobs.push(...[1, 2, 3].map(async () => { while (waitingPages.length > 0) await checkPage(waitingPages.shift()) }))
+jobs.push((async () => {
 // The theme button: it starts on Auto, which follows the screen; each click steps to Light, Dark and back to
 // Auto. Light and Dark override the screen's scheme and stay after a reload. Each screenshot follows the theme,
 // only the one in use is fetched, and the button shows the icon of the theme in use. Tried on the name's line
@@ -229,6 +235,8 @@ for (const page of pagesIn(dist)) {
       await context.close()
     }
 }
+})())
+jobs.push((async () => {
 // An accordion (the FAQ): every answer starts closed, a click or Enter on its question opens and closes it,
 // a link to a question opens that one alone, and the line you click is tall enough to hit.
 for (const page of pagesIn(dist)) {
@@ -261,6 +269,8 @@ for (const page of pagesIn(dist)) {
   }
   await tab.close()
 }
+})())
+jobs.push((async () => {
 // The table of contents, on a page with `contents: true`. On a wide screen (1440) its list sits in the margin, clear of the text
 // and the pictures, and stays in view as you scroll; a click on a section brings that heading to the top and marks its
 // link alone. On a narrower one (390, 1024) the list is hidden, and a row under the top bar's name and menu has a
@@ -281,7 +291,7 @@ for (const page of pagesIn(dist)) {
   contentsPages.push(page)
   const links = wide.locator('main .contents a')
   const sections = await links.count()
-  const headings = await wide.evaluate(() => [...document.querySelectorAll('main h2, main h3')].filter(h => !h.closest('.contents') && h.id !== 'footnote-label').length)
+  const headings = await wide.evaluate(() => [...document.querySelectorAll('main h2, main h3')].filter(h => !h.closest('.contents, .closing') && h.id !== 'footnote-label').length)
   if (sections !== headings) fail(`the list has ${sections} links for ${headings} headings`)
   const spot = await wide.evaluate(() => {
     const list = document.querySelector('main .contents nav').getBoundingClientRect()
@@ -445,6 +455,8 @@ for (const page of contentsPages.slice(0, 1))
       await reader.close()
       await tab.close()
     }
+})())
+jobs.push((async () => {
 // The icon and the capital letters of the name share a centre line, measured from the pixels at 4x
 // (a box proves nothing: line leading and glyph spacing sit inside it). Within 0.75 px, in both schemes.
 for (const scheme of ['light', 'dark']) {
@@ -502,6 +514,8 @@ for (const scheme of ['light', 'dark']) {
   await reader.close()
   await tab.close()
 }
+})())
+jobs.push((async () => {
 // The theme icon shares a centre line with the capitals beside it: the menu's after its last link (1024), the name's
 // on a narrow screen (390). Measured from the pixels at 4x, within the icon's own line, so a row above or below can't
 // count. Within 0.75 px, in both schemes.
@@ -548,6 +562,93 @@ for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals
     await reader.close()
     await tab.close()
   }
+})())
+jobs.push((async () => {
+// The fonts, held back for a second as a slow connection would: the page asks for both ahead of everything else, no
+// text is drawn in another font meanwhile, and nothing on the page's first screen moves when they arrive.
+for (const width of [390, 1200]) {
+  const tab = await browser.newPage({ viewport: { width, height: 800 } })
+  let release
+  const held = new Promise(done => { release = done })
+  await tab.route('**/*.woff2', async route => { await held; await route.continue().catch(() => {}) })
+  await tab.goto(origin + BASE + '/', { waitUntil: 'commit' })
+  await tab.waitForSelector('.hero .button.primary')
+  await tab.waitForTimeout(700)
+  const look = () => tab.evaluate(() => ({
+    preloads: document.querySelectorAll('link[rel="preload"][as="font"]').length,
+    displays: [...document.fonts].filter(f => !/stand-in/.test(f.family)).map(f => f.display),
+    loaded: [...document.fonts].filter(f => !/stand-in/.test(f.family) && f.status === 'loaded').length,
+    standIns: [...document.fonts].filter(f => /stand-in/.test(f.family)).every(f => f.status === 'loaded'),
+    headline: Math.round(document.querySelector('.hero h1').getBoundingClientRect().height),
+    button: Math.round(document.querySelector('.hero .button.primary').getBoundingClientRect().top),
+  }))
+  const before = await look()
+  release()
+  await tab.waitForFunction(() => document.fonts.check("600 96px 'Source Serif 4 Variable'") && document.fonts.check("17px 'Geist Variable'"))
+  await tab.waitForTimeout(200)
+  const after = await look()
+  const fail = what => problems.push(`the fonts at ${width}px: ${what}`)
+  if (before.loaded > 0) fail('they arrived while held back, so this check proves nothing')
+  if (before.preloads < 2) fail('the page does not ask for its two typefaces ahead of the rest')
+  if (before.displays.length === 0 || before.displays.some(d => d !== 'block')) fail('text can show in another font first (font-display is not block)')
+  // The stand-ins are Georgia and Arial, which GitHub's machines may not have: then there's nothing to hold the place.
+  if (before.standIns && (before.headline !== after.headline || Math.abs(before.button - after.button) > 1)) fail(`the first screen moves when they arrive (the button from ${before.button}px to ${after.button}px)`)
+  if (!before.standIns) console.log(`The fonts at ${width}px: no Georgia or Arial here, so whether the page moves was not checked.`)
+  await tab.close()
+}
+})())
+jobs.push((async () => {
+// A close-up opens large with a click or Enter, and closes with a click or Escape, with motion and without it.
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  const page = pagesIn(dist).find(p => /features/.test(p))
+  const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion })
+  const tab = await context.newPage()
+  await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+  const first = tab.locator('.shot.crop').first()
+  const becomes = (open, what) => tab.waitForFunction(open => document.querySelector('.lightbox').open === open && document.getAnimations().length === 0, open, { timeout: 3000 }).catch(() => problems.push(`${page}, close-ups (${reducedMotion}): ${what}`))
+  await first.click()
+  await becomes(true, 'a click does not open the picture')
+  const fits = await tab.evaluate(() => { const r = document.querySelector('.lightbox img').getBoundingClientRect(); return r.width > 300 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })
+  if (!fits) problems.push(`${page}, close-ups (${reducedMotion}): the large picture does not fit the screen`)
+  await tab.keyboard.press('Escape')
+  await becomes(false, 'Escape does not close the picture')
+  await first.focus()
+  await tab.keyboard.press('Enter')
+  await becomes(true, 'Enter does not open the picture')
+  await tab.mouse.click(600, 400)
+  await becomes(false, 'a click does not close the picture')
+  await context.close()
+}
+})())
+await Promise.all(jobs)
+// What search engines and agents read: each page has its own title and description, its address, a picture for shared
+// links, structured data that parses, and a copy in Markdown; the sitemap and llms.txt name every page.
+{
+  const file = path => (existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : '')
+  const titles = new Map()
+  const sitemap = file('sitemap.xml'), guide = file('llms.txt')
+  if (file('robots.txt') === '' || file('llms-full.txt') === '') problems.push('robots.txt or llms-full.txt is missing')
+  for (const page of pagesIn(dist)) {
+    const html = file(join(page, 'index.html'))
+    const fail = what => problems.push(`${page}, for search engines and agents: ${what}`)
+    const title = html.match(/<title>([^<]+)</)?.[1] ?? ''
+    if (!title.includes('Aleph')) fail(`its title "${title}" does not name Aleph`)
+    if (title.length > 65) fail(`its title is ${title.length} characters, and search engines cut it after about 65`)
+    if (titles.has(title)) fail(`it has the same title as ${titles.get(title)}`)
+    titles.set(title, page)
+    if (!/<meta name="description" content="[^"]{50,}/.test(html)) fail('it has no description of 50 characters or more')
+    const address = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? ''
+    if (!sitemap.includes(`<loc>${address}</loc>`)) fail(`the sitemap does not hold its address (${address})`)
+    const picture = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? ''
+    if (!existsSync(join(dist, picture.split('/').at(-1)))) fail('the picture for shared links is missing')
+    try { if (!JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)</)?.[1])['@type']) fail('its structured data has no type') } catch { fail('its structured data is missing or does not parse') }
+    const name = page === '/' ? 'index' : page.slice(1)
+    const text = file(name + '.md')
+    if (!text.startsWith('# ')) fail('its copy in Markdown is missing or does not start with its heading')
+    if (/<(div|span|p|small|br)\b/.test(text)) fail('its copy in Markdown holds HTML tags')
+    if (page !== '/' && !guide.includes(`/${name}.md)`)) fail('llms.txt does not name it')
+  }
+}
 // Every page is reached from at least one other page (the menu, the footer or a link in the text).
 for (const page of pagesIn(dist)) {
   if (page === '/') continue

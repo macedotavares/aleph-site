@@ -8,6 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro build && node scripts/check-layout.mjs",
+    "crops": "node scripts/crop-shots.mjs",
+    "social": "node scripts/social-image.mjs",
     "illustrations": "node scripts/illustrations.mjs",
     "publish-site": "node scripts/publish.mjs"
   },
