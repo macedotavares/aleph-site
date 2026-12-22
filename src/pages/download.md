@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Download
+description: "Download Aleph for Macs with Apple silicon, or build it yourself from the code. Builds for Windows and Linux exist too."
 menu: 4
 ---
 
@@ -10,17 +11,15 @@ menu: 4
 
 [Download for Mac](https://github.com/macedotavares/aleph/releases/latest/download/Aleph.dmg "primary") [All releases](https://github.com/macedotavares/aleph/releases "secondary")
 
-For Macs with Apple silicon (M1 or later). The download is about 300 MB.
+Aleph runs on Macs with Apple silicon (M1 or later), and Intel Macs aren't supported. The download is about 300 MB.
 
 1. Open the disk image you downloaded.
 2. Drag Aleph into your Applications folder.
-3. Open Aleph. It's signed and notarized by Apple, so macOS opens it without extra steps.
-
-Intel Macs aren't supported.
+3. Open Aleph. It's signed and has been checked by Apple (notarized), so macOS opens it without a warning.
 
 ## Windows and Linux
 
-Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They're unsigned and haven't been tested yet, so expect rough edges.
+Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They're unsigned, and nobody has tested them yet, so some things may not work.
 
 - **Windows:** download `Aleph-Setup.exe`. Windows shows a SmartScreen warning at the first install. Choose More info, then Run anyway.
 - **Linux:** download the AppImage or the `.deb` package.
@@ -29,11 +28,11 @@ If you try one and something breaks, [please tell me](https://github.com/macedot
 
 ## iPhone
 
-There's no download for the iPhone companion yet. For now it is built onto a phone with Xcode, from the [repository](https://github.com/macedotavares/aleph).
+There's no download for the iPhone companion yet. For now, the only way to get it is to build it onto your phone with Xcode, from the [repository](https://github.com/macedotavares/aleph).
 
 ## Updates
 
-On the Mac, Aleph checks for new versions in the background, downloads them, and installs them the next time you restart. You can turn automatic updates off and choose when to download. See [what changed in each release](./changelog).
+On the Mac, Aleph checks for new versions in the background, downloads them, and installs each one the next time you quit and reopen Aleph. You can turn automatic updates off and choose when to download. See [what changed in each release](./changelog).
 
 ## Your notes are safe if you uninstall
 
@@ -51,4 +50,4 @@ cd packages/desktop
 pnpm package
 ```
 
-The app lands in `packages/desktop/release/mac-arm64/Aleph.app`. A build you make yourself is unsigned, so macOS asks before it opens: Control-click the app, choose Open, then Open again. If macOS still refuses, open System Settings, go to Privacy & Security, and choose Open Anyway beside Aleph.
+The app lands in `packages/desktop/release/mac-arm64/Aleph.app`. macOS opens it without a warning, because it only checks apps that arrive from the internet. If you copy the app to another Mac, macOS will block it there the first time. To open it, go to System Settings › Privacy & Security and choose Open Anyway beside Aleph.

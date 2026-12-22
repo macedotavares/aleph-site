@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: FAQ
+description: "Answers about Aleph: what it costs, whether it works offline, where your notes live, which systems it runs on, and where its name comes from."
 menu: 8
 ---
 
@@ -23,12 +24,12 @@ Your notes are stored locally as .org files. Any text editor can read them, but 
 Obsidian-compatible markdown, JSON and OPML exporting is also planned for the future.
 
 ## Which platforms does it run on?
-I can only vouch for macOS; it’s the one I’ve been running for months. Linux and Windows are built by GitHub and untested.
+I can only vouch for macOS; it’s the one I’ve been running for months. Builds for Linux and Windows are made by GitHub, and nobody has tested them yet.
 
 ## How is it different from other note apps?
 Aleph’s biggest strength is combining the best parts of several other apps, without their downsides.
 
-It’s a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s [some more  magic](./features.md) sprinkled on top, like map and graph views, Trails, Excel-style formulas, etc.
+It’s a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s [some more magic](./features.md) sprinkled on top, like map and graph views, Trails, Excel-style formulas, etc.
 
 Also, it’s [free](#is-it-free).
 

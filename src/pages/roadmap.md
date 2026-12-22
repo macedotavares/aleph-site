@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Roadmap
+description: "Where Aleph is going, in five phases: from a dependable app for one person to publishing, working together and an open network."
 menu: 6
 ---
 
@@ -10,29 +11,29 @@ _See what already shipped in the [changelog](./changelog)._
 
 ## The aim
 
-An open, free tool for thought, built so that knowledge written in one workspace can be addressed, linked and shared across many. I want Aleph to start as the best tool one person can use on their own, and then grow outward from there in five phases.
+Aleph is meant to become an open, free tool for thought, where a note written in one workspace can be linked to and shared from any other. I want Aleph to start as the best tool one person can use on their own, and then grow outward from there in five phases.
 
 ## Now
 
-**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. I want to be absolutely sure that nothing you write can be lost or misplaced, that the gestures you use every day always work, and that it stays fast with 100,000+ blocks. I’ll only move on when two weeks of daily use turn up nothing new.
+**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. I want to be absolutely sure that nothing you write can be lost or misplaced, that the gestures you use every day always work, and that it stays fast with 100,000+ nodes. I’ll only move on when two weeks of daily use turn up nothing new.
 
-- **Dependable.** Fixing the bugs and rough edges that daily use turns up, starting with anything that could lose or unintentionally move notes.
-- **Formulas that read further.** Text functions are being added to formulas now: length, case, joining, finding and replacing, and patterns. After them come formulas that read whole lists and the nodes around a row, and date functions.
-- **Aleph is a signed and notarized** download for the Mac, with updates and a guided first run for people who start from an empty workspace. Find it on the [download page](./download).
-- **Windows and Linux.** Installers exist but are unsigned. They [need testing](./open-source.md) before anyone should rely on them.
+- **Dependable.** I'm fixing the bugs and rough edges that daily use turns up, starting with anything that could lose a note or move it by accident.
+- **Formulas that read further.** Since 0.1.77 I've taught formulas to give a list as their result, to read the nodes that link to a node and the nodes above and beside it, and to split and search text. These come with the next release. I'm now working on text built by a tag's formula: you type the start of a node's text, such as "Kickoff", and the formula adds the rest from the node's properties. Date functions come after that.
+- **The first public release.** Version 1.0 will add a guided first run for people who start from an empty workspace. The signed Mac download and automatic updates already arrived in [0.1.77](./changelog).
+- **Windows and Linux.** Builds for both exist, and nobody has tested them yet. They're unsigned, and they [need people to test them](./open-source#how-to-contribute) before anyone relies on them.
 
 ## Next
 
-**Phase 2: Launching the iPhone companion.** The phone app reads your whole graph, searches it and captures into today's page. It will soon be able to edit, and every change will sync between devices.
+**Phase 2: Launching the iPhone companion.** The phone app reads your whole workspace, searches it and captures into today's page. It will soon be able to edit, and every change will sync between devices.
 
-**Phase 3: publishing.** Choose a block and publish it under your name. Everything is cryptographically signed, so people can tell it’s yours. It gets a public address and other Aleph users can embed it. It comes after the first public release.
+**Phase 3: publishing.** Choose a node and publish it under your name. Everything is cryptographically signed, so people can tell it’s yours. It gets a public address and other Aleph users can embed it. It comes after the first public release.
 
 ## Later
 
-**Phase 4: working together.** Share a node with someone and edit it live. The same node appears in both of your outlines, changes arrive in a fraction of a second, and you see each person's cursor.
+**Phase 4: working together.** You'll be able to share a node with another person and edit it with them at the same time. The node appears in both of your outlines, and each of you sees where the other is typing.
 
-**Phase 5: the Aleph Federation Network.** Every workspace becomes a node in an open network of addressable blocks. You can link to, browse and search blocks that live in other people's workspaces. No central company runs the network.
+**Phase 5: the Aleph Federation Network.** Workspaces will join an open network in which every node has its own address. You'll be able to link to nodes in other people's workspaces, and browse and search them. No single company runs the network.
 
 ## Follow along
 
-Aleph is open source. Watch the [repository](https://github.com/macedotavares/aleph) for what's being worked on, and open an issue to say what you'd like to see.
+Aleph is open source. Watch the [repository](https://github.com/macedotavares/aleph) on GitHub to see what I'm working on, and open an issue to tell me what you'd like to see.

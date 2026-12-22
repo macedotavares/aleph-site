@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Open source
+description: "Aleph's code is on GitHub under the GPL. How to test it, suggest ideas or write code, and the open-source projects it's built on."
 menu: 7
 ---
 
@@ -8,15 +9,17 @@ menu: 7
 
 - [GitHub repository](https://github.com/macedotavares/aleph)
 - [Report a bug or suggest an idea](https://github.com/macedotavares/aleph/issues)
-- Licence: GPL-3.0-or-later, and AGPL-3.0-or-later for the instance server.
+- Licence: GPL-3.0-or-later for the app. The server for publishing (phase 3) is under AGPL-3.0-or-later.
 
 ## How to contribute
 
-I'm looking for testers, ideas and code, and all three are welcome.
+I'm looking for people to test Aleph, suggest ideas and write code.
 
-**Test it.** Install Aleph from the [download page](./download), use it on real notes, and tell me what breaks or confuses you. [Open an issue](https://github.com/macedotavares/aleph/issues) and say what you did, what you expected and what happened, with your system and Aleph's version. **Share an idea** the same way.
+**Test it.** Install Aleph from the [download page](./download) and use it on your real notes for a while. When something breaks or confuses you, [open an issue](https://github.com/macedotavares/aleph/issues) on GitHub. Say what you did, what you expected to happen and what happened, and include your system and Aleph's version.
 
-**Write code.** Fork the [repository](https://github.com/macedotavares/aleph), make your change on a branch and open a pull request. For anything large, open an issue first, so you and I agree on its shape before you write it. The [contributing guide](https://github.com/macedotavares/aleph/blob/main/CONTRIBUTING.md) covers building the app, running the tests and what a pull request should hold. Changes written with an AI assistant are welcome too.
+**Suggest an idea.** Open an issue in the same place and describe what you'd like Aleph to do.
+
+**Write code.** Fork the [repository](https://github.com/macedotavares/aleph), make your change on a branch and open a pull request. For anything large, open an issue first, so you and I can agree on how it should work before you write it. The [contributing guide](https://github.com/macedotavares/aleph/blob/main/CONTRIBUTING.md) covers building the app, running the tests and what a pull request should hold. Changes written with an AI assistant are welcome too.
 
 You can also write to me at <span class="mail" data-user="miguel" data-host="tavar.es">miguel at tavar dot es</span>.
 
@@ -34,14 +37,14 @@ Aleph stands on a lot of free and open-source work, and I'm grateful to the peop
 
 ### Sync and data
 
-- [Loro](https://github.com/loro-dev/loro) is the CRDT that merges edits made on different computers.
-- [fractional-indexing](https://github.com/rocicorp/fractional-indexing) keeps rows in order.
-- [tRPC](https://github.com/trpc/trpc) and [Express](https://github.com/expressjs/express) run the server for the published graph.
+- [Loro](https://github.com/loro-dev/loro) merges the edits made on different computers.
+- [fractional-indexing](https://github.com/rocicorp/fractional-indexing) keeps nodes in order.
+- [tRPC](https://github.com/trpc/trpc) and [Express](https://github.com/expressjs/express) will run the server for publishing, in phase 3.
 - [electron-updater](https://github.com/electron-userland/electron-builder) delivers updates.
 
 ### Search by meaning
 
-- [ONNX Runtime](https://github.com/microsoft/onnxruntime) runs the embedding models on your computer.
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) runs the models behind search by meaning, on your computer.
 - [tokenizers.js](https://github.com/huggingface/tokenizers.js) by Hugging Face splits text for those models.
 - The models themselves: [multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small) by Microsoft (ONNX conversion by Xenova), [bekko-embedding](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) by hotchpotch, and IBM's Granite embedding models ([97m](https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX) and [311m](https://huggingface.co/onnx-community/granite-embedding-311m-multilingual-r2-ONNX)).
 
@@ -64,9 +67,9 @@ Map data © [OpenStreetMap](https://www.openstreetmap.org) contributors. Thank y
 
 - [TanStack Virtual](https://github.com/TanStack/virtual) keeps very long outlines smooth.
 - [Floating UI](https://github.com/floating-ui/floating-ui) places menus and popovers.
-- [Motion](https://github.com/motiondivision/motion) animates.
+- [Motion](https://github.com/motiondivision/motion) animates the interface.
 - [Frimousse](https://github.com/liveblocks/frimousse) is the emoji picker, with data from [Emojibase](https://github.com/milesj/emojibase).
-- [highlight.js](https://github.com/highlightjs/highlight.js) colours code blocks.
+- [highlight.js](https://github.com/highlightjs/highlight.js) colours code snippets.
 - [Mozilla Readability](https://github.com/mozilla/readability) cleans up the web pages you clip.
 - [PDF.js](https://github.com/mozilla/pdf.js) shows PDFs.
 - [chrono](https://github.com/wanasit/chrono) understands dates you type in plain words.

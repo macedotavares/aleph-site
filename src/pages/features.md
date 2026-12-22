@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: Features
+description: "What Aleph does, from the outline and its tags and properties to search, the graph, the map, formulas and the Emacs package."
 menu: 2
 contents: true
 ---
@@ -8,9 +9,9 @@ contents: true
 # Features
 
 ## Outliner
-Everything you write in Aleph is a block, and a block can be many things: a page, a tag, a field, a saved search, a link, a task, a formula, a quote, a code snippet, a trail between two nodes, or an attachment such as an image, a PDF, audio or video. Blocks nest inside other blocks without limit, and any of them can be opened as a page of its own.
+Everything you write in Aleph is a node, whether it's one line or a whole book, and nodes nest inside each other as deep as you need. Any node can open as a page of its own, so a line on today's page can grow into a whole project without being moved. The sections below cover the jobs a node can do, such as tagging other nodes, holding a formula or running a search.
 
-![The Notebook as an outline: nested rows, each of them a page of its own](screenshots/feature-outlines "shot")
+![The Notebook as an outline: nested nodes, each of them a page of its own](screenshots/feature-outlines "shot")
 
 ## Tags and properties
 Each tag you create can bring its own properties and any content template to the nodes that you tag with it.
@@ -20,7 +21,7 @@ Each tag you create can bring its own properties and any content template to the
 ## Search
 Search nodes with live results from across your workspace; fuzzy global search; search by meaning.
 
-![A saved search with its live results](screenshots/feature-search-saved "shot")
+![A search node with its live results](screenshots/feature-search-saved "shot")
 
 ## Graph
 A visual representation of how your notes connect.
@@ -40,7 +41,7 @@ Pick a starting node and a destination; Aleph shows you all the possible paths t
 ## Formulas
 Excel-style syntax that can be used anywhere on your workspace and computes values worked out from your notes.
 
-![A trip budget that adds up its rows](screenshots/feature-formulas "shot")
+![A trip budget whose formulas add up the nodes under it](screenshots/feature-formulas "shot")
 
 ## PDF clippings
 Read and highlight PDFs inside Aleph. Your annotations are kept in the document, and turned into special clipping notes.
@@ -50,20 +51,20 @@ Read and highlight PDFs inside Aleph. Your annotations are kept in the document,
 ## History
 Aleph keeps every past version of your notes, and they can be restored individually.
 
-![An earlier version of a row, with a button to restore it](screenshots/feature-history "shot")
+![An earlier version of a node, with a button to restore it](screenshots/feature-history "shot")
 
 ## Customisation
-Dark and light themes, full control over accent color and chrome tint, page covers and emoji 
+Dark and light themes, full control over accent colour and chrome tint, page covers and emoji.
 
 ![A page with a cover, an emoji icon and a warm accent colour](screenshots/feature-customisation "shot")
 
 ## Pinned, recents, tabs and side pane
-Making it easier to find your notes and keep them at hand
+Making it easier to find your notes and keep them at hand.
 
-![Pinned rows, recents, three tabs and a side pane open at once](screenshots/feature-pinned-recents-tabs-sidepane "shot")
+![Pinned nodes, recents, three tabs and a side pane open at once](screenshots/feature-pinned-recents-tabs-sidepane "shot")
 
 ## Emacs
-Your notes are Org files, the format behind Emacs's org-mode, so you can read them without Aleph. I also made [a free Emacs package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that gives you the sidebar, the days, the Library, your saved searches and the links between notes. It opens your files read-only, and it works even if Aleph isn't installed.
+Your notes are Org files, so Emacs opens them without any help from Aleph. For people who use Emacs, I also made [a free package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that lays the workspace out the way Aleph does, with the sidebar, the calendar's days and your search nodes, and lets you follow links from note to note. It only reads the files and never changes them, and it doesn't need Aleph to be installed.
 
 ## Phone
 The iPhone companion for quick captures and edits. (Coming *very* soon)
@@ -71,39 +72,40 @@ The iPhone companion for quick captures and edits. (Coming *very* soon)
 ## Other features
 
 **Writing and structure**
-- **Clones.** One block can live under many parents, and an edit from any of them shows in all.
-- **Inverse relations.** When a property field points to a node, a named relation is listed under it.
-- **Bi-directional linking.** Every block shows where it is mentioned or cloned.
-- **Alternative view.** Read a page's rows as continuous text, or lay a list's children out as tabs or cards.
+- **Clones.** The same node can sit under several parents, and editing it under any of them changes it everywhere.
+- **Inverse relations.** When a property points to another node, that node can list everything that points to it, under a name you choose. A book whose Author property points to a person, for example, appears on that person's page under Books.
+- **Bi-directional linking.** Every node shows where it's mentioned or cloned.
+- **Alternative views.** A page can show its nodes as continuous text, and a list can lay its children out as tabs or cards.
 - **Sort, filter and group** any outline or search.
-- **Unlinked mentions and Related blocks.** Each page ends with candidate blocks that nothing links yet.
-- **Sticky breadcrumbs, and Collapse all but this branch** for long outlines.
-- **Code blocks** with syntax highlighting and a copy button.
-- **Future-proof web links.** Keep a durable record of any webpage (image + self-contained html + Wayback Machine).
+- **Unlinked mentions and related nodes.** At the bottom of each page, Aleph lists the nodes that mention its name without a link, and the nodes closest to it in meaning that nothing links to yet.
+- **Long outlines.** The path to the node you're in stays at the top as you scroll, and one command folds every branch except the one you're working in.
+- **Code snippets** with syntax highlighting and a copy button.
+- **Kept web pages.** Keep a copy of any web page in your workspace: a picture of it, the page itself in one file that opens offline, and a link to its copy on the Wayback Machine.
 
-**Tags, fields and tasks**
-- **Tasks.** Turn any row into a to-do, see progress on the parent, and set tasks to repeat.
-- **Tag inheritance.** A tag can extend another and inherit its fields and template.
-- **Field details.** Required fields, defaults, fields that fill from the row above, and fields set by a formula or by the moment a task is done.
-- **Calendar tags.** Pick a tag for every year, month and day, and each one carries its own template.
-- **Natural-language dates**, linked to the day's page.
+**Tags, properties and tasks**
+- **Tasks.** Any node can become a task with a checkbox, and its parent shows how many of its tasks are done. Tasks can also repeat.
+- **Tag inheritance.** A tag can extend another tag and inherit its properties and template.
+- **Property options.** A property can be required, start with a default, copy its value from the parent, or be worked out by a formula. A date property can also record when a task was ticked.
+- **Calendar tags.** Choose one tag for the calendar's years, one for its months and one for its days. Each new year, month or day then starts from its tag's template.
+- **Dates in plain words.** Aleph understands dates such as "next Friday" and links each one to that day's page.
 
 **Finding things**
-- **Command palette and slash commands.** Every action by name from one box.
-- **Search by place.** Notes record where they were made, and "made at Bristol" finds what was made in Bath too.
+- **Command palette and slash commands.** Find any action by its name in one box, or type / in a node to pick one.
+- **Search by location.** When you turn on Locations in Settings, each new note records where you wrote it. A search for notes made in England then also finds the ones made in Bristol, because Aleph knows that Bristol is part of England.
 - **Time travel.** See a page as it was on a past date.
-- **Trash** with restore, and an aleph:// link that opens a block from any other app.
+- **Trash.** Deleted nodes wait in the Trash, and you can restore them from there.
 
 **Files and attachments**
-- **Attachments.** Drop in images, audio, video and PDFs. Assets are saved locally inside the workspace folder.
-- **Plain Org files.** Your notes live in a folder you own, readable in Emacs or any text editor. Aleph reads your edits back.
+- **Attachments.** Drop in images, audio, video and PDFs. They're saved in your workspace folder, beside your notes.
+- **Plain Org files.** Your notes live in a folder you own, and Emacs or any text editor can open them. When you change a file outside Aleph, Aleph picks up the change.
 - **Sync between computers** through any synced folder: iCloud, Dropbox, OneDrive or Syncthing.
 - **Print and export** a page as PDF, Markdown or Word.
 
 **Around the app**
-- **Quick capture.** A global shortcut adds a row to today's page from any app.
+- **Quick capture.** A global shortcut adds a note to today's page from any app.
 - **Custom shortcuts.** Rebind any key.
 - **Text settings.** Adjust text size and page width.
-- **Private by design.** No accounts and no servers.
-- **Connect an AI app via MCP.** A switch in Settings lets AI assistants read and write your workspace. Every change they make can be undone.
-- **Automatic updates.** The Mac app installs new versions when you restart.
+- **Private.** Aleph has no accounts, and I run no server that sees your notes. It goes online to check for updates, and otherwise only when you ask it to, for example to show a link's preview, keep a copy of a web page or show the map in detail.
+- **Links from other apps.** Every node has an aleph:// address, and opening it from any app takes you to that node in Aleph.
+- **Connect an AI assistant.** A switch in Settings lets AI assistants read and write your workspace through MCP, and every change they make can be undone.
+- **Automatic updates.** The Mac app downloads new versions by itself and installs each one the next time you quit and reopen Aleph.
