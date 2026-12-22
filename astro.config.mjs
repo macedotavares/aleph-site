@@ -114,10 +114,52 @@ function accordion() {
   }
 }
 
+// The home page's points: inside <div class="points">, each illustration and the heading and text after it
+// become one point, <div class="point">, with the heading and text together in <div class="point-text">, so the
+// stylesheet can set the picture beside its words. A point needs no picture: a heading alone starts one.
+function points() {
+  const isArt = node => node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image' && node.children[0].title === 'art'
+  const opens = node => node.type === 'html' && /^<div class="points">$/.test(node.value.trim())
+  const closes = node => node.type === 'html' && node.value.trim() === '</div>'
+  const point = () => {
+    const text = { type: 'pointText', data: { hName: 'div', hProperties: { className: ['point-text'] } }, children: [] }
+    return { node: { type: 'point', data: { hName: 'div', hProperties: { className: ['point'] } }, children: [text] }, text }
+  }
+  return tree => {
+    const out = []
+    let inside = false
+    let open = null // the point being filled
+    for (const node of tree.children) {
+      if (!inside) {
+        out.push(node)
+        inside = opens(node)
+        continue
+      }
+      if (closes(node)) {
+        out.push(node)
+        inside = false
+        open = null
+      } else if (isArt(node)) {
+        open = point()
+        open.node.children.unshift(node)
+        out.push(open.node)
+      } else if (node.type === 'heading') {
+        if (open === null || open.text.children.some(n => n.type === 'heading')) {
+          open = point()
+          out.push(open.node)
+        }
+        open.text.children.push(node)
+      } else if (open) open.text.children.push(node)
+      else out.push(node)
+    }
+    tree.children = out
+  }
+}
+
 // Static HTML into dist/.
 export default defineConfig({
   output: 'static',
   site: SITE,
   base: BASE,
-  markdown: { remarkPlugins: [links, accordion] },
+  markdown: { remarkPlugins: [points, links, accordion] },
 })

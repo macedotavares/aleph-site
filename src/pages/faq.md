@@ -33,3 +33,6 @@ In short: Tana, which in my opinion is one of the best out there, is cloud-based
 In addition to this, I also added some features I missed, like map and graph views, Trails, Excel-style formulas, etc.
 
 See the full list in the [Features](./features.md) page.
+
+## Where does the name come from?
+_El Aleph_ is a 1945 short story by Jorge Luis Borges. In it, a man is shown a small sphere that contains the whole universe, including itself and the man looking at it. The story has one of the most beautiful passages that I know (which happens to be a list).

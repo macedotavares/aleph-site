@@ -61,6 +61,9 @@ Making it easier to find your notes and keep them at hand
 
 ![Pinned rows, recents, three tabs and a side pane open at once](screenshots/feature-pinned-recents-tabs-sidepane "shot")
 
+## Emacs
+Your notes are Org files, the format behind Emacs's org-mode, so you can read them without Aleph. I also made [a free Emacs package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that gives you the sidebar, the days, the Library, your saved searches and the links between notes. It opens your files read-only, and it works even if Aleph isn't installed.
+
 ## Phone
 The iPhone companion for quick captures and edits. (Coming *very* soon)
 
