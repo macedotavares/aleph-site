@@ -10,18 +10,15 @@ _See what already shipped in the [changelog](./changelog)._
 
 ## The aim
 
-An open, free tool for thought, built so that knowledge written in one workspace can be addressed, linked and shared across many. Aleph starts as the best tool one person can use on their own, and grows outward from there in five phases.
-
-Aleph is single-player first on purpose. Features that need a server wait until the app is dependable, so each phase stands on the one before it.
+An open, free tool for thought, built so that knowledge written in one workspace can be addressed, linked and shared across many. I want Aleph to start as the best tool one person can use on their own, and then grow outward from there in five phases.
 
 ## Now
 
-**Aleph for one person on one computer** is a signed and notarized download for the Mac, with updates and a guided first run for people who start from an empty workspace. Find it on the [download page](./download).
+**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. I want to be absolutely sure that nothing you write can be lost or misplaced, that the gestures you use every day always work, and that it stays fast with 100,000+ blocks. I’ll only move on when two weeks of daily use turn up nothing new.
 
-**Phase 1: Aleph for one person, on one computer.** Every feature planned for this phase is built. What remains is making the app dependable for daily use. It's ready to move on when nothing you write can be lost or misplaced, the gestures you use every day always work, it stays fast with 100,000+ blocks, and two weeks of daily use turn up nothing new.
-
-- **Dependable.** Fixing the bugs and rough edges that daily use turns up, led by anything that could lose or move notes.
+- **Dependable.** Fixing the bugs and rough edges that daily use turns up, starting with anything that could lose or unintentionally move notes.
 - **Formulas that read further.** Text functions are being added to formulas now: length, case, joining, finding and replacing, and patterns. After them come formulas that read whole lists and the nodes around a row, and date functions.
+- **Aleph is a signed and notarized** download for the Mac, with updates and a guided first run for people who start from an empty workspace. Find it on the [download page](./download).
 - **Windows and Linux.** Installers exist but are unsigned. They [need testing](./open-source.md) before anyone should rely on them.
 
 ## Next

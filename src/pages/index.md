@@ -21,9 +21,7 @@ Aleph is a free and open-source outliner that keeps your notes as plain files in
 
 </div>
 
-Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s some more  magic sprinkled on top. What magic, you ask? Check out the full list of [features](./features).
-
-## 4 things to know
+## Four things to know
 
 <div class="points">
 

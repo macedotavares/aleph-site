@@ -22,7 +22,7 @@ You can also write to me at <span class="mail" data-user="miguel" data-host="tav
 
 ## Built on open source
 
-Aleph stands on a lot of free and open-source work, and I'm grateful to the people who made it. This is everything the app uses, with a link to each project.
+Aleph stands on a lot of free and open-source work, and I'm grateful to the people who made it.
 
 ### Foundations
 
@@ -53,7 +53,7 @@ Aleph stands on a lot of free and open-source work, and I'm grateful to the peop
 
 ### The map's data
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org) contributors. I'm grateful to the volunteers who map the world.
+Map data © [OpenStreetMap](https://www.openstreetmap.org) contributors. Thank you to the volunteers who map the world.
 
 - [OpenFreeMap](https://openfreemap.org) serves the map tiles and styles, free and with no key.
 - [OpenMapTiles](https://openmaptiles.org) is the schema those tiles follow.
