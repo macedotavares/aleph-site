@@ -6,17 +6,17 @@
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260903
 :END:
-** Arrived in [[id:01a2907f-0855-76a2-a6c6-a8f321e94511][Bolzano]] at nine. Coffee, then the bus up the valley.
+** Arrived in [[id:01a29b43-a54d-724e-9b61-988ce012a420][Bolzano]] at nine. Coffee, then the bus up the valley.
 :PROPERTIES:
-:ID: 01a2907f-0859-7b2c-8de5-46fccbe47863
-:CREATED: [2026-09-03 Thu 08:21]
-:MADE_AT: [[id:01a2907f-0855-76a2-a6c6-a8f321e94511]]
+:ID: 01a29b43-a552-7d02-a1b7-1b4cf29243c1
+:CREATED: [2026-09-03 Thu 08:22]
+:MADE_AT: [[id:01a29b43-a54d-724e-9b61-988ce012a420]]
 :END:
 ** First view of the ridge from the bus. I stopped drawing and just looked.
 :PROPERTIES:
-:ID: 01a2907f-085a-72d6-b560-5d77fa30ed50
-:CREATED: [2026-09-03 Thu 08:28]
-:MADE_AT: [[id:01a2907f-0855-76a2-a6c6-a8f321e94511]]
+:ID: 01a29b43-a552-710c-8a24-76d5dc77bdf2
+:CREATED: [2026-09-03 Thu 08:25]
+:MADE_AT: [[id:01a29b43-a54d-724e-9b61-988ce012a420]]
 :END:
 * 2026-09-04 Friday
 :PROPERTIES:
@@ -24,21 +24,21 @@
 :END:
 ** Day one on the trail. Eleven kilometres, one wrong turn.
 :PROPERTIES:
-:ID: 01a2907f-0840-71de-b702-7107778ad472
-:CREATED: [2026-09-04 Fri 08:18]
-:MADE_AT: [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1]]
+:ID: 01a29b43-a537-720c-ae0a-bca310cf6c76
+:CREATED: [2026-09-04 Fri 08:19]
+:MADE_AT: [[id:01a29b43-a54a-7a45-9bd3-e94a63445f77]]
 :END:
 ** Lunch at a hut with a view of three ridges
 :PROPERTIES:
-:ID: 01a2907f-0840-7291-8542-0190ae0d2f03
-:CREATED: [2026-09-04 Fri 08:21]
-:MADE_AT: [[id:01a2907f-0855-70fe-8f78-1282c377a39b]]
+:ID: 01a29b43-a537-7b31-8cbb-e9bbbd0c17b2
+:CREATED: [2026-09-04 Fri 08:23]
+:MADE_AT: [[id:01a29b43-a54c-701c-8b21-207adcb87d30]]
 :END:
 ** Blisters: a small lesson in socks
 :PROPERTIES:
-:ID: 01a2907f-0840-77eb-8dbe-2dce551c5b3d
-:CREATED: [2026-09-04 Fri 08:24]
-:MADE_AT: [[id:01a2907f-0854-7c92-9cdc-23fc293db5b6]]
+:ID: 01a29b43-a537-7697-a16f-b11b5c81547f
+:CREATED: [2026-09-04 Fri 08:27]
+:MADE_AT: [[id:01a29b43-a54b-7077-bb61-5c43ef4031cc]]
 :END:
 * 2026-09-06 Sunday
 :PROPERTIES:
@@ -46,16 +46,16 @@
 :END:
 ** Rest day. Read, drew the ridge line, slept in the afternoon.
 :PROPERTIES:
-:ID: 01a2907f-0841-7e24-9530-425ca0f1fb79
-:CREATED: [2026-09-06 Sun 08:18]
-:MADE_AT: [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1]]
+:ID: 01a29b43-a537-7332-94d7-d2a11be857a9
+:CREATED: [2026-09-06 Sun 08:19]
+:MADE_AT: [[id:01a29b43-a54a-7a45-9bd3-e94a63445f77]]
 :END:
 * 2026-09-09 Wednesday
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260909
 :END:
-** Back at the desk. Brief for the catalogue agreed with [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]].
+** Back at the desk. Brief for the catalogue agreed with [[id:01a29b43-a505-7988-ada1-59c3c741a0c1][Marta Okonkwo]].
 :PROPERTIES:
-:ID: 01a2907f-0841-7ca6-ad2d-5759956ed20f
-:CREATED: [2026-09-09 Wed 08:19]
+:ID: 01a29b43-a538-7034-8c49-80f63da20aa1
+:CREATED: [2026-09-09 Wed 08:20]
 :END:

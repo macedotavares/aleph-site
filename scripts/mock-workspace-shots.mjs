@@ -46,6 +46,10 @@ const lines = []; app.on('console', m => lines.push(m.text()))
 const page = await app.firstWindow(); page.on('pageerror', e => lines.push('PAGEERROR ' + e.message))
 await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1440, height: 1000 }))
 await page.waitForSelector('.sidebar-item-label')
+// A hidden window has no native material behind its sidebar, so the sidebar takes the colour the app
+// itself paints in the material's place during a theme switch (--sidebar-material in tokens.css,
+// measured from a focused window), under its own veil.
+if (!VISIBLE) await page.addStyleTag({ content: '.sidebar { background-color: var(--sidebar-material); }' })
 await page.waitForTimeout(3000)
 
 const sleep = (ms) => page.waitForTimeout(ms)
@@ -214,12 +218,32 @@ const dropFile = async (selector, path, name, type) => {
 const text = () => page.evaluate(() => document.body.innerText)
 
 const features = {
-  // Notebook, Reading and Projects open, two searches under Reading open with their results.
+  // The home page's first picture: the Notebook with a row of every kind in sight. Reading shows a
+  // saved search with its results and a book with its quote; Projects shows a project's properties,
+  // its tasks (one of them a clone) and a code block; Trips shows a budget of formula rows. The
+  // sidebar's lower panel is folded away, and the window is as tall as the rows down to the budget's
+  // total.
   async home() {
     await both('home', async () => {
-      await nav('Notebook'); await setExpanded('Reading', true); await setExpanded('Projects', true)
-      await searchOpen('Books I am reading', false); await searchOpen('Books waiting', false)
-      await setExpanded('Quiet Rooms catalogue', false)
+      await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1440, height: 1500 }))
+      await sleep(800)
+      if (await page.locator('.sidebar-item-label', { hasText: /^Library$/ }).isVisible()) { await page.locator('.sidebar-fold-toggle').click(); await sleep(600) }
+      await nav('Notebook')
+      await setExpanded('Reading', true); await searchOpen('Books I am reading', false)
+      await setExpanded('A Field Guide to Quiet Rooms', true); await setExpanded('On the shelf', false)
+      // Only the project shows its fields: the book's Properties fold.
+      const props = await page.evaluateHandle(`(${FIND_ROW})('A Field Guide to Quiet Rooms')?.querySelector(':scope > .outline-item-children > .block-properties-item > .disclosure-toggle.is-expanded, :scope .block-properties-item > .disclosure-toggle.is-expanded')`)
+      if (props.asElement()) { await props.asElement().click(); await sleep(800) }
+      await setExpanded('Projects', true); await setExpanded('Quiet Rooms catalogue', true); await setExpanded('Decisions so far', false)
+      await setExpanded('Trips', true); await setExpanded('Walking in the Dolomites, September', true)
+      await setExpanded('Budget (euros)', true); await setExpanded('Before we go', false)
+      // The window ends at the budget's total, below its row and above the next one's text.
+      const bottom = await page.evaluate(`(${FIND_ROW})('Total')?.querySelector('.outline-item-row')?.getBoundingClientRect().bottom`)
+      if (!bottom) throw new Error('the budget\'s total is not on screen')
+      await app.evaluate(({ BrowserWindow }, h) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1440, height: h }), Math.ceil(bottom + 4))
+      await sleep(1200)
+      // Nothing focused, so no row's thread is lit.
+      await page.keyboard.press('Escape'); await page.evaluate(() => document.activeElement?.blur()); await sleep(400)
     })
   },
   // The rich day: Calendar, two days back from today (19 to 17 December).
@@ -251,4 +275,4 @@ try {
 const ORDER = ['home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
 for (const name of ORDER) if (want(name)) { const fn = features[name]; console.log('feature', name); await resetUi(); await fn() }
 console.log(lines.filter(l => /PAGEERROR/.test(l)).join('\n'))
-} finally { await app.close().catch(() => {}) }
+} finally { await app.close().catch(() => {}); rmSync(S, { recursive: true, force: true }) }

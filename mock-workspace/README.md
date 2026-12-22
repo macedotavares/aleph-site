@@ -2,10 +2,10 @@
 
 An invented workspace: a year of notes (January to 19 December 2026) from a made-up
 independent designer-researcher. Nobody's real notes, names or employers are in it.
-It holds about 250 nodes: 9 books, 4 projects with tasks (progress such as 2/5), 5 people,
+It holds about 250 nodes: 9 books, 4 projects with tasks (progress such as 2/4), 5 people,
 5 ideas, a trip budget with formulas, 4 expenses whose Total is a formula field, 4 saved
-searches, a clone, links between nodes, notes under rows, and 12 Calendar days (one rich:
-17 December). Rows with children open folded, so the bullets show their halos.
+searches, a clone, a quote, a code block, links between nodes, notes under rows, and 12 Calendar
+days (one rich: 17 December). Rows with children open folded, so the bullets show their halos.
 
 ## Open it in Aleph
 

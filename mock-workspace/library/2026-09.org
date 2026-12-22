@@ -1,131 +1,135 @@
 * Quiet Rooms catalogue  :project:
 :PROPERTIES:
-:ID: 01a2907f-0824-7190-b180-6129e6c0cbb0
+:ID: 01a29b43-a519-71a2-9fd3-c9935df4dfc6
 :CREATED: [2026-09-02 Wed 10:00]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0808-76ca-a0b7-370b5089e5f4][Stage]]
-**** [[id:01a2907f-0809-7d1e-ba65-3c683eacac69][Active]]
-*** [[id:01a2907f-0809-7ebe-8dee-9e0adca11a26][Due]]
+*** [[id:01a29b43-a4f8-74a7-8498-8218c0ad3976][Stage]]
+**** [[id:01a29b43-a4fa-7634-b95d-008f3aef8e0d][Active]]
+*** [[id:01a29b43-a4fa-71c6-b6ac-c95492eab252][Due]]
 **** <2027-01-29 Fri>
 :PROPERTIES:
-:ID: 01a2907f-0825-70cf-a006-bfe8a7ba06cf
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a519-78b4-a8bd-d783f74e34ee
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-080a-7783-b810-33372f8003b5][Client]]
-**** [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]]
-** [[id:01a2907f-0825-7b7f-a2b5-445d928548d7][Draft the brief with Marta Okonkwo]]
-** [[id:01a2907f-0826-7c27-9e3a-d73dd7e58cb4][Choose the paper stock]]
-** [[id:01a2907f-0826-7002-82c3-dc1734ac2c41][Lay out the first thirty-two pages]]
-** [[id:01a2907f-0826-79fb-b2ce-d6a16f513a07][Send the revised layout to Dev Chaudhry for a proof]]
-** [[id:01a2907f-0827-7088-aa23-5efae21d08bb][Ask Sunniva Aalto about the cover typeface]]
+*** [[id:01a29b43-a4fb-7a63-b488-0e10d2ef6ede][Client]]
+**** [[id:01a29b43-a505-7988-ada1-59c3c741a0c1][Marta Okonkwo]]
+** [[id:01a29b43-a51a-716b-8e6f-b51c562fb64d][Draft the brief with Marta Okonkwo]]
+** [[id:01a29b43-a51b-7d23-ad54-2be6f0484ce0][Choose the paper stock]]
+** [[id:01a29b43-a51b-7d1f-b59f-fcf489b45de3][Send the revised layout to Dev Chaudhry for a proof]]
+** [[id:01a29b43-a51b-7721-a7d0-38d9229ed151][Ask Sunniva Aalto about the cover typeface]]
+** 
+:PROPERTIES:
+:ID: 01a29b43-a51b-722a-a53e-f5f82432e3ea
+:CREATED: [2026-09-02 Wed 10:31]
+:UPDATED: [2026-12-22 Tue 01:00]
+:KIND: code
+:END:
+#+begin_src
+figcaption { font-size: 9pt; line-height: 1.3; }
+#+end_src
 ** Decisions so far
 :PROPERTIES:
-:ID: 01a2907f-0827-711a-a36c-ce11b6496f3f
-:CREATED: [2026-09-02 Wed 10:37]
+:ID: 01a29b43-a51c-7f50-804a-27d7943c620c
+:CREATED: [2026-09-02 Wed 10:34]
 :END:
 *** One typeface for everything, two weights
 :PROPERTIES:
-:ID: 01a2907f-0827-7e13-9923-76f5e78c08ea
-:CREATED: [2026-09-02 Wed 10:40]
+:ID: 01a29b43-a51c-7ff5-a138-7b8199ad6d65
+:CREATED: [2026-09-02 Wed 10:38]
 :END:
 *** Uncoated stock, warm white
 :PROPERTIES:
-:ID: 01a2907f-0827-73b0-b495-50d4df47e838
-:CREATED: [2026-09-02 Wed 10:44]
+:ID: 01a29b43-a51c-75e3-ae0c-245986e857d1
+:CREATED: [2026-09-02 Wed 10:43]
 :END:
 *** Cover is type only, no photograph
 :PROPERTIES:
-:ID: 01a2907f-0827-7a43-9b42-a17e87398260
+:ID: 01a29b43-a51c-75d0-878a-247526ae0a7e
 :CREATED: [2026-09-02 Wed 10:49]
 :END:
-* DONE Draft the brief with [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]]  :task:
+* DONE Draft the brief with [[id:01a29b43-a505-7988-ada1-59c3c741a0c1][Marta Okonkwo]]  :task:
 CLOSED: [2026-09-09 Wed 00:00]
 :PROPERTIES:
-:ID: 01a2907f-0825-7b7f-a2b5-445d928548d7
+:ID: 01a29b43-a51a-716b-8e6f-b51c562fb64d
 :CREATED: [2026-09-02 Wed 10:06]
 :UPDATED: [2026-09-09 Wed 00:00]
 :END:
 * DONE Choose the paper stock  :task:
 CLOSED: [2026-10-14 Wed 00:00]
 :PROPERTIES:
-:ID: 01a2907f-0826-7c27-9e3a-d73dd7e58cb4
+:ID: 01a29b43-a51b-7d23-ad54-2be6f0484ce0
 :CREATED: [2026-09-02 Wed 10:12]
 :UPDATED: [2026-10-14 Wed 00:00]
 :END:
-* TODO Lay out the first thirty-two pages  :task:
+* TODO Send the revised layout to [[id:01a29b43-a508-7883-8203-79c7478724e9][Dev Chaudhry]] for a proof  :task:
 :PROPERTIES:
-:ID: 01a2907f-0826-7002-82c3-dc1734ac2c41
+:ID: 01a29b43-a51b-7d1f-b59f-fcf489b45de3
 :CREATED: [2026-09-02 Wed 10:18]
 :END:
-* TODO Send the revised layout to [[id:01a2907f-0816-7ecd-a32f-e76ffa921cbd][Dev Chaudhry]] for a proof  :task:
+* TODO Ask [[id:01a29b43-a508-70f6-a3ba-201d76aa861d][Sunniva Aalto]] about the cover typeface  :task:
 :PROPERTIES:
-:ID: 01a2907f-0826-79fb-b2ce-d6a16f513a07
+:ID: 01a29b43-a51b-7721-a7d0-38d9229ed151
 :CREATED: [2026-09-02 Wed 10:24]
-:END:
-* TODO Ask [[id:01a2907f-0816-7622-b4b0-b765506d6e4e][Sunniva Aalto]] about the cover typeface  :task:
-:PROPERTIES:
-:ID: 01a2907f-0827-7088-aa23-5efae21d08bb
-:CREATED: [2026-09-02 Wed 10:30]
 :END:
 * DONE Photograph the east side of the market street  :task:
 CLOSED: [2026-08-30 Sun 00:00]
 :PROPERTIES:
-:ID: 01a2907f-0828-73dc-ba37-26ee46765f6e
-:CREATED: [2026-09-02 Wed 10:54]
+:ID: 01a29b43-a51e-7690-b0a0-b8551869fa27
+:CREATED: [2026-09-02 Wed 10:55]
 :UPDATED: [2026-08-30 Sun 00:00]
 :END:
-* TODO Interview [[id:01a2907f-0815-7ed2-b5fb-b02cab3295aa][Elio Brandt]] about hand-painted fascias  :task:
+* TODO Interview [[id:01a29b43-a507-7aaf-8c63-b9e85fa8a063][Elio Brandt]] about hand-painted fascias  :task:
 :PROPERTIES:
-:ID: 01a2907f-0829-7d16-8ccb-aff4f61348c5
-:CREATED: [2026-09-02 Wed 10:59]
+:ID: 01a29b43-a51e-78e6-bc3f-f5f7a0e92842
+:CREATED: [2026-09-02 Wed 11:01]
 :END:
 * TODO Sort the photographs by letterform  :task:
 :PROPERTIES:
-:ID: 01a2907f-082a-70b5-a03d-a44750048700
-:CREATED: [2026-09-02 Wed 11:04]
+:ID: 01a29b43-a51e-7662-9373-7abc5f0dc195
+:CREATED: [2026-09-02 Wed 11:07]
 :END:
 * TODO Write the two-page summary  :task:
 :PROPERTIES:
-:ID: 01a2907f-082a-79be-b767-9819212f0ef4
-:CREATED: [2026-09-02 Wed 11:09]
+:ID: 01a29b43-a51e-7a62-851e-0a76d6704aee
+:CREATED: [2026-09-02 Wed 11:13]
 :END:
 * DONE Cut the portfolio down to six pieces  :task:
 CLOSED: [2026-07-02 Thu 00:00]
 :PROPERTIES:
-:ID: 01a2907f-082b-7eea-97ba-9d8cc0654187
-:CREATED: [2026-09-02 Wed 11:15]
+:ID: 01a29b43-a51f-75e1-9ff8-7748b2526b31
+:CREATED: [2026-09-02 Wed 11:20]
 :UPDATED: [2026-07-02 Thu 00:00]
 :END:
 * DONE Rewrite the about page  :task:
 CLOSED: [2026-07-20 Mon 00:00]
 :PROPERTIES:
-:ID: 01a2907f-082b-76e7-b55b-43b6e034d2d6
-:CREATED: [2026-09-02 Wed 11:22]
+:ID: 01a29b43-a520-7192-9356-182b91681573
+:CREATED: [2026-09-02 Wed 11:23]
 :UPDATED: [2026-07-20 Mon 00:00]
 :END:
 * DONE Launch  :task:
 CLOSED: [2026-09-28 Mon 00:00]
 :PROPERTIES:
-:ID: 01a2907f-082c-72c4-97d8-c273ff0581e3
-:CREATED: [2026-09-02 Wed 11:25]
+:ID: 01a29b43-a520-7601-a781-3f07bb149422
+:CREATED: [2026-09-02 Wed 11:27]
 :UPDATED: [2026-09-28 Mon 00:00]
 :END:
 * TODO Collect eight short pieces  :task:
 :PROPERTIES:
-:ID: 01a2907f-082d-7515-ba3e-eee95b49a1fc
-:CREATED: [2026-09-02 Wed 11:28]
+:ID: 01a29b43-a522-7136-ad68-b1b97acff3e6
+:CREATED: [2026-09-02 Wed 11:31]
 :END:
 * TODO Price a risograph run  :task:
 :PROPERTIES:
-:ID: 01a2907f-082d-705d-bc57-1b71725501a2
-:CREATED: [2026-09-02 Wed 11:31]
+:ID: 01a29b43-a522-7cb3-91ea-5432cf80aa66
+:CREATED: [2026-09-02 Wed 11:35]
 :END:
 * A one-page map of every bench I have sat on  :idea:
 :PROPERTIES:
-:ID: 01a2907f-0833-706c-a44a-50f5d03e2d75
+:ID: 01a29b43-a528-7213-a59f-b0322356945d
 :CREATED: [2026-09-18 Fri 12:45]
 :END:

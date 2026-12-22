@@ -6,14 +6,14 @@
 :PROPERTIES:
 :ID: 00000000-0000-0000-0003-000020260612
 :END:
-** Started planning the walking trip: [[id:01a2907f-0833-72b7-b8e0-95e78403d129][Walking in the Dolomites, September]]
+** Started planning the walking trip: [[id:01a29b43-a528-710f-9c80-6e46f6d49366][Walking in the Dolomites, September]]
 :PROPERTIES:
-:ID: 01a2907f-083e-7749-b365-a854dbbf6e26
-:CREATED: [2026-06-12 Fri 08:21]
+:ID: 01a29b43-a534-7435-bd85-851b1fe8b470
+:CREATED: [2026-06-12 Fri 08:22]
 :END:
 ** TODO Hut booking opens in two weeks
 :PROPERTIES:
-:ID: 01a2907f-083e-71ff-a09e-77d450043c7e
-:CREATED: [2026-06-12 Fri 08:28]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a534-7e3c-a1e9-f1ebeb7f152f
+:CREATED: [2026-06-12 Fri 08:25]
+:UPDATED: [2026-12-22 Tue 01:00]
 :END:

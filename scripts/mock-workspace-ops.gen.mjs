@@ -59,8 +59,8 @@ ops.push({ op: 'field-formula', field: 'Total', text: '=[Price]*[Qty]' })
 on('2026-01-05', 9, 0)
 const reading = add('notebook', 'Reading', { note: 'Books, and what I think of them while they are fresh.' })
 const projects = add('notebook', 'Projects', { note: 'Anything with a date and a person waiting on it.' })
-const ideas = add('notebook', 'Ideas')
 const trips = add('notebook', 'Trips')
+const ideas = add('notebook', 'Ideas')
 const people = add('notebook', 'People')
 const lookingBack = add('notebook', 'Looking back')
 
@@ -74,29 +74,43 @@ const dev = add(people, 'Dev Chaudhry', { tags: ['person'], fields: { Role: 'Pri
 const noor = add(people, 'Noor Haddad', { tags: ['person'], fields: { Role: 'Reading group' }, as: 'noor' })
 
 // --- books ----------------------------------------------------------------------------------
+// Reading holds the search for the books in hand, the one book I keep quoting, and the shelf with
+// every other book on it.
 
-const book = (title, author, status, rating, finished, at, extra = {}) => {
+const searchFor = (status) => ({
+  filter: {
+    kind: 'all',
+    children: [
+      { kind: 'tag', op: 'has-any', tags: ['book'] },
+      { kind: 'property', key: 'Status', op: 'has-any', values: [{ type: 'free', raw: status }] },
+    ],
+  },
+})
+add(reading, 'Books I am reading', { at: '2026-10-09 08:00', as: 'readingnow', query: searchFor('Reading') })
+const book = (parent, title, author, status, rating, finished, at, extra = {}) => {
   const fields = { Author: author, Status: status }
   if (rating) fields.Rating = String(rating)
   if (finished) fields.Finished = finished
-  return add(reading, title, { tags: ['book'], fields, at, as: extra.as, note: extra.note })
+  return add(parent, title, { tags: ['book'], fields, at, as: extra.as, note: extra.note })
 }
-const salt = book('The Salt Cartographer', 'Ilse Marchetti', 'Done', 4, '2026-02-14', '2026-01-12 20:10', { as: 'salt' })
-const quiet = book('A Field Guide to Quiet Rooms', 'Tobias Renner', 'Done', 5, '2026-03-29', '2026-02-16 21:00', {
+const quiet = book(reading, 'A Field Guide to Quiet Rooms', 'Tobias Renner', 'Done', 5, '2026-03-29', '2026-02-16 21:00', {
   as: 'quietbook',
   note: 'The best thing I read this year. I keep quoting it.',
 })
-const paper = book('Paper Weather', 'Ada Okafor-Lind', 'Done', 3, '2026-05-08', '2026-04-02 22:15', { as: 'paper' })
-const henri = book('The Long Afternoon of Henri Voss', 'Claire Doyen', 'Done', 4, '2026-07-19', '2026-06-01 19:30', { as: 'henri' })
-const small = book('Small Systems', 'Nils Haverford', 'Reading', null, null, '2026-10-08 18:45', { as: 'small' })
-const slowly = book('On Looking Slowly', 'Mirela Dragan', 'Reading', null, null, '2026-11-02 08:20', { as: 'slowly' })
-const typo = book("The Typographer's Daughter", 'Sunniva Aalto', 'To read', null, null, '2026-11-20 12:05', { as: 'typo' })
-book('Maps of Nowhere', 'Joel Ashworth', 'To read', null, null, '2026-11-24 09:40', { as: 'maps' })
-book('Letters from a Lighthouse', 'Hana Beaumont', 'To read', null, null, '2026-12-01 17:25', { as: 'lighthouse' })
+const shelf = add(reading, 'On the shelf', { at: '2026-01-05 09:06', as: 'shelf' })
+const salt = book(shelf, 'The Salt Cartographer', 'Ilse Marchetti', 'Done', 4, '2026-02-14', '2026-01-12 20:10', { as: 'salt' })
+const paper = book(shelf, 'Paper Weather', 'Ada Okafor-Lind', 'Done', 3, '2026-05-08', '2026-04-02 22:15', { as: 'paper' })
+const henri = book(shelf, 'The Long Afternoon of Henri Voss', 'Claire Doyen', 'Done', 4, '2026-07-19', '2026-06-01 19:30', { as: 'henri' })
+const small = book(shelf, 'Small Systems', 'Nils Haverford', 'Reading', null, null, '2026-10-08 18:45', { as: 'small' })
+const slowly = book(shelf, 'On Looking Slowly', 'Mirela Dragan', 'Reading', null, null, '2026-11-02 08:20', { as: 'slowly' })
+const typo = book(shelf, "The Typographer's Daughter", 'Sunniva Aalto', 'To read', null, null, '2026-11-20 12:05', { as: 'typo' })
+book(shelf, 'Maps of Nowhere', 'Joel Ashworth', 'To read', null, null, '2026-11-24 09:40', { as: 'maps' })
+book(shelf, 'Letters from a Lighthouse', 'Hana Beaumont', 'To read', null, null, '2026-12-01 17:25', { as: 'lighthouse' })
 
 // Thoughts under books (they open folded).
 on('2026-03-29', 21, 30)
-add(quiet, 'Chapter 4, on listening to a room before you design for it')
+const passage = add(quiet, 'A room is a set of invitations. The window seat asks you to stay a while, and the hallway asks you to keep going.')
+ops.push({ op: 'kind', id: passage, kind: 'quote' })
 const q1 = add(quiet, 'Things to try in the catalogue')
 add(q1, 'Let each page breathe: one image, one sentence')
 add(q1, 'Print the captions smaller than feels safe')
@@ -112,33 +126,8 @@ add(paper, 'Lovely sentences, thin plot. I would still read her next one.')
 on('2026-02-14', 21, 0)
 add(salt, 'The map of the salt marsh on page 90 is worth the price alone.')
 
-// Saved searches
-const reading2 = add(reading, 'Books I am reading', {
-  at: '2026-10-09 08:00',
-  as: 'readingnow',
-  query: {
-    filter: {
-      kind: 'all',
-      children: [
-        { kind: 'tag', op: 'has-any', tags: ['book'] },
-        { kind: 'property', key: 'Status', op: 'has-any', values: [{ type: 'free', raw: 'Reading' }] },
-      ],
-    },
-  },
-})
-add(reading, 'Books waiting', {
-  at: '2026-10-09 08:05',
-  as: 'waiting',
-  query: {
-    filter: {
-      kind: 'all',
-      children: [
-        { kind: 'tag', op: 'has-any', tags: ['book'] },
-        { kind: 'property', key: 'Status', op: 'has-any', values: [{ type: 'free', raw: 'To read' }] },
-      ],
-    },
-  },
-})
+// The shelf's own search, for the books still waiting.
+add(shelf, 'Books waiting', { at: '2026-10-09 08:05', as: 'waiting', query: searchFor('To read') })
 
 // --- projects -------------------------------------------------------------------------------
 
@@ -149,9 +138,10 @@ on('2026-09-02', 10, 0)
 const catalogue = project('Quiet Rooms catalogue', 'Active', '2027-01-29', marta, '2026-09-02 10:00', 'catalogue')
 add(catalogue, 'Draft the brief with @[marta]', { tags: ['task'], done: '2026-09-09', as: 'c1' })
 add(catalogue, 'Choose the paper stock', { tags: ['task'], done: '2026-10-14', as: 'c2' })
-add(catalogue, 'Lay out the first thirty-two pages', { tags: ['task'], as: 'c3' })
 add(catalogue, 'Send the revised layout to @[dev] for a proof', { tags: ['task'], as: 'c4' })
 add(catalogue, 'Ask @[sunniva] about the cover typeface', { tags: ['task'], as: 'c5' })
+const css = add(catalogue, 'figcaption { font-size: 9pt; line-height: 1.3; }')
+ops.push({ op: 'kind', id: css, kind: 'code' })
 const cnotes = add(catalogue, 'Decisions so far')
 add(cnotes, 'One typeface for everything, two weights')
 add(cnotes, 'Uncoated stock, warm white')
@@ -216,10 +206,6 @@ add(ideas, 'A one-page map of every bench I have sat on', { tags: ['idea'], at: 
 
 on('2026-06-12', 20, 0)
 const dolo = add(trips, 'Walking in the Dolomites, September', { as: 'dolo', at: '2026-06-12 20:00' })
-const plan = add(dolo, 'Before we go')
-add(plan, 'Book the first two huts', { tags: ['task'], done: '2026-06-20' })
-add(plan, 'Break in the boots', { tags: ['task'], done: '2026-08-15' })
-add(plan, 'Download the offline maps', { tags: ['task'], done: '2026-08-30' })
 const budget = add(dolo, 'Budget (euros)', { as: 'budget' })
 const cost = (label, value) => {
   const id = add(budget, `${label} =${value}`)
@@ -232,6 +218,10 @@ cost('Food', 130)
 cost('Odds and ends', 35)
 const tot = add(budget, 'Total =SUM(ABOVE)')
 ops.push({ op: 'formula', id: tot, text: 'Total =SUM(ABOVE)' })
+const plan = add(dolo, 'Before we go')
+add(plan, 'Book the first two huts', { tags: ['task'], done: '2026-06-20' })
+add(plan, 'Break in the boots', { tags: ['task'], done: '2026-08-15' })
+add(plan, 'Download the offline maps', { tags: ['task'], done: '2026-08-30' })
 add(dolo, 'Pack list: map, whistle, two pairs of socks, the small notebook', { note: 'Nothing that needs charging, apart from the phone.' })
 
 // --- looking back ---------------------------------------------------------------------------

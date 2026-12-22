@@ -106,20 +106,22 @@ const GRADIENTS = {
   rose: ['magenta', 'violet'],
 }
 
+// The filters' areas are fixed in the picture's own units and reach well past its edges. An area sized
+// from each shape (the default) is too small for a small disc's glow, which then shows cut off square.
 function defs(id) {
   const stops = names => names.map((n, i) => `<stop offset="${i / (names.length - 1)}" ${paint({ 'stop-color': logo(n) })}/>`).join('')
   return `<defs>
 ${Object.entries(GRADIENTS).map(([name, names]) => `<linearGradient id="${id}-${name}" x1="0.15" y1="0.1" x2="0.85" y2="0.95">${stops(names)}</linearGradient>`).join('\n')}
 <linearGradient id="${id}-core" x1="0.2" y1="0.1" x2="0.8" y2="0.9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" ${paint({ 'stop-color': logo('core') })}/></linearGradient>
-<filter id="${id}-shadow" x="-20%" y="-20%" width="140%" height="150%">
+<filter id="${id}-shadow" filterUnits="userSpaceOnUse" x="-120" y="-120" width="${W + 240}" height="${H + 240}">
 <feDropShadow dx="0" dy="6" stdDeviation="9" ${paint({ 'flood-color': '#000', 'flood-opacity': t.shadow })}/>
 </filter>
-<filter id="${id}-glow" x="-50%" y="-50%" width="200%" height="200%">
+<filter id="${id}-glow" filterUnits="userSpaceOnUse" x="-120" y="-120" width="${W + 240}" height="${H + 240}">
 <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feOffset in="b" dy="5" result="o"/>
 <feComponentTransfer in="o"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
 </filter>
 <filter id="${id}-frost" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-<filter id="${id}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"/></filter>
+<filter id="${id}-blur" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${W + 400}" height="${H + 400}"><feGaussianBlur stdDeviation="34"/></filter>
 </defs>`
 }
 

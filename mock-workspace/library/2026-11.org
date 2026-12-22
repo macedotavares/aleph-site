@@ -1,114 +1,114 @@
 * On Looking Slowly  :book:
 :PROPERTIES:
-:ID: 01a2907f-081e-7e78-9d4c-767023405c86
+:ID: 01a29b43-a513-7780-ba05-101161de1ee6
 :CREATED: [2026-11-02 Mon 08:20]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Mirela Dragan
 :PROPERTIES:
-:ID: 01a2907f-081f-7815-abcc-3f228a2e9a2b
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a513-7b2a-9ba1-49668c08ab68
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0804-7836-9da8-554f4cf5155a][Reading]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f4-758d-816a-25e71a050bbd][Reading]]
 * Risograph run, two colours  :expense:
 :PROPERTIES:
-:ID: 01a2907f-082e-72c7-b6f4-f5e06d537ba8
+:ID: 01a29b43-a522-79d3-8ce8-de91a7a0a551
 :CREATED: [2026-11-04 Wed 10:00]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-080d-7f40-86af-d27e588b4290][Price]]
+*** [[id:01a29b43-a4fe-7282-a548-2226ef0c50c0][Price]]
 **** 42
 :PROPERTIES:
-:ID: 01a2907f-082e-7d72-99dd-c0606320aee3
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a522-7fb8-8d3b-1e07464f9bed
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-080d-7a65-b02a-50bca58b019f][Qty]]
+*** [[id:01a29b43-a4fe-7927-ab98-1aebf55362f0][Qty]]
 **** 3
 :PROPERTIES:
-:ID: 01a2907f-082e-77af-ab1b-2aaaa8dde259
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a523-7331-94d5-e3009d47d0fd
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Paper, 120 gsm, a ream  :expense:
 :PROPERTIES:
-:ID: 01a2907f-082e-729b-99a4-e269d0bc3e38
+:ID: 01a29b43-a523-7130-935b-d6435e172281
 :CREATED: [2026-11-04 Wed 10:10]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-080d-7f40-86af-d27e588b4290][Price]]
+*** [[id:01a29b43-a4fe-7282-a548-2226ef0c50c0][Price]]
 **** 28
 :PROPERTIES:
-:ID: 01a2907f-082f-7fad-b8c4-c1fba94ef03a
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a523-7bbd-9efe-5c85cffd6470
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-080d-7a65-b02a-50bca58b019f][Qty]]
+*** [[id:01a29b43-a4fe-7927-ab98-1aebf55362f0][Qty]]
 **** 2
 :PROPERTIES:
-:ID: 01a2907f-082f-790b-9b04-1de30ec75c5d
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a524-7a43-a3a9-2928ee2b199b
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Staples and a good guillotine blade  :expense:
 :PROPERTIES:
-:ID: 01a2907f-082f-76ec-a684-f5fee774910d
+:ID: 01a29b43-a524-76c9-9ada-f23d5fc22b5f
 :CREATED: [2026-11-04 Wed 10:20]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-080d-7f40-86af-d27e588b4290][Price]]
+*** [[id:01a29b43-a4fe-7282-a548-2226ef0c50c0][Price]]
 **** 9
 :PROPERTIES:
-:ID: 01a2907f-0830-772f-a34e-e1583c859527
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a524-719e-b886-ce408e725b13
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-080d-7a65-b02a-50bca58b019f][Qty]]
+*** [[id:01a29b43-a4fe-7927-ab98-1aebf55362f0][Qty]]
 **** 1
 :PROPERTIES:
-:ID: 01a2907f-0830-7ec0-96be-8d421fd2d384
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a525-7c3c-9286-a0c4d04a8e4f
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * The Typographer's Daughter  :book:
 :PROPERTIES:
-:ID: 01a2907f-081f-753c-b003-f108683decca
+:ID: 01a29b43-a514-74ab-aac2-1ad100bf25e6
 :CREATED: [2026-11-20 Fri 12:05]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Sunniva Aalto
 :PROPERTIES:
-:ID: 01a2907f-081f-7214-8d31-1d9beb3aff19
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a514-7d47-80ef-144de4bf4d97
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0803-71bb-8e2c-6cd441d4440f][To read]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f3-7363-b7f4-c7835d787e1e][To read]]
 * Maps of Nowhere  :book:
 :PROPERTIES:
-:ID: 01a2907f-0820-7118-89a8-a4a3b692f688
+:ID: 01a29b43-a515-7737-bc30-a1814be31710
 :CREATED: [2026-11-24 Tue 09:40]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Joel Ashworth
 :PROPERTIES:
-:ID: 01a2907f-0820-73d7-8c41-36c9599bc7bf
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a515-77c8-a49e-99c944087ae4
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0803-71bb-8e2c-6cd441d4440f][To read]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f3-7363-b7f4-c7835d787e1e][To read]]

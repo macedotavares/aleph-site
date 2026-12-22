@@ -1,71 +1,71 @@
 * Small Systems  :book:
 :PROPERTIES:
-:ID: 01a2907f-081e-7637-abe1-6dc33a66312f
+:ID: 01a29b43-a512-70b5-83d3-ca94ebb6deb9
 :CREATED: [2026-10-08 Thu 18:45]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Nils Haverford
 :PROPERTIES:
-:ID: 01a2907f-081e-75b7-8f33-a8d12087340a
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a512-75d6-a4df-c3676fd83911
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0804-7836-9da8-554f4cf5155a][Reading]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f4-758d-816a-25e71a050bbd][Reading]]
 ** Notes, chapter by chapter
 :PROPERTIES:
-:ID: 01a2907f-0822-78b7-a181-025961fbeb89
+:ID: 01a29b43-a517-7acc-aa6c-721f3f314918
 :CREATED: [2026-10-08 Thu 19:05]
 :END:
 *** Ch. 1: every tool is a small system with a habit attached
 :PROPERTIES:
-:ID: 01a2907f-0822-719e-9669-2a070367573c
+:ID: 01a29b43-a517-71da-b43f-bd26856f4b05
 :CREATED: [2026-10-08 Thu 19:11]
 :END:
 *** Ch. 2: why the second version is always the dangerous one
 :PROPERTIES:
-:ID: 01a2907f-0822-7041-a0f6-e3f3a35e8dcd
+:ID: 01a29b43-a518-7cd2-ace9-3b13a99a14f4
 :CREATED: [2026-10-08 Thu 19:18]
 :END:
 *** Ch. 3: write the rule down, then see who breaks it
 :PROPERTIES:
-:ID: 01a2907f-0822-7bee-b26c-d039dd6fc571
+:ID: 01a29b43-a518-7cd4-b0b8-0410a07fd113
 :CREATED: [2026-10-08 Thu 19:21]
 :END:
-** Lend to [[id:01a2907f-0817-72bb-ad00-adfaf72524d0][Noor Haddad]] when I am done.
+** Lend to [[id:01a29b43-a509-79d6-9554-f9f52f9b0013][Noor Haddad]] when I am done.
 :PROPERTIES:
-:ID: 01a2907f-0823-7e12-8569-feda6444ff02
+:ID: 01a29b43-a518-73ff-a908-31f9fd87487d
 :CREATED: [2026-10-08 Thu 19:25]
 :END:
 * Autumn zine  :project:
 :PROPERTIES:
-:ID: 01a2907f-082c-784f-9b44-ef02568decc0
+:ID: 01a29b43-a520-7527-b7e7-8b5fd778bb9c
 :CREATED: [2026-10-22 Thu 18:00]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0808-76ca-a0b7-370b5089e5f4][Stage]]
-**** [[id:01a2907f-0809-7a06-952c-dba0c0ae7737][Paused]]
-*** [[id:01a2907f-0809-7ebe-8dee-9e0adca11a26][Due]]
+*** [[id:01a29b43-a4f8-74a7-8498-8218c0ad3976][Stage]]
+**** [[id:01a29b43-a4fa-79b5-b850-6088a59ee3d6][Paused]]
+*** [[id:01a29b43-a4fa-71c6-b6ac-c95492eab252][Due]]
 **** <2027-03-05 Fri>
 :PROPERTIES:
-:ID: 01a2907f-082d-7eb8-8452-3ca7fe153783
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a521-708e-b6b2-7f9317375b7a
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-080a-7783-b810-33372f8003b5][Client]]
-**** [[id:01a2907f-0817-72bb-ad00-adfaf72524d0][Noor Haddad]]
-** [[id:01a2907f-082d-7515-ba3e-eee95b49a1fc][Collect eight short pieces]]
-** [[id:01a2907f-082d-705d-bc57-1b71725501a2][Price a risograph run]]
+*** [[id:01a29b43-a4fb-7a63-b488-0e10d2ef6ede][Client]]
+**** [[id:01a29b43-a509-79d6-9554-f9f52f9b0013][Noor Haddad]]
+** [[id:01a29b43-a522-7136-ad68-b1b97acff3e6][Collect eight short pieces]]
+** [[id:01a29b43-a522-7cb3-91ea-5432cf80aa66][Price a risograph run]]
 ** Print costs
 :PROPERTIES:
-:ID: 01a2907f-082e-7e27-bb83-17523a7d2707
-:CREATED: [2026-09-02 Wed 11:35]
+:ID: 01a29b43-a522-735c-a178-f41740b672e4
+:CREATED: [2026-09-02 Wed 11:40]
 :END:
-*** [[id:01a2907f-082e-72c7-b6f4-f5e06d537ba8][Risograph run, two colours]]
-*** [[id:01a2907f-082e-729b-99a4-e269d0bc3e38][Paper, 120 gsm, a ream]]
-*** [[id:01a2907f-082f-76ec-a684-f5fee774910d][Staples and a good guillotine blade]]
+*** [[id:01a29b43-a522-79d3-8ce8-de91a7a0a551][Risograph run, two colours]]
+*** [[id:01a29b43-a523-7130-935b-d6435e172281][Paper, 120 gsm, a ream]]
+*** [[id:01a29b43-a524-76c9-9ada-f23d5fc22b5f][Staples and a good guillotine blade]]

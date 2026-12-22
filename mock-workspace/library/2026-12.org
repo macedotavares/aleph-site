@@ -1,43 +1,43 @@
 * Letters from a Lighthouse  :book:
 :PROPERTIES:
-:ID: 01a2907f-0821-7d99-a5ba-dec3257cc285
+:ID: 01a29b43-a515-7d9b-9dce-a6525c33175d
 :CREATED: [2026-12-01 Tue 17:25]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Hana Beaumont
 :PROPERTIES:
-:ID: 01a2907f-0821-76e3-9757-4dd70303aea2
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a516-72b0-869d-8a751b95dda2
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0803-71bb-8e2c-6cd441d4440f][To read]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f3-7363-b7f4-c7835d787e1e][To read]]
 * TODO Test captions at nine points  :task:
 :PROPERTIES:
-:ID: 01a2907f-0846-7231-ba6d-b7cf4d48bcf6
-:CREATED: [2026-12-17 Thu 10:31]
+:ID: 01a29b43-a53d-7ac9-a426-cf385ccc65a4
+:CREATED: [2026-12-17 Thu 10:32]
 :END:
-* DONE Email [[id:01a2907f-0816-7622-b4b0-b765506d6e4e][Sunniva Aalto]] about the cover typeface  :task:
+* DONE Email [[id:01a29b43-a508-70f6-a3ba-201d76aa861d][Sunniva Aalto]] about the cover typeface  :task:
 CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
-:ID: 01a2907f-0846-718a-91ff-50282559a6b9
-:CREATED: [2026-12-17 Thu 10:37]
+:ID: 01a29b43-a53d-7fdf-aaa7-b8c8db2f03e2
+:CREATED: [2026-12-17 Thu 10:39]
 :UPDATED: [2026-12-17 Thu 00:00]
 :END:
 * United Kingdom  :place:
 :PROPERTIES:
-:ID: 01a2907f-084b-722f-ba1d-8a0d18deb478
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a543-72a8-b68d-61313ac8dd1c
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 54.00000,-2.50000
 :RADIUS: 500000
 :END:
 * Bristol  :place:
 :PROPERTIES:
-:ID: 01a2907f-084f-78c1-b020-cde01e749f60
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a545-7db8-9186-cc5ab0912f98
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 51.45450,-2.58790
 :RADIUS: 10000
 :END:
@@ -45,12 +45,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-084b-722f-ba1d-8a0d18deb478][United Kingdom]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a543-72a8-b68d-61313ac8dd1c][United Kingdom]]
 * Home  :place:
 :PROPERTIES:
-:ID: 01a2907f-0851-7734-86e4-1968bc1426d6
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a547-7503-809a-d5e4648bbb73
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 51.46090,-2.59420
 :RADIUS: 50
 :END:
@@ -58,12 +58,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-084f-78c1-b020-cde01e749f60][Bristol]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a545-7db8-9186-cc5ab0912f98][Bristol]]
 * The studio  :place:
 :PROPERTIES:
-:ID: 01a2907f-0851-7231-9235-23601d92f9aa
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a548-7fbd-a5f8-ff57c6d6ccc7
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 51.45720,-2.58340
 :RADIUS: 50
 :END:
@@ -71,12 +71,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-084f-78c1-b020-cde01e749f60][Bristol]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a545-7db8-9186-cc5ab0912f98][Bristol]]
 * The corner bakery  :place:
 :PROPERTIES:
-:ID: 01a2907f-0852-72a2-b090-91575a522de3
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a549-7eed-87dd-222eb90093f8
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 51.46810,-2.58530
 :RADIUS: 50
 :END:
@@ -84,12 +84,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-084f-78c1-b020-cde01e749f60][Bristol]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a545-7db8-9186-cc5ab0912f98][Bristol]]
 * Bath  :place:
 :PROPERTIES:
-:ID: 01a2907f-0853-73e0-885b-7a92a738fc7c
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a549-7adb-a18b-a95549312338
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 51.38110,-2.35900
 :RADIUS: 10000
 :END:
@@ -97,19 +97,19 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-084b-722f-ba1d-8a0d18deb478][United Kingdom]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a543-72a8-b68d-61313ac8dd1c][United Kingdom]]
 * Italy  :place:
 :PROPERTIES:
-:ID: 01a2907f-0853-7901-92d5-4c0af5701db0
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a54a-7bf0-9242-ba89267cf576
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 42.80000,12.50000
 :RADIUS: 500000
 :END:
 * The Dolomites  :place:
 :PROPERTIES:
-:ID: 01a2907f-0853-7801-ab6a-89b1e6f0b6b1
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a54a-7a45-9bd3-e94a63445f77
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 46.43000,11.85000
 :RADIUS: 30000
 :END:
@@ -117,12 +117,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-0853-7901-92d5-4c0af5701db0][Italy]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a54a-7bf0-9242-ba89267cf576][Italy]]
 * Tre Cime di Lavaredo  :place:
 :PROPERTIES:
-:ID: 01a2907f-0854-7c92-9cdc-23fc293db5b6
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a54b-7077-bb61-5c43ef4031cc
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 46.61870,12.30280
 :RADIUS: 1000
 :END:
@@ -130,12 +130,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1][The Dolomites]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a54a-7a45-9bd3-e94a63445f77][The Dolomites]]
 * Ortisei  :place:
 :PROPERTIES:
-:ID: 01a2907f-0855-70fe-8f78-1282c377a39b
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a54c-701c-8b21-207adcb87d30
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 46.57460,11.67130
 :RADIUS: 1000
 :END:
@@ -143,12 +143,12 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-0853-7801-ab6a-89b1e6f0b6b1][The Dolomites]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a54a-7a45-9bd3-e94a63445f77][The Dolomites]]
 * Bolzano  :place:
 :PROPERTIES:
-:ID: 01a2907f-0855-76a2-a6c6-a8f321e94511
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a54d-724e-9b61-988ce012a420
+:CREATED: [2026-12-22 Tue 01:00]
 :GEO: 46.49830,11.35480
 :RADIUS: 10000
 :END:
@@ -156,5 +156,5 @@ CLOSED: [2026-12-17 Thu 00:00]
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-084f-7e39-9afe-18f9c5d79a34][within]]
-**** [[id:01a2907f-0853-7901-92d5-4c0af5701db0][Italy]]
+*** [[id:01a29b43-a545-71b2-8a0d-afe97eaea01d][within]]
+**** [[id:01a29b43-a54a-7bf0-9242-ba89267cf576][Italy]]

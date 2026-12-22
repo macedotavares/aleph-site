@@ -5,166 +5,171 @@
 #+title: Notebook
 * Reading
 :PROPERTIES:
-:ID: 01a2907f-0812-7557-a7e7-9a5fa7a553ce
+:ID: 01a29b43-a504-7d12-9cad-1a9979c3b5dd
 :CREATED: [2026-01-05 Mon 09:04]
 :END:
 Books, and what I think of them while they are fresh.
-** [[id:01a2907f-0817-7919-82ca-8f11409894eb][The Salt Cartographer]]
-** [[id:01a2907f-0819-7d13-b645-ea509487315f][A Field Guide to Quiet Rooms]]
-** [[id:01a2907f-081b-761c-b7bb-5d446fd39113][Paper Weather]]
-** [[id:01a2907f-081c-73f4-be86-8cd037f153bb][The Long Afternoon of Henri Voss]]
-** [[id:01a2907f-081e-7637-abe1-6dc33a66312f][Small Systems]]
-** [[id:01a2907f-081e-7e78-9d4c-767023405c86][On Looking Slowly]]
-** [[id:01a2907f-081f-753c-b003-f108683decca][The Typographer's Daughter]]
-** [[id:01a2907f-0820-7118-89a8-a4a3b692f688][Maps of Nowhere]]
-** [[id:01a2907f-0821-7d99-a5ba-dec3257cc285][Letters from a Lighthouse]]
 ** Books I am reading
 :PROPERTIES:
-:ID: 01a2907f-0823-7d92-b32f-f7b2ab25c36b
+:ID: 01a29b43-a509-7a63-ad4b-62c489a7734e
 :CREATED: [2026-10-09 Fri 08:00]
 :KIND: search
 :QUERY: {"filter":{"kind":"all","children":[{"kind":"tag","op":"has-any","tags":["book"]},{"kind":"property","key":"Status","op":"has-any","values":[{"type":"free","raw":"Reading"}]}]}}
 :END:
-** Books waiting
+** [[id:01a29b43-a50a-7031-88c2-fbb9e14c9515][A Field Guide to Quiet Rooms]]
+** On the shelf
 :PROPERTIES:
-:ID: 01a2907f-0823-71b9-962e-c675fe76718a
+:ID: 01a29b43-a50d-7b04-abf5-dc0443161063
+:CREATED: [2026-01-05 Mon 09:06]
+:END:
+*** [[id:01a29b43-a50d-766c-bb0a-20d3c0bbe329][The Salt Cartographer]]
+*** [[id:01a29b43-a50f-76aa-bb9d-556286bed50e][Paper Weather]]
+*** [[id:01a29b43-a510-788c-a041-0f1c6525cb46][The Long Afternoon of Henri Voss]]
+*** [[id:01a29b43-a512-70b5-83d3-ca94ebb6deb9][Small Systems]]
+*** [[id:01a29b43-a513-7780-ba05-101161de1ee6][On Looking Slowly]]
+*** [[id:01a29b43-a514-74ab-aac2-1ad100bf25e6][The Typographer's Daughter]]
+*** [[id:01a29b43-a515-7737-bc30-a1814be31710][Maps of Nowhere]]
+*** [[id:01a29b43-a515-7d9b-9dce-a6525c33175d][Letters from a Lighthouse]]
+*** Books waiting
+:PROPERTIES:
+:ID: 01a29b43-a518-750e-bc3e-0bec030b34b6
 :CREATED: [2026-10-09 Fri 08:05]
 :KIND: search
 :QUERY: {"filter":{"kind":"all","children":[{"kind":"tag","op":"has-any","tags":["book"]},{"kind":"property","key":"Status","op":"has-any","values":[{"type":"free","raw":"To read"}]}]}}
 :END:
 * Projects
 :PROPERTIES:
-:ID: 01a2907f-0813-7226-9ced-4784d23699e0
+:ID: 01a29b43-a504-7718-9d1f-73dad33758dd
 :CREATED: [2026-01-05 Mon 09:09]
 :END:
 Anything with a date and a person waiting on it.
-** [[id:01a2907f-0824-7190-b180-6129e6c0cbb0][Quiet Rooms catalogue]]
-** [[id:01a2907f-0827-70de-8352-457d1bea1f72][Shopfront lettering survey]]
-** [[id:01a2907f-082a-7990-8ea7-af9406e67af3][Studio website refresh]]
-** [[id:01a2907f-082c-784f-9b44-ef02568decc0][Autumn zine]]
+** [[id:01a29b43-a519-71a2-9fd3-c9935df4dfc6][Quiet Rooms catalogue]]
+** [[id:01a29b43-a51c-7d6c-beef-ca4653090257][Shopfront lettering survey]]
+** [[id:01a29b43-a51f-7003-bb51-38358eab7a3d][Studio website refresh]]
+** [[id:01a29b43-a520-7527-b7e7-8b5fd778bb9c][Autumn zine]]
 ** Open tasks
 :PROPERTIES:
-:ID: 01a2907f-0830-7d8b-92ac-f80839e9ff82
+:ID: 01a29b43-a525-7d9a-b5ca-1277aeb4f786
 :CREATED: [2026-10-20 Tue 08:00]
 :KIND: search
 :QUERY: {"filter":{"kind":"task","state":"todo"}}
 :END:
 ** Projects with a date ahead
 :PROPERTIES:
-:ID: 01a2907f-0831-77b2-9b08-7fb649a33c0b
+:ID: 01a29b43-a525-72d0-bbc3-c06cbbbc71e0
 :CREATED: [2026-10-20 Tue 08:05]
 :KIND: search
 :QUERY: {"filter":{"kind":"all","children":[{"kind":"tag","op":"has-any","tags":["project"]},{"kind":"property","key":"Due","op":"gte","values":[{"type":"date","raw":"","dateConstant":"today"}]}]}}
 :END:
-* Ideas
-:PROPERTIES:
-:ID: 01a2907f-0813-720d-963c-5f32a471be7c
-:CREATED: [2026-01-05 Mon 09:15]
-:END:
-** [[id:01a2907f-0831-720c-a1a6-fc83adaed1ef][A newsletter about small signage]]
-** [[id:01a2907f-0832-761c-9d7c-403d649dbfc8][A reading log that draws itself]]
-** [[id:01a2907f-0832-7723-84a2-10383893397f][Ask Elio Brandt if he would teach a one-day lettering workshop]]
-** [[id:01a2907f-0832-705c-9bba-456b31604967][Rooms that sound different]]
-** [[id:01a2907f-0833-706c-a44a-50f5d03e2d75][A one-page map of every bench I have sat on]]
 * Trips
 :PROPERTIES:
-:ID: 01a2907f-0813-7ef5-8bf1-59fa45dce90b
-:CREATED: [2026-01-05 Mon 09:22]
+:ID: 01a29b43-a505-7ac8-9782-2b7c07de1ade
+:CREATED: [2026-01-05 Mon 09:15]
 :END:
 ** Walking in the Dolomites, September
 :PROPERTIES:
-:ID: 01a2907f-0833-72b7-b8e0-95e78403d129
+:ID: 01a29b43-a528-710f-9c80-6e46f6d49366
 :CREATED: [2026-06-12 Fri 20:00]
 :END:
-*** Before we go
-:PROPERTIES:
-:ID: 01a2907f-0833-77fc-ac33-87e1329c7d27
-:CREATED: [2026-06-12 Fri 20:07]
-:END:
-**** [[id:01a2907f-0833-78d5-b54b-e906ed12f6b7][Book the first two huts]]
-**** [[id:01a2907f-0833-738f-a9d5-a03cdec3938b][Break in the boots]]
-**** [[id:01a2907f-0834-7dbc-b36f-26aa1fabca0c][Download the offline maps]]
 *** Budget (euros)
 :PROPERTIES:
-:ID: 01a2907f-0834-7b36-a01e-814f70bc58df
-:CREATED: [2026-06-12 Fri 20:24]
+:ID: 01a29b43-a528-73e8-a53a-c0b67282f79e
+:CREATED: [2026-06-12 Fri 20:07]
 :END:
 **** Train =86
 :PROPERTIES:
-:ID: 01a2907f-0834-786b-b698-cf74a79eb260
-:CREATED: [2026-06-12 Fri 20:30]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a528-7d8e-bfaf-b960237f1927
+:CREATED: [2026-06-12 Fri 20:10]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 **** Huts =240
 :PROPERTIES:
-:ID: 01a2907f-0835-74cd-91b6-6ce50a7dab78
-:CREATED: [2026-06-12 Fri 20:37]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a529-7e11-bc8a-1ab1c3c7f358
+:CREATED: [2026-06-12 Fri 20:14]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 **** Food =130
 :PROPERTIES:
-:ID: 01a2907f-0835-7f2c-84ad-0787c90d8c96
-:CREATED: [2026-06-12 Fri 20:40]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a529-7f7c-b6dc-674dd1912bbe
+:CREATED: [2026-06-12 Fri 20:19]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 **** Odds and ends =35
 :PROPERTIES:
-:ID: 01a2907f-0836-7a48-8bd3-e97100ff9e41
-:CREATED: [2026-06-12 Fri 20:44]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a52a-7d7c-aa3a-9788a279efa3
+:CREATED: [2026-06-12 Fri 20:25]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 **** Total =SUM(ABOVE)
 :PROPERTIES:
-:ID: 01a2907f-0836-7f4f-b1b6-20a56f7ffb62
-:CREATED: [2026-06-12 Fri 20:49]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a52b-7b43-a5e4-07459a48bd0d
+:CREATED: [2026-06-12 Fri 20:32]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
+*** Before we go
+:PROPERTIES:
+:ID: 01a29b43-a52b-70a4-b825-7f7ab7b26ae1
+:CREATED: [2026-06-12 Fri 20:35]
+:END:
+**** [[id:01a29b43-a52c-7682-82ae-2a62a2e00303][Book the first two huts]]
+**** [[id:01a29b43-a52c-7658-8ce8-5e29afec5bed][Break in the boots]]
+**** [[id:01a29b43-a52c-7eba-9d95-90df232c6474][Download the offline maps]]
 *** Pack list: map, whistle, two pairs of socks, the small notebook
 :PROPERTIES:
-:ID: 01a2907f-0837-7977-baf7-cc5fc45228b8
-:CREATED: [2026-06-12 Fri 20:55]
+:ID: 01a29b43-a52d-7967-bb51-89e3a46ae23c
+:CREATED: [2026-06-12 Fri 20:57]
 :END:
 Nothing that needs charging, apart from the phone.
+* Ideas
+:PROPERTIES:
+:ID: 01a29b43-a505-7eac-9df1-3e6f781d5f50
+:CREATED: [2026-01-05 Mon 09:22]
+:END:
+** [[id:01a29b43-a526-7bdc-977e-991a33d01405][A newsletter about small signage]]
+** [[id:01a29b43-a527-7084-b3a5-f86d6c7d6d1b][A reading log that draws itself]]
+** [[id:01a29b43-a527-786e-8dde-6c0a27f31b84][Ask Elio Brandt if he would teach a one-day lettering workshop]]
+** [[id:01a29b43-a527-7f44-beae-a6d621650d1f][Rooms that sound different]]
+** [[id:01a29b43-a528-7213-a59f-b0322356945d][A one-page map of every bench I have sat on]]
 * People
 :PROPERTIES:
-:ID: 01a2907f-0813-717f-b404-2bb5215a7988
+:ID: 01a29b43-a505-7782-8613-174f893067c9
 :CREATED: [2026-01-05 Mon 09:25]
 :END:
-** [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]]
-** [[id:01a2907f-0815-7ed2-b5fb-b02cab3295aa][Elio Brandt]]
-** [[id:01a2907f-0816-7622-b4b0-b765506d6e4e][Sunniva Aalto]]
-** [[id:01a2907f-0816-7ecd-a32f-e76ffa921cbd][Dev Chaudhry]]
-** [[id:01a2907f-0817-72bb-ad00-adfaf72524d0][Noor Haddad]]
+** [[id:01a29b43-a505-7988-ada1-59c3c741a0c1][Marta Okonkwo]]
+** [[id:01a29b43-a507-7aaf-8c63-b9e85fa8a063][Elio Brandt]]
+** [[id:01a29b43-a508-70f6-a3ba-201d76aa861d][Sunniva Aalto]]
+** [[id:01a29b43-a508-7883-8203-79c7478724e9][Dev Chaudhry]]
+** [[id:01a29b43-a509-79d6-9554-f9f52f9b0013][Noor Haddad]]
 * Looking back
 :PROPERTIES:
-:ID: 01a2907f-0813-7561-b538-96898963b545
+:ID: 01a29b43-a505-707b-82cb-b6112a062560
 :CREATED: [2026-01-05 Mon 09:29]
 :END:
 ** Four books I would hand to anyone
 :PROPERTIES:
-:ID: 01a2907f-0837-745a-91d4-a08fefad8560
-:CREATED: [2026-12-18 Fri 19:07]
+:ID: 01a29b43-a52d-7b1b-a2d0-4c5bd25f9841
+:CREATED: [2026-12-18 Fri 19:03]
 :END:
-*** [[ref:01a2907f-0819-7d13-b645-ea509487315f][A Field Guide to Quiet Rooms]]
-*** [[ref:01a2907f-0817-7919-82ca-8f11409894eb][The Salt Cartographer]]
-*** [[ref:01a2907f-081c-73f4-be86-8cd037f153bb][The Long Afternoon of Henri Voss]]
-*** And whatever [[id:01a2907f-0817-72bb-ad00-adfaf72524d0][Noor Haddad]] recommends next
+*** [[ref:01a29b43-a50a-7031-88c2-fbb9e14c9515][A Field Guide to Quiet Rooms]]
+*** [[ref:01a29b43-a50d-766c-bb0a-20d3c0bbe329][The Salt Cartographer]]
+*** [[ref:01a29b43-a510-788c-a041-0f1c6525cb46][The Long Afternoon of Henri Voss]]
+*** And whatever [[id:01a29b43-a509-79d6-9554-f9f52f9b0013][Noor Haddad]] recommends next
 :PROPERTIES:
-:ID: 01a2907f-0838-795f-8e4f-14e0b1edaded
+:ID: 01a29b43-a52d-7070-ac9b-13751874f08a
 :CREATED: [2026-12-18 Fri 19:25]
 :END:
 ** What I want less of next year: meetings with no end time
 :PROPERTIES:
-:ID: 01a2907f-0838-7922-b62c-13cf48fd7b8b
-:CREATED: [2026-12-18 Fri 19:32]
+:ID: 01a29b43-a52d-72f4-a0f2-93ed8e03ac35
+:CREATED: [2026-12-18 Fri 19:28]
 :END:
 ** What I want more of: long afternoons with one project
 :PROPERTIES:
-:ID: 01a2907f-0838-79cc-9376-e1ebbe6650ae
-:CREATED: [2026-12-18 Fri 19:35]
+:ID: 01a29b43-a52d-782d-a584-bdb92dd3e34b
+:CREATED: [2026-12-18 Fri 19:32]
 :END:

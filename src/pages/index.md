@@ -17,7 +17,7 @@ Your notes stay as plain files in a local folder. Aleph is free and open source.
 
 <div class="hero-shot">
 
-![The Notebook as an outline: nested rows with tags, task counts and saved searches](screenshots/home "shot")
+![The Notebook as an outline: a saved search showing the books being read, a book with a quote under it, a project with its fields and tasks, a code snippet, and a trip budget added up by formulas](screenshots/home "shot")
 
 </div>
 

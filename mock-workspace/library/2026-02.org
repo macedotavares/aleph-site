@@ -1,6 +1,6 @@
 * A Field Guide to Quiet Rooms  :book:
 :PROPERTIES:
-:ID: 01a2907f-0819-7d13-b645-ea509487315f
+:ID: 01a29b43-a50a-7031-88c2-fbb9e14c9515
 :CREATED: [2026-02-16 Mon 21:00]
 :END:
 The best thing I read this year. I keep quoting it.
@@ -8,48 +8,53 @@ The best thing I read this year. I keep quoting it.
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Tobias Renner
 :PROPERTIES:
-:ID: 01a2907f-081a-723d-a9de-f2627cc585c8
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50a-7c8f-961b-91d7c30069c2
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0804-7418-acfc-f59fe59c54df][Done]]
-*** [[id:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f4-71ac-b7e4-195d25ac5b14][Done]]
+*** [[id:01a29b43-a4f4-7cb9-9d5d-c80ee6d7799d][Rating]]
 **** 5
 :PROPERTIES:
-:ID: 01a2907f-081a-7854-b2cd-7631754e80fd
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50b-7dc4-a0ca-8ddb03d12565
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
+*** [[id:01a29b43-a4f5-79c9-b7b3-7dc706aa8d50][Finished]]
 **** <2026-03-29 Sun>
 :PROPERTIES:
-:ID: 01a2907f-081b-7a7d-a248-b9ca276ed537
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50c-7d03-a913-7b31ebcf450f
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-** Chapter 4, on listening to a room before you design for it
+** 
 :PROPERTIES:
-:ID: 01a2907f-0821-7c8e-b51c-9cede9b39d61
+:ID: 01a29b43-a516-7b85-9cb0-c43077bc1e8b
 :CREATED: [2026-03-29 Sun 21:35]
+:UPDATED: [2026-12-22 Tue 01:00]
+:KIND: quote
 :END:
+#+begin_quote
+A room is a set of invitations. The window seat asks you to stay a while, and the hallway asks you to keep going.
+#+end_quote
 ** Things to try in the catalogue
 :PROPERTIES:
-:ID: 01a2907f-0822-770c-95e2-a9299839ee4c
+:ID: 01a29b43-a517-7537-b469-3c35d94f717d
 :CREATED: [2026-03-29 Sun 21:41]
 :END:
 *** Let each page breathe: one image, one sentence
 :PROPERTIES:
-:ID: 01a2907f-0822-79e4-b293-d979be503ba3
+:ID: 01a29b43-a517-7d59-8dfd-679f979d4a72
 :CREATED: [2026-03-29 Sun 21:48]
 :END:
 *** Print the captions smaller than feels safe
 :PROPERTIES:
-:ID: 01a2907f-0822-720e-9057-0890240b6dfc
+:ID: 01a29b43-a517-775c-b171-150b4f5916a5
 :CREATED: [2026-03-29 Sun 21:51]
 :END:
 *** Leave the last spread empty on purpose
 :PROPERTIES:
-:ID: 01a2907f-0822-7e62-8f37-1b526b733def
+:ID: 01a29b43-a517-7595-bded-c66d02db40b0
 :CREATED: [2026-03-29 Sun 21:55]
 :END:

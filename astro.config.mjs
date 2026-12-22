@@ -5,6 +5,13 @@ import { BASE, SITE } from './site.config.mjs'
 
 const PAGES = resolve('src/pages')
 const ILLUSTRATIONS = resolve('src/illustrations')
+const PUBLIC = resolve('public')
+
+// A PNG's width and height, from its header, so a screenshot keeps its own shape while it loads.
+function pngSize(file) {
+  const head = readFileSync(file).subarray(16, 24)
+  return { width: head.readUInt32BE(0), height: head.readUInt32BE(4) }
+}
 
 // What a Markdown link or picture becomes, so you write the simplest address:
 // - [Download](./download), [Roadmap](roadmap.md) or [Guide](/guide) all reach the page, whatever the
@@ -42,8 +49,12 @@ function links() {
           // A screenshot: ![What it shows](screenshots/graph "shot") draws public/screenshots/graph-light.png,
           // and graph-dark.png when the theme is dark (the visitor's choice in the footer, or else their screen's).
           const alt = String(node.alt ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+          const size = theme => {
+            const { width, height } = pngSize(resolve(PUBLIC, node.url.slice(BASE.length + 1) + `-${theme}.png`))
+            return `width="${width}" height="${height}"`
+          }
           node.type = 'html'
-          node.value = `<span class="shot"><img class="for-light" src="${node.url}-light.png" alt="${alt}" width="1600" height="1025" loading="lazy"><img class="for-dark" src="${node.url}-dark.png" alt="${alt}" width="1600" height="1025" loading="lazy"></span>`
+          node.value = `<span class="shot"><img class="for-light" src="${node.url}-light.png" alt="${alt}" ${size('light')} loading="lazy"><img class="for-dark" src="${node.url}-dark.png" alt="${alt}" ${size('dark')} loading="lazy"></span>`
           return
         }
         if (node.type === 'link' && (node.title === 'primary' || node.title === 'secondary')) {

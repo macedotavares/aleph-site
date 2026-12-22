@@ -4,7 +4,7 @@
 // into a throwaway index, run each op through Aleph's services, render the files with Aleph's
 // serializer, check a second load gives the same files, write what changed), and adds the few ops
 // that tool has no word for: a calendar day, a clone, a field whose values are nodes, a formula, a
-// tag that makes tasks and a tag colour. Run it through build-mock-workspace.mjs.
+// quote or code block, a tag that makes tasks and a tag colour. Run it through build-mock-workspace.mjs.
 //
 //   tsx mock-workspace-driver.ts <aleph repo> <workspace folder> <ops.json>
 //
@@ -13,6 +13,7 @@
 //   { op: 'clone', id, to, at? }                                        a second place for a node (a clone)
 //   { op: 'define', …, values: 'nodes' | 'fixed', setBy: 'formula' }    a field's values are nodes / a formula sets it
 //   { op: 'formula', id, text }                                         the node becomes a formula row
+//   { op: 'kind', id, kind }                                            the node becomes a quote or a code block, its text kept
 //   { op: 'field-formula', field, text }                                the formula of a field set by one
 //   { op: 'tag-task', tag }                                             the tag makes its nodes tasks
 //   { op: 'tag-color', tag, color }                                     one of Aleph's twelve names
@@ -131,6 +132,11 @@ function extra(ctx: Ctx, op: any, named: Map<string, string>): string | null {
       setBlockKind(ctx, id, 'formula')
       updateBlock(ctx, id, op.text, null)
       return `formula ${id}: ${op.text}`
+    }
+    case 'kind': {
+      const id = ref(op.id)
+      setBlockKind(ctx, id, op.kind)
+      return `${op.kind} ${id}`
     }
     case 'tag-task': {
       const tagId = findOrCreateTagBlock(ctx, op.tag, Date.now())

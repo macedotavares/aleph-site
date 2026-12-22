@@ -8,13 +8,13 @@
 :END:
 ** Notebook check: eleven books so far this year, nine of them good.
 :PROPERTIES:
-:ID: 01a2907f-0844-7408-88df-7e2c0ae9ff87
-:CREATED: [2026-12-03 Thu 08:22]
+:ID: 01a29b43-a53b-7a96-8e4f-d144741d751b
+:CREATED: [2026-12-03 Thu 08:18]
 :END:
-** Reading group at [[id:01a2907f-0817-72bb-ad00-adfaf72524d0][Noor Haddad]]'s. We argued about endings for an hour.
+** Reading group at [[id:01a29b43-a509-79d6-9554-f9f52f9b0013][Noor Haddad]]'s. We argued about endings for an hour.
 :PROPERTIES:
-:ID: 01a2907f-0844-7620-ab04-22069ef241cf
-:CREATED: [2026-12-03 Thu 08:25]
+:ID: 01a29b43-a53b-71df-9147-1112343c5b35
+:CREATED: [2026-12-03 Thu 08:22]
 :END:
 * 2026-12-17 Thursday
 :PROPERTIES:
@@ -22,119 +22,119 @@
 :END:
 ** Morning pages
 :PROPERTIES:
-:ID: 01a2907f-0845-7721-9c02-7e488dd14ee8
-:CREATED: [2026-12-17 Thu 07:43]
-:MADE_AT: [[id:01a2907f-0851-7734-86e4-1968bc1426d6]]
+:ID: 01a29b43-a53c-7322-a0a8-2b229de8c47e
+:CREATED: [2026-12-17 Thu 07:44]
+:MADE_AT: [[id:01a29b43-a547-7503-809a-d5e4648bbb73]]
 :END:
 *** Dark at half seven. Tea, then the window, then the page.
 :PROPERTIES:
-:ID: 01a2907f-0845-79b5-9509-5f42cf4638e0
-:CREATED: [2026-12-17 Thu 07:47]
+:ID: 01a29b43-a53c-7017-a3a3-8c6f7a4fb05a
+:CREATED: [2026-12-17 Thu 07:49]
 :END:
 *** The catalogue is nearly there. I can feel it in the way I keep rearranging the same three images.
 :PROPERTIES:
-:ID: 01a2907f-0845-774e-ab86-e4512c806de2
-:CREATED: [2026-12-17 Thu 07:52]
+:ID: 01a29b43-a53c-7152-becc-5729b6ff56ca
+:CREATED: [2026-12-17 Thu 07:55]
 :END:
 *** Note to self: stop adding, start removing.
 :PROPERTIES:
-:ID: 01a2907f-0845-77e6-9cf2-c8bd7ca77c3f
-:CREATED: [2026-12-17 Thu 07:58]
+:ID: 01a29b43-a53c-7057-b1f4-2a16ac1a52e8
+:CREATED: [2026-12-17 Thu 08:02]
 :END:
-** Catalogue call with [[id:01a2907f-0813-7077-a973-9c4111e70ace][Marta Okonkwo]]
+** Catalogue call with [[id:01a29b43-a505-7988-ada1-59c3c741a0c1][Marta Okonkwo]]
 :PROPERTIES:
-:ID: 01a2907f-0845-75a3-8a4e-b0b5a84d8fe9
-:CREATED: [2026-12-17 Thu 10:07]
+:ID: 01a29b43-a53c-7c95-b11e-643aac633f64
+:CREATED: [2026-12-17 Thu 10:03]
 :END:
 Thirty minutes, and she had read everything.
 *** She likes the uncoated stock and the quiet cover
 :PROPERTIES:
-:ID: 01a2907f-0845-7d70-997f-3d2fb2a2a06c
-:CREATED: [2026-12-17 Thu 10:10]
+:ID: 01a29b43-a53c-72d6-9a6a-b11a756c6493
+:CREATED: [2026-12-17 Thu 10:07]
 :END:
 *** Wants the last spread empty, as I suggested
 :PROPERTIES:
-:ID: 01a2907f-0845-7912-95d3-1a71b33ea3b4
-:CREATED: [2026-12-17 Thu 10:14]
+:ID: 01a29b43-a53c-791f-bb62-244bea2b0fd9
+:CREATED: [2026-12-17 Thu 10:12]
 :END:
 *** Thinks the captions are too small. Test one at nine points before I argue.
 :PROPERTIES:
-:ID: 01a2907f-0845-73f0-98f6-be61424fbefe
-:CREATED: [2026-12-17 Thu 10:19]
+:ID: 01a29b43-a53c-7003-a9aa-6787a1d8db92
+:CREATED: [2026-12-17 Thu 10:18]
 :END:
 *** Follow-ups
 :PROPERTIES:
-:ID: 01a2907f-0846-78ac-af8c-0da449769083
+:ID: 01a29b43-a53c-7b88-8934-fa88abe0eb37
 :CREATED: [2026-12-17 Thu 10:25]
 :END:
-**** [[id:01a2907f-0826-79fb-b2ce-d6a16f513a07][Send the revised layout to Dev Chaudhry for a proof]]
-**** [[id:01a2907f-0846-7231-ba6d-b7cf4d48bcf6][Test captions at nine points]]
-**** [[id:01a2907f-0846-718a-91ff-50282559a6b9][Email Sunniva Aalto about the cover typeface]]
+**** [[id:01a29b43-a51b-7d1f-b59f-fcf489b45de3][Send the revised layout to Dev Chaudhry for a proof]]
+**** [[id:01a29b43-a53d-7ac9-a426-cf385ccc65a4][Test captions at nine points]]
+**** [[id:01a29b43-a53d-7fdf-aaa7-b8c8db2f03e2][Email Sunniva Aalto about the cover typeface]]
 ** Reading
 :PROPERTIES:
-:ID: 01a2907f-0846-72e0-9c75-13e114989dc5
+:ID: 01a29b43-a53e-7cfa-a33a-098a50e60647
+:CREATED: [2026-12-17 Thu 13:33]
+:END:
+*** Chapter 6 of [[id:01a29b43-a512-70b5-83d3-ca94ebb6deb9][Small Systems]]: the rule nobody wrote down is the one everybody follows.
+:PROPERTIES:
+:ID: 01a29b43-a53e-7053-9cb6-94345a413050
 :CREATED: [2026-12-17 Thu 13:37]
 :END:
-*** Chapter 6 of [[id:01a2907f-081e-7637-abe1-6dc33a66312f][Small Systems]]: the rule nobody wrote down is the one everybody follows.
+*** Added [[id:01a29b43-a513-7780-ba05-101161de1ee6][On Looking Slowly]] to the pile for the holidays.
 :PROPERTIES:
-:ID: 01a2907f-0847-736e-a2a2-f1ac25f857ba
-:CREATED: [2026-12-17 Thu 13:40]
+:ID: 01a29b43-a53e-7f64-ae52-5837772bf43b
+:CREATED: [2026-12-17 Thu 13:42]
 :END:
-*** Added [[id:01a2907f-081e-7e78-9d4c-767023405c86][On Looking Slowly]] to the pile for the holidays.
+** An idea on the walk home: [[id:01a29b43-a527-7084-b3a5-f86d6c7d6d1b][A reading log that draws itself]]
 :PROPERTIES:
-:ID: 01a2907f-0847-71ce-8e52-b37d2b7fa055
-:CREATED: [2026-12-17 Thu 13:44]
-:END:
-** An idea on the walk home: [[id:01a2907f-0832-761c-9d7c-403d649dbfc8][A reading log that draws itself]]
-:PROPERTIES:
-:ID: 01a2907f-0847-7951-b6cc-b64da9d05b3d
-:CREATED: [2026-12-17 Thu 16:25]
+:ID: 01a29b43-a53e-7a88-80e9-e9134cab9569
+:CREATED: [2026-12-17 Thu 16:26]
 :END:
 ** Hours on the catalogue this week
 :PROPERTIES:
-:ID: 01a2907f-0847-74d6-be2e-f9e905f92580
-:CREATED: [2026-12-17 Thu 16:31]
+:ID: 01a29b43-a53e-76ab-8f6d-3040c72e2fd3
+:CREATED: [2026-12-17 Thu 16:33]
 :END:
 *** Monday =3.5
 :PROPERTIES:
-:ID: 01a2907f-0847-73bc-a66c-44d5a99c9f68
-:CREATED: [2026-12-17 Thu 16:38]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a53e-7945-89b1-9d2c7192d7a4
+:CREATED: [2026-12-17 Thu 16:36]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 *** Tuesday =4
 :PROPERTIES:
-:ID: 01a2907f-0848-730a-aa3c-2de6b0421eba
-:CREATED: [2026-12-17 Thu 16:41]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a53f-733c-b59f-f251287752a2
+:CREATED: [2026-12-17 Thu 16:40]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 *** Wednesday =2.5
 :PROPERTIES:
-:ID: 01a2907f-0848-71ee-88e2-b2002a73acee
+:ID: 01a29b43-a53f-74e5-bc9f-e2af625b492e
 :CREATED: [2026-12-17 Thu 16:45]
-:UPDATED: [2026-12-19 Sat 22:49]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 *** Thursday =5
 :PROPERTIES:
-:ID: 01a2907f-0849-78bb-9347-c6e9333b3326
-:CREATED: [2026-12-17 Thu 16:50]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a540-72e6-a57e-fa3b19e631f6
+:CREATED: [2026-12-17 Thu 16:51]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 *** Total =SUM(ABOVE)
 :PROPERTIES:
-:ID: 01a2907f-0849-7514-99bb-434c0ad47efd
-:CREATED: [2026-12-17 Thu 16:56]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a541-7bc6-9bd7-f36bf5a96417
+:CREATED: [2026-12-17 Thu 16:58]
+:UPDATED: [2026-12-22 Tue 01:00]
 :KIND: formula
 :END:
 ** TODO Bought oranges
 :PROPERTIES:
-:ID: 01a2907f-084a-7bb4-b941-83253f9bd904
-:CREATED: [2026-12-17 Thu 17:03]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a541-7282-b2ec-53080c3ea908
+:CREATED: [2026-12-17 Thu 17:01]
+:UPDATED: [2026-12-22 Tue 01:00]
 :END:
 * 2026-12-18 Friday
 :PROPERTIES:
@@ -142,13 +142,13 @@ Thirty minutes, and she had read everything.
 :END:
 ** Quiet day. Laid out spreads 5 to 8 and left them alone overnight.
 :PROPERTIES:
-:ID: 01a2907f-084a-7379-88d4-d4842707c2c4
-:CREATED: [2026-12-18 Fri 08:18]
+:ID: 01a29b43-a542-71dd-9101-4f864b399487
+:CREATED: [2026-12-18 Fri 08:19]
 :END:
-** Asked [[id:01a2907f-0815-7ed2-b5fb-b02cab3295aa][Elio Brandt]] if the lettering survey can move to February. He said yes.
+** Asked [[id:01a29b43-a507-7aaf-8c63-b9e85fa8a063][Elio Brandt]] if the lettering survey can move to February. He said yes.
 :PROPERTIES:
-:ID: 01a2907f-084a-7126-8482-8d7752621236
-:CREATED: [2026-12-18 Fri 08:22]
+:ID: 01a29b43-a542-7c43-a713-b32d1bdb8cd1
+:CREATED: [2026-12-18 Fri 08:24]
 :END:
 * 2026-12-19 Saturday
 :PROPERTIES:
@@ -156,12 +156,12 @@ Thirty minutes, and she had read everything.
 :END:
 ** Saturday. Market, then the long walk, then a proper look at the proof.
 :PROPERTIES:
-:ID: 01a2907f-084b-79f2-a07a-5be9000dc437
-:CREATED: [2026-12-19 Sat 08:20]
+:ID: 01a29b43-a543-7a8b-ab8d-3f1e4a0c1367
+:CREATED: [2026-12-19 Sat 08:21]
 :END:
-** TODO Pick up the proof from [[id:01a2907f-0816-7ecd-a32f-e76ffa921cbd][Dev Chaudhry]]
+** TODO Pick up the proof from [[id:01a29b43-a508-7883-8203-79c7478724e9][Dev Chaudhry]]
 :PROPERTIES:
-:ID: 01a2907f-084b-7b7d-9cc1-41f40eca3934
-:CREATED: [2026-12-19 Sat 08:26]
-:UPDATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a543-7850-b173-b1458c969fed
+:CREATED: [2026-12-19 Sat 08:28]
+:UPDATED: [2026-12-22 Tue 01:00]
 :END:

@@ -1,6 +1,6 @@
 * Marta Okonkwo  :person:
 :PROPERTIES:
-:ID: 01a2907f-0813-7077-a973-9c4111e70ace
+:ID: 01a29b43-a505-7988-ada1-59c3c741a0c1
 :CREATED: [2026-01-07 Wed 10:04]
 :END:
 Prefers email in the mornings. Likes a proof on paper.
@@ -8,45 +8,45 @@ Prefers email in the mornings. Likes a proof on paper.
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
+*** [[id:01a29b43-a4f7-7f66-a446-341b1fb8859b][Role]]
 **** Curator, Quiet Rooms
 :PROPERTIES:
-:ID: 01a2907f-0814-7eba-9654-4d2a074fc93e
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a506-707d-92b9-503dbfa42640
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Elio Brandt  :person:
 :PROPERTIES:
-:ID: 01a2907f-0815-7ed2-b5fb-b02cab3295aa
+:ID: 01a29b43-a507-7aaf-8c63-b9e85fa8a063
 :CREATED: [2026-01-07 Wed 10:08]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
+*** [[id:01a29b43-a4f7-7f66-a446-341b1fb8859b][Role]]
 **** Sign painter
 :PROPERTIES:
-:ID: 01a2907f-0815-77c9-9511-28a81fff9a2c
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a507-7862-9afb-f811c37bf928
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Sunniva Aalto  :person:
 :PROPERTIES:
-:ID: 01a2907f-0816-7622-b4b0-b765506d6e4e
+:ID: 01a29b43-a508-70f6-a3ba-201d76aa861d
 :CREATED: [2026-01-07 Wed 10:12]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
+*** [[id:01a29b43-a4f7-7f66-a446-341b1fb8859b][Role]]
 **** Typographer
 :PROPERTIES:
-:ID: 01a2907f-0816-7b2a-830c-368817ac1aaf
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a508-7bda-8884-86fe6f0b616d
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Dev Chaudhry  :person:
 :PROPERTIES:
-:ID: 01a2907f-0816-7ecd-a32f-e76ffa921cbd
+:ID: 01a29b43-a508-7883-8203-79c7478724e9
 :CREATED: [2026-01-07 Wed 10:16]
 :END:
 Closed on Mondays. Proofs take two days.
@@ -54,58 +54,58 @@ Closed on Mondays. Proofs take two days.
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
+*** [[id:01a29b43-a4f7-7f66-a446-341b1fb8859b][Role]]
 **** Printer
 :PROPERTIES:
-:ID: 01a2907f-0816-72a3-ab5a-3075f64f68fe
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a508-7382-bab5-29e9c51a6f62
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * Noor Haddad  :person:
 :PROPERTIES:
-:ID: 01a2907f-0817-72bb-ad00-adfaf72524d0
+:ID: 01a29b43-a509-79d6-9554-f9f52f9b0013
 :CREATED: [2026-01-07 Wed 10:20]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0806-714d-8e54-9640069ffe13][Role]]
+*** [[id:01a29b43-a4f7-7f66-a446-341b1fb8859b][Role]]
 **** Reading group
 :PROPERTIES:
-:ID: 01a2907f-0817-7046-9d1e-0bd6f9cc64e7
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a509-7885-b701-5d7083fa2091
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 * The Salt Cartographer  :book:
 :PROPERTIES:
-:ID: 01a2907f-0817-7919-82ca-8f11409894eb
+:ID: 01a29b43-a50d-766c-bb0a-20d3c0bbe329
 :CREATED: [2026-01-12 Mon 20:10]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Ilse Marchetti
 :PROPERTIES:
-:ID: 01a2907f-0817-7847-96b9-1c830fa7c97b
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50d-7b66-a01a-aaab1a234c65
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0804-7418-acfc-f59fe59c54df][Done]]
-*** [[id:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f4-71ac-b7e4-195d25ac5b14][Done]]
+*** [[id:01a29b43-a4f4-7cb9-9d5d-c80ee6d7799d][Rating]]
 **** 4
 :PROPERTIES:
-:ID: 01a2907f-0818-7804-954f-d6014102a7ee
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50e-7d7e-9f3a-b9841211e32a
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
+*** [[id:01a29b43-a4f5-79c9-b7b3-7dc706aa8d50][Finished]]
 **** <2026-02-14 Sat>
 :PROPERTIES:
-:ID: 01a2907f-0819-7914-be48-2ece0ddb6457
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50e-7f10-8fd7-2a99edd3fece
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 ** The map of the salt marsh on page 90 is worth the price alone.
 :PROPERTIES:
-:ID: 01a2907f-0823-7385-bdf3-dd344464f557
+:ID: 01a29b43-a518-71cd-9619-02bc6f619a0c
 :CREATED: [2026-02-14 Sat 21:06]
 :END:

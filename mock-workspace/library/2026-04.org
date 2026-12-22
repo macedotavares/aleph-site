@@ -1,74 +1,74 @@
 * Paper Weather  :book:
 :PROPERTIES:
-:ID: 01a2907f-081b-761c-b7bb-5d446fd39113
+:ID: 01a29b43-a50f-76aa-bb9d-556286bed50e
 :CREATED: [2026-04-02 Thu 22:15]
 :END:
 ** Properties
 :PROPERTIES:
 :KIND: properties
 :END:
-*** [[id:01a2907f-0801-7f78-b937-ac9c0096ce3d][Author]]
+*** [[id:01a29b43-a4f1-7523-9c54-01863a308481][Author]]
 **** Ada Okafor-Lind
 :PROPERTIES:
-:ID: 01a2907f-081b-7e5e-ac1f-cb8d52ebef94
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a50f-713c-981a-19ce9783e7de
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0802-7cb7-bcde-53ea1e783269][Status]]
-**** [[id:01a2907f-0804-7418-acfc-f59fe59c54df][Done]]
-*** [[id:01a2907f-0804-75e0-a16b-4436d8c013cd][Rating]]
+*** [[id:01a29b43-a4f2-7a43-9ce5-81b04cd5ed59][Status]]
+**** [[id:01a29b43-a4f4-71ac-b7e4-195d25ac5b14][Done]]
+*** [[id:01a29b43-a4f4-7cb9-9d5d-c80ee6d7799d][Rating]]
 **** 3
 :PROPERTIES:
-:ID: 01a2907f-081c-7947-8628-6797b43438f7
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a510-7822-9530-636e5e4b5e78
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
-*** [[id:01a2907f-0805-71e1-9543-789c6b783113][Finished]]
+*** [[id:01a29b43-a4f5-79c9-b7b3-7dc706aa8d50][Finished]]
 **** <2026-05-08 Fri>
 :PROPERTIES:
-:ID: 01a2907f-081c-7dae-93aa-bfeb989809b1
-:CREATED: [2026-12-19 Sat 22:49]
+:ID: 01a29b43-a510-71ef-9522-19a89134db97
+:CREATED: [2026-12-22 Tue 01:00]
 :END:
 ** Lovely sentences, thin plot. I would still read her next one.
 :PROPERTIES:
-:ID: 01a2907f-0823-7696-bfb3-b18e68b66ad6
+:ID: 01a29b43-a518-710b-9779-206b12e9c6e2
 :CREATED: [2026-05-08 Fri 22:05]
 :END:
 * A newsletter about small signage  :idea:
 :PROPERTIES:
-:ID: 01a2907f-0831-720c-a1a6-fc83adaed1ef
+:ID: 01a29b43-a526-7bdc-977e-991a33d01405
 :CREATED: [2026-04-18 Sat 08:30]
 :END:
 ** Format
 :PROPERTIES:
-:ID: 01a2907f-0831-705f-b894-a9f3ffd94d6b
-:CREATED: [2026-04-18 Sat 08:35]
+:ID: 01a29b43-a526-7e14-a7cb-699731e8f017
+:CREATED: [2026-04-18 Sat 08:36]
 :END:
 *** One street, one photograph, three hundred words
 :PROPERTIES:
-:ID: 01a2907f-0831-7040-9527-bcdb567d8ca8
-:CREATED: [2026-04-18 Sat 08:41]
+:ID: 01a29b43-a526-7196-a605-1e6ad90448d4
+:CREATED: [2026-04-18 Sat 08:43]
 :END:
 *** Monthly, never more
 :PROPERTIES:
-:ID: 01a2907f-0831-790a-a6ad-da636148793b
-:CREATED: [2026-04-18 Sat 08:48]
+:ID: 01a29b43-a526-746d-8007-ec9fe6d2bb13
+:CREATED: [2026-04-18 Sat 08:46]
 :END:
 ** Who it is for
 :PROPERTIES:
-:ID: 01a2907f-0831-7128-889d-14015f7adbeb
-:CREATED: [2026-04-18 Sat 08:51]
+:ID: 01a29b43-a526-72c7-96e1-695cfbf704ab
+:CREATED: [2026-04-18 Sat 08:50]
 :END:
 *** People who look up when they walk
 :PROPERTIES:
-:ID: 01a2907f-0831-79d3-8634-b81a42582c22
+:ID: 01a29b43-a526-792a-afc3-cdcfc5244c98
 :CREATED: [2026-04-18 Sat 08:55]
 :END:
 *** Sign painters, and the people who hire them
 :PROPERTIES:
-:ID: 01a2907f-0832-7e20-895b-35be4025b6e7
-:CREATED: [2026-04-18 Sat 09:00]
+:ID: 01a29b43-a526-7938-9407-c19559aac436
+:CREATED: [2026-04-18 Sat 09:01]
 :END:
 ** First issue: the baker with the hand-cut letters
 :PROPERTIES:
-:ID: 01a2907f-0832-74c0-a2cf-c41db3e219db
-:CREATED: [2026-04-18 Sat 09:06]
+:ID: 01a29b43-a526-78eb-bdcc-43f4f6146122
+:CREATED: [2026-04-18 Sat 09:08]
 :END:
