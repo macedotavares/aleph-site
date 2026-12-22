@@ -34,3 +34,8 @@ Also, it’s [free](#is-it-free).
 
 ## Where does the name come from?
 _El Aleph_ is a 1945 short story by Jorge Luis Borges. In it, a man is shown a small sphere that contains the whole universe, including itself and the man looking at it. The story has one of the most beautiful passages that I know (which happens to be a list).
+
+<!-- /accordion -->
+
+## Still have a question?
+[Get in touch](./about#get-in-touch).
