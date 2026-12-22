@@ -79,7 +79,7 @@ You can read PDFs inside Aleph. A passage you clip becomes a note of its own, wi
 ![An earlier version of a node, with buttons to step through versions and restore one](screenshots/crop-history "crop")
 
 ### History
-Aleph keeps the past versions of your notes. You can step back through the versions of a single node and restore the one you want.
+Aleph keeps the past versions of your notes. You can open any node's page as it was, step back through its versions, and restore the one you want.
 
 </div>
 
@@ -132,7 +132,6 @@ I'm also making an iPhone companion for quick captures and edits. It's coming so
 **Finding things**
 - **Command palette and slash commands.** Find any action by its name in one box, or type / in a node to pick one.
 - **Search by location.** When you turn on Locations in Settings, each new note records where you wrote it. A search for notes made in England then also finds the ones made in Bristol, because Aleph knows that Bristol is part of England.
-- **Time travel.** See a page as it was on a past date.
 - **Trash.** Deleted nodes wait in the Trash, and you can restore them from there.
 
 **Files and attachments**
