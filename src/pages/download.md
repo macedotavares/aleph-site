@@ -24,7 +24,7 @@ Aleph runs on Macs with Apple silicon (M1 or later), and Intel Macs aren't suppo
 
 Aleph works, and I use it every day, but it isn't finished. I make it on my own, and it changes often.
 
-- **You may meet bugs.** A few recent ones could lose something you had typed. I fix those first.
+- **You may meet bugs.** A few recent ones could lose something you had typed. I always fix those first.
 - **Keep a backup of your notes.** They're plain text files in a folder, so copying the folder is enough, and you can read them without Aleph.
 - **Tell me what breaks.** [Open an issue](https://github.com/macedotavares/aleph/issues) on GitHub.
 
