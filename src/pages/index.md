@@ -43,7 +43,7 @@ Show a block under several parents and edit it from any of them. A meeting note 
 ![Marta Okonkwo’s page: the notes that mention her, the project that names her as Client, and a mention with a Link this button, beside the graph of those notes](illustrations/surface "art")
 
 ### Notes turn up where you need them
-A person's page lists their meetings, a country lists its cities, and a book lists everyone who recommended it. The graph draws the whole web, and unlinked mentions suggest links you haven't made.
+Links work in both directions. A meeting note that links to a person also appears on that person's page. If you mention something without linking it, Aleph notices and offers to make the link. The graph shows which notes connect to which, and which have no links at all.
 
 </div>
 
