@@ -23,6 +23,8 @@ Your notes stay as plain files in a local folder. Aleph is free and open source.
 
 Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-first and text-based like [Obsidian](https://obsidian.md), and has a very special tagging system like [Tana](https://outliner.tana.inc/). Then there’s some more  magic sprinkled on top.
 
+## 4 things to know
+
 <div class="points">
 
 **Everything is a block.** A block can be a page, a tag, a field, a saved search, a link, a task, a formula, a quote, a code snippet, a trail between two nodes, or an attachment such as an image, a PDF, audio or video. Blocks nest inside other blocks without limit.
@@ -35,7 +37,9 @@ Aleph is a friendly outliner like [Workflowy](https://workflowy.com), local-firs
 
 </div>
 
-## More screenshots
+Check out the full list of [features](./features).
+
+## Some screenshots
 
 <div class="gallery">
 
@@ -64,5 +68,3 @@ Calendar and formulas
 Saved searches
 
 </div>
-
-See the full list on the [features page](./features).
