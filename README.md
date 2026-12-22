@@ -57,7 +57,7 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 
 ## Illustrations
 
-The drawings beside the home page's points are in `src/illustrations/`, one SVG each. A page shows one with `![What it shows](illustrations/blocks "art")`, and the drawing goes into the page itself, so its text is set in the site's fonts and its colours change with the theme.
+The drawings beside the home page's points are in `src/illustrations/`, one SVG each. Inside `<div class="points">`, write each point as its picture, then a `###` heading, then its text: the page sets each point as one row, the picture beside the words and the sides swapping from one point to the next. A point without a picture starts at its heading. A page shows one with `![What it shows](illustrations/blocks "art")`, and the drawing goes into the page itself, so its text is set in the site's fonts and its colours change with the theme.
 
 They are made by `pnpm illustrations` (`scripts/illustrations.mjs`) from the app's own parts: rows, bullets, tag chips, clone diamonds and the graph. Their colours are the `--ill-*` values at the top of `public/style.css`, which are the app icon's teal, blue and violet disc and its coral to orchid pill. To change a drawing, change the script and run it again: don't edit the SVG files by hand.
 
