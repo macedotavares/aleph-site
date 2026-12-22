@@ -7,7 +7,7 @@ menu: 8
 # About
 
 ## The maker
-I’m Miguel Tavares, a UX/UI designer living in Porto and working at [Metyis](https://metyis.com). I’m in my forties, and I like taking notes since elementary school.
+I’m Miguel Tavares, a UX/UI designer living in Porto and working at [Metyis](https://metyis.com). I’m in my forties, and I like taking notes and making lists since elementary school.
 
 ## Why it exists
 Over the years, I tried *many* notes apps, from the most popular to the really niche ones. 
