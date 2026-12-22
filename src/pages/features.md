@@ -102,7 +102,7 @@ Pin the nodes you return to, and they stay in the sidebar above the ones you ope
 ## Beyond the app
 
 ### Emacs
-Your notes are Org files, so Emacs opens them without any help from Aleph. For people who use Emacs, I also made [a free package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that lays the workspace out the way Aleph does, with the sidebar, the calendar's days and your search nodes, and lets you follow links from note to note. It only reads the files and never changes them, and it doesn't need Aleph to be installed.
+Your notes are Org files, so Emacs opens them without any help from Aleph. For people who use Emacs, I also made [a free package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) that lays the workspace out the way Aleph does, with the sidebar, the calendar's days and your search nodes, and lets you follow links from note to note. You can keep reading and editing your workspace with it even if you stop using Aleph. The laid-out view is read-only, so you can't damage a file by accident. To edit a file, press `C-x C-q` to see it as it's written, and press the same keys to go back. If you still use Aleph, it picks up your edits.
 
 ### Phone
 I'm also making an iPhone companion for quick captures and edits. It's coming soon, and the [roadmap](./roadmap) says what it can do so far.
