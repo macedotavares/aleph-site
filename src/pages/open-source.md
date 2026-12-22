@@ -83,5 +83,3 @@ Map data © [OpenStreetMap](https://www.openstreetmap.org) contributors. Thank y
 - [Vitest](https://github.com/vitest-dev/vitest), [Playwright](https://github.com/microsoft/playwright), [Testing Library](https://github.com/testing-library/react-testing-library) and [jsdom](https://github.com/jsdom/jsdom) test it. [dugite](https://github.com/desktop/dugite), [JSZip](https://github.com/Stuk/jszip), [wabt.js](https://github.com/AssemblyScript/wabt.js) and [Automerge](https://github.com/automerge/automerge) help with tests and measurements.
 - [ESLint](https://github.com/eslint/eslint), [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint) and [Prettier](https://github.com/prettier/prettier) keep the code tidy. [knip](https://github.com/webpro-nl/knip), [dependency-cruiser](https://github.com/sverweij/dependency-cruiser), [jscpd](https://github.com/kucherenko/jscpd) and [Lefthook](https://github.com/evilmartians/lefthook) hold the code-health checks, and [tsx](https://github.com/privatenumber/tsx) runs the scripts.
 - This website is built with [Astro](https://astro.build).
-
-Thank you to every maintainer. Aleph wouldn't exist without you.
