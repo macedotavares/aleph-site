@@ -60,7 +60,7 @@ The typefaces are Aleph's own: Geist for text, Geist Mono for code and Source Se
 ## Close-ups and the recording
 
 - A picture titled `crop` is a close-up, edge to edge with round corners, and a click opens it large: `![What it shows](screenshots/crop-search "crop")`. The close-ups are cut from the full captures by `pnpm crops` (`scripts/crop-shots.mjs`, which holds each one's region). Run it again after new captures.
-- A picture titled `clip` is a silent recording: `![What it shows](clips/clone "clip")` plays `public/clips/clone-light.mp4` or `clone-dark.mp4`, with the PNG of the same name as its still. It plays while it's on screen and has a pause button. A visitor who asked for less motion sees the still. `scripts/mock-workspace-shots.mjs clone-light` and `clone-dark` record it from the hidden app (needs `ffmpeg`).
+- A picture titled `clip` is a silent recording: `![What it shows](clips/clone "clip")` plays `public/clips/clone-light.mp4` or `clone-dark.mp4`, with the PNG of the same name as its still. It plays while it's on screen and has a pause button. A visitor who asked for less motion sees the still. `scripts/mock-workspace-shots.mjs` records them from the hidden app, one theme a run: `clone-light` and `clone-dark` for the home page, `search-light` and `search-dark` for Features (needs `ffmpeg`).
 - `<div class="points">` sets a close-up beside its heading and text, as it does for the illustrations. `<div class="pair">` sets two side by side, and `<div class="closing">` is the band with the Download button at the end of a page.
 
 ## Search engines and agents

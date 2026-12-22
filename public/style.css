@@ -119,6 +119,9 @@ main > p:has(> .shot) { max-width: 100%; margin: 1rem 0 3.5rem; }
 .crop { cursor: zoom-in; }
 .crop img { filter: none; border-radius: 1rem; }
 .crop .for-light { box-shadow: 0 0 0 1px rgb(28 28 30 / 0.1); }
+/* Under the pointer, a close-up takes a line in the accent colour, which says it can be opened. */
+.crop img { transition: box-shadow 0.15s ease; }
+@media (hover: hover) { .crop:hover img { box-shadow: 0 0 0 2px var(--accent); } }
 .crop:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 1rem; }
 @media (max-width: 40rem) { .crop img { aspect-ratio: 1 / 1; object-fit: cover; object-position: left top; } }
 /* A silent recording, with its pause button in the corner. */
@@ -147,8 +150,10 @@ main > .more { max-width: 100%; columns: 2; column-gap: 3rem; font-size: 0.9375r
 .more li { margin: 0; padding: 0.625rem 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); break-inside: avoid; }
 @media (max-width: 48rem) { main > .more { columns: 1; } main > .closing { padding: 2.25rem 1.5rem; } }
 dialog.lightbox { position: fixed; inset: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; padding: 0; border: 0; background: var(--background); color: var(--text); cursor: zoom-out; }
-dialog.lightbox[open] { display: block; }
-dialog.lightbox img { display: block; width: 100%; height: 100%; object-fit: contain; }
+dialog.lightbox[open] { display: grid; place-items: center; }
+dialog.lightbox img { display: block; width: auto; height: auto; max-width: calc(100vw - 2rem); max-height: calc(100vh - 2rem); border-radius: 1rem; }
+::view-transition-group(close-up) { animation-duration: 0.28s; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
 dialog.lightbox button { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: var(--text); background: color-mix(in srgb, var(--background) 80%, transparent); border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 0.5rem; cursor: pointer; }
 dialog.lightbox button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 dialog.lightbox::backdrop { background: var(--background); }
@@ -208,6 +213,9 @@ html { scrollbar-gutter: stable; }
 .button.secondary:hover { color: var(--accent); }
 .button.secondary { background: transparent; color: var(--accent); }
 .button:hover { opacity: 0.85; }
+.button, .get { transition: opacity 0.15s ease, transform 0.1s ease; }
+.button:active, .get:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { .button, .get, .crop img { transition: none; } .button:active, .get:active { transform: none; } }
 /* A button that downloads a file shows a download icon; one that leaves the site shows an external-link icon. Both take the text colour. */
 .button[href$='.dmg']::before, .button.secondary[href^='http']::after { content: ''; width: 1.125em; height: 1.125em; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .button[href$='.dmg']::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E"); margin-right: 0.5rem; }

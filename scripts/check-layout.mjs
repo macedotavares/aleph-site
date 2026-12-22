@@ -563,6 +563,29 @@ for (const [width, beside, what] of [[1024, 'header nav a', "the menu's capitals
     await tab.close()
   }
 })())
+jobs.push((async () => {
+// A close-up opens large with a click or Enter, and closes with a click or Escape, with motion and without it.
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  const page = pagesIn(dist).find(p => /features/.test(p))
+  const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion })
+  const tab = await context.newPage()
+  await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
+  const first = tab.locator('.shot.crop').first()
+  const becomes = (open, what) => tab.waitForFunction(open => document.querySelector('.lightbox').open === open && document.getAnimations().length === 0, open, { timeout: 3000 }).catch(() => problems.push(`${page}, close-ups (${reducedMotion}): ${what}`))
+  await first.click()
+  await becomes(true, 'a click does not open the picture')
+  const fits = await tab.evaluate(() => { const r = document.querySelector('.lightbox img').getBoundingClientRect(); return r.width > 300 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })
+  if (!fits) problems.push(`${page}, close-ups (${reducedMotion}): the large picture does not fit the screen`)
+  await tab.keyboard.press('Escape')
+  await becomes(false, 'Escape does not close the picture')
+  await first.focus()
+  await tab.keyboard.press('Enter')
+  await becomes(true, 'Enter does not open the picture')
+  await tab.mouse.click(600, 400)
+  await becomes(false, 'a click does not close the picture')
+  await context.close()
+}
+})())
 await Promise.all(jobs)
 // What search engines and agents read: each page has its own title and description, its address, a picture for shared
 // links, structured data that parses, and a copy in Markdown; the sitemap and llms.txt name every page.

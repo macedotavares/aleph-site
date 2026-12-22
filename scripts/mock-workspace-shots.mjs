@@ -1,7 +1,7 @@
 // Screenshots of the mock workspace in a build of Aleph, light and dark, one function per feature.
 //   node scripts/mock-workspace-shots.mjs [feature ...]      (no names: every feature)
 // Features, in the order they run (customisation last: it changes the colours and puts them back):
-//   clone-light clone-dark (the home page's recording, only when named; needs ffmpeg)
+//   clone-light clone-dark search-light search-dark (the recordings, one theme a run, only when named; needs ffmpeg)
 //   home day map map-zoom outlines tags search graph trails formulas history pdf pinned customisation
 //
 // Environment:
@@ -34,7 +34,7 @@ const VISIBLE = process.env.VISIBLE === '1'
 const parent = `${S}/mock/final`; const ws = `${parent}/Field Notes`, userData = VISIBLE ? process.env.ALEPH_DATA : `${parent}/data`
 const wsDir = VISIBLE ? (process.env.ALEPH_WS ?? JSON.parse(readFileSync(join(userData, 'config.json'), 'utf8')).workspaceDir) : ws
 const wanted = process.argv.slice(2)
-const want = (name) => wanted.length === 0 ? !name.startsWith('clone-') : wanted.includes(name)
+const want = (name) => wanted.length === 0 ? !/^(clone|search)-/.test(name) : wanted.includes(name)
 if (!VISIBLE) { rmSync(parent, { recursive: true, force: true }); mkdirSync(userData, { recursive: true }); cpSync(SRC, ws, { recursive: true }); writeFileSync(`${userData}/config.json`, JSON.stringify({ workspaceDir: ws })) }
 mkdirSync(OUT, { recursive: true })
 if (!process.env.ALEPH_APP) throw new Error('Set ALEPH_APP to an Aleph.app (never package into the release folder while your own Aleph runs)')
@@ -248,6 +248,35 @@ const dropFile = async (selector, path, name, type) => {
 }
 const text = () => page.evaluate(() => document.body.innerText)
 
+// Puts a recording together: each picture with the time it stays on screen, as public/clips/<name>-<theme>.mp4, and
+// its still (the first picture unless another is named).
+const saveClip = (name, t, frames, still = 0) => {
+  const list = `${S}/${name}-${t}.txt`
+  writeFileSync(list, frames.map(([f, d]) => `file '${f}'\nduration ${d.toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1)[0]}'\n`)
+  const clips = join(HERE, 'public/clips'); mkdirSync(clips, { recursive: true })
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,scale=1824:-2:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-movflags', '+faststart', '-an', join(clips, `${name}-${t}.mp4`)])
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', frames.at(still)[0], '-vf', 'scale=1824:-2', join(clips, `${name}-${t}.png`)])
+}
+// The Features page's recording: global search finds the right notes while a misspelt word is typed, and Enter opens
+// the first one.
+const recordSearch = async (t) => {
+  const frames = []
+  const frame = async (seconds) => { const path = `${S}/search-${t}-${String(frames.length).padStart(4, '0')}.png`; await page.screenshot({ path }); frames.push([path, seconds]) }
+  await theme(t); await nav('Notebook'); await page.mouse.move(1130, 470)
+  await page.getByRole('button', { name: 'Hide sidebar' }).click(); await page.mouse.move(1130, 470); await sleep(1500)
+  await drawFrame(t); await page.evaluate(() => { document.documentElement.style.clipPath = '' })
+  await frame(1)
+  await page.keyboard.press('Meta+f'); await sleep(900); await frame(0.7)
+  for (const c of 'cataloge') {
+    await page.keyboard.type(c); await sleep(900); await frame(0.19)
+    if (/No results/.test(await page.locator('.global-search-backdrop').innerText())) throw new Error('the search finds nothing part of the way through the word')
+  }
+  await sleep(1500); await frame(2.2)
+  const still = frames.length - 1
+  console.log(t, (await page.locator('.global-search-backdrop').innerText()).replace(/\n+/g, ' | ').slice(0, 300))
+  await page.keyboard.press('Enter'); await sleep(2200); await page.mouse.move(1130, 470); await sleep(300); await frame(2.4)
+  saveClip('search', t, frames, still)
+}
 // The home page's recording, in one theme. A picture is taken after every step, so the hidden app's own speed never
 // shows, and ffmpeg puts them together with the time each one stays on screen.
 const record = async (t) => {
@@ -282,11 +311,7 @@ const record = async (t) => {
   await page.mouse.down(); await page.mouse.up(); await sleep(700); await frame(1.5)
   await glide([right.x, right.y], start, 30); await frame(0.6)
   console.log(t, JSON.stringify(await task()))
-  const list = `${S}/${t}.txt`
-  writeFileSync(list, frames.map(([f, d]) => `file '${f}'\nduration ${d.toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1)[0]}'\n`)
-  const clips = join(HERE, 'public/clips'); mkdirSync(clips, { recursive: true })
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', 'fps=30,scale=1824:-2:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-movflags', '+faststart', '-an', join(clips, `clone-${t}.mp4`)])
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', frames[0][0], '-vf', 'scale=1824:-2', join(clips, `clone-${t}.png`)])
+  saveClip('clone', t, frames)
 }
 const cloneWindow = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 40, y: 60, width: 1140, height: 480 }))
 const features = {
@@ -347,9 +372,11 @@ const features = {
   // Run each theme in an app of its own, since the recording changes the workspace: `clone-light`, then `clone-dark`.
   async 'clone-light'() { await cloneWindow(); await record('light') },
   async 'clone-dark'() { await cloneWindow(); await record('dark') },
+  async 'search-light'() { await cloneWindow(); await recordSearch('light') },
+  async 'search-dark'() { await cloneWindow(); await recordSearch('dark') },
 }
 try {
-const ORDER = ['clone-light', 'clone-dark', 'home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
+const ORDER = ['clone-light', 'clone-dark', 'search-light', 'search-dark', 'home', 'day', 'map', 'map-zoom', 'outlines', 'tags', 'search', 'graph', 'trails', 'formulas', 'history', 'pdf', 'pinned', 'customisation']
 for (const name of ORDER) if (want(name)) { const fn = features[name]; console.log('feature', name); await resetUi(); await fn() }
 console.log(lines.filter(l => /PAGEERROR/.test(l)).join('\n'))
 } finally { await app.close().catch(() => {}); rmSync(S, { recursive: true, force: true }) }

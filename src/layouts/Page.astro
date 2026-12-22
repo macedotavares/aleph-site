@@ -188,6 +188,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
     </script>
     <script is:inline>
       // A close-up opens large over the page (the one for the theme in use); a click, Escape or Enter closes it.
+      // It grows from its place and shrinks back to it, where the browser can and the visitor hasn't asked for less motion.
       const shots = document.querySelectorAll('.shot.crop')
       if (shots.length > 0) {
         const box = document.createElement('dialog')
@@ -200,13 +201,29 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
         close.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>'
         box.append(big, close)
         document.body.append(box)
-        const open = shot => {
-          const shown = [...shot.querySelectorAll('img')].find(i => getComputedStyle(i).display !== 'none')
-          if (!shown) return
-          big.src = shown.src
-          big.alt = shown.alt
-          box.showModal()
+        const shownIn = shot => [...shot.querySelectorAll('img')].find(i => getComputedStyle(i).display !== 'none')
+        // One picture turns into the other: both carry the same name, one before the change and one after it.
+        const turn = (from, to, change) => {
+          if (!document.startViewTransition || !from || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+          from.style.viewTransitionName = 'close-up'
+          const done = () => { from.style.viewTransitionName = to.style.viewTransitionName = '' }
+          const transition = document.startViewTransition(async () => {
+            from.style.viewTransitionName = ''
+            change()
+            to.style.viewTransitionName = 'close-up'
+            await to.decode().catch(() => {})
+          })
+          transition.ready.catch(() => {})
+          transition.finished.then(done, done)
         }
+        let opened = null
+        const open = shot => {
+          const shown = shownIn(shot)
+          if (!shown || box.open) return
+          opened = shot
+          turn(shown, big, () => { big.src = shown.src; big.alt = shown.alt; box.showModal() })
+        }
+        const shut = () => { if (box.open) turn(big, opened && shownIn(opened), () => box.close()) }
         shots.forEach(shot => {
           shot.tabIndex = 0
           shot.setAttribute('role', 'button')
@@ -214,7 +231,8 @@ const here = Astro.url.pathname.replace(/\/$/, '') || BASE
           shot.addEventListener('click', () => open(shot))
           shot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(shot) } })
         })
-        box.addEventListener('click', () => box.close())
+        box.addEventListener('click', shut)
+        box.addEventListener('cancel', e => { e.preventDefault(); shut() })
       }
     </script>
     <script is:inline>

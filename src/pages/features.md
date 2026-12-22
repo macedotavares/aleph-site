@@ -43,12 +43,17 @@ The graph draws your notes as dots and the links between them as lines. The colo
 
 ![The graph: notes, people, places and the links between them](screenshots/crop-graph "crop")
 
+### Search
+Cmd+F searches your whole workspace as you type, and it allows for typos. It can also look for notes that are close in meaning to what you typed, and it does that on your own computer.
+
+![Global search in Aleph: the word catalogue is typed with a mistake, the Quiet Rooms catalogue is found, and Enter opens it](clips/search "clip")
+
 <div class="points">
 
 ![A search node with its conditions and its live results](screenshots/crop-search "crop")
 
-### Search
-A search node keeps a question and its answers together, such as the books you haven't read yet. Its results change along with your notes. To find a single note, press Cmd+F: the search allows for typos, and it can also look for notes that are close in meaning to what you typed.
+### Search nodes
+A search node keeps a question and its answers together, such as the books you haven't read yet. You choose the conditions once, and the results change along with your notes.
 
 ![Trails between a book and a project, with the nodes along each path](screenshots/crop-trails "crop")
 
