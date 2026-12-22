@@ -23,7 +23,7 @@ This release teaches formulas to read the rest of your outline, and lets a tag w
 - **Find the day a node belongs to.** DAYOF gives the day in the Calendar that a node sits under.
 - **Work with text in formulas.** There are 23 new text functions, among them TEXTSPLIT, which cuts a text into a list of pieces, and REGEX, which finds a pattern.
 - **Give any node any property.** A node can hold a property that none of its tags defines, added from the node's menu or typed under it as `Owner:: Dana`, and search finds it like any other property.
-- **Read your workspace in Emacs.** A small [Emacs package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) shows a workspace the way Aleph does, with its days, its Library and the results of your search nodes, and it works without Aleph installed.
+- **Use your workspace in Emacs.** A free [Emacs package](https://github.com/macedotavares/aleph/tree/main/packages/emacs) lays a workspace out the way Aleph does, with its days, its Library and the results of your search nodes, and works without Aleph installed. One key, `C-x C-q`, turns a file back into its Org text so you can edit it, and Aleph picks up the edits.
 
 ### What's better
 
