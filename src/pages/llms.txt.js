@@ -6,7 +6,7 @@ export const GET = () => reply(`# Aleph
 
 > ${home.description}
 
-Aleph is made by one person, Miguel Tavares. The Mac app is signed and is the tested one. Builds for Windows and Linux exist and are untested. The app is licensed under GPL-3.0-or-later. Notes are Org files, so Emacs or any text editor can open them.
+Aleph is made by one person, Miguel Tavares. The Mac app is signed and is the tested one. Builds for Windows and Linux exist: a contributor has installed and started the Linux one, and the Windows one is untested. The app is licensed under GPL-3.0-or-later. Notes are Org files, so Emacs or any text editor can open them.
 
 ## Pages
 
