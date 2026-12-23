@@ -206,7 +206,7 @@ jobs.push((async () => {
       icons: [...button.querySelectorAll('svg')].filter(i => getComputedStyle(i).display !== 'none').map(i => i.getAttribute('class')),
     }
   })
-  const dark = 'rgb(22, 22, 24)', light = 'rgb(255, 255, 255)'
+  const dark = 'rgb(22, 22, 24)', light = 'rgb(250, 250, 250)'
   for (const width of [390, 1024])
     for (const screen of ['light', 'dark']) {
       const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: screen })
