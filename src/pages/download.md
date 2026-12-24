@@ -12,15 +12,27 @@ footer: 2
 
 [Download for Mac](https://github.com/macedotavares/aleph/releases/latest/download/Aleph.dmg "primary") [All releases](https://github.com/macedotavares/aleph/releases "secondary")
 
+Aleph is in beta, so keep a backup of your notes. [What that means](#what-beta-means)
+
 Aleph runs on Macs with Apple silicon (M1 or later), and Intel Macs aren't supported. The download is about 300 MB.
 
 1. Open the disk image you downloaded.
 2. Drag Aleph into your Applications folder.
 3. Open Aleph. It's signed and has been checked by Apple (notarized), so macOS opens it without a warning.
 
+## What beta means
+
+Aleph works, and I use it every day, but it isn't finished. I make it on my own, and it changes often.
+
+- **You may meet bugs.** A few recent ones could lose something you had typed. I always fix those first.
+- **Keep a backup of your notes.** They're plain text files in a folder, so copying the folder is enough, and you can read them without Aleph.
+- **Tell me what breaks.** [Open an issue](https://github.com/macedotavares/aleph/issues) on GitHub.
+
+Beta ends with version 1.0. The [roadmap](./roadmap) says what's left before then.
+
 ## Windows and Linux
 
-Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They're unsigned, and nobody has tested them yet, so some things may not work.
+Installers for both are on the [releases page](https://github.com/macedotavares/aleph/releases). They're unsigned. A contributor has installed and started Aleph on Linux, and nobody has tested the Windows one yet, so some things may not work.
 
 - **Windows:** download `Aleph-Setup.exe`. Windows shows a SmartScreen warning at the first install. Choose More info, then Run anyway.
 - **Linux:** download the AppImage or the `.deb` package.
