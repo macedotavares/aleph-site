@@ -605,7 +605,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
   const tab = await context.newPage()
   await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
   const first = tab.locator('.shot.crop').first()
-  const becomes = (open, what) => tab.waitForFunction(open => document.querySelector('.lightbox').open === open && document.getAnimations().length === 0, open, { timeout: 3000 }).catch(() => problems.push(`${page}, close-ups (${reducedMotion}): ${what}`))
+  const becomes = (open, what) => tab.waitForFunction(open => document.querySelector('.lightbox').open === open && document.getAnimations().length === 0, open, { timeout: 3000 }).catch(async () => {
+    // It failed once on GitHub's machine (2026-12-26) and never on demand, so a failure says what the page was doing.
+    const state = await tab.evaluate(() => ({ open: document.querySelector('.lightbox').open, animations: document.getAnimations().length, named: [...document.querySelectorAll('.shot.crop img, .lightbox img')].filter(i => i.style.viewTransitionName).length }))
+    problems.push(`${page}, close-ups (${reducedMotion}): ${what} (after 3 s: ${JSON.stringify(state)})`)
+  })
   await first.click()
   await becomes(true, 'a click does not open the picture')
   const fits = await tab.evaluate(() => { const r = document.querySelector('.lightbox img').getBoundingClientRect(); return r.width > 300 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })
