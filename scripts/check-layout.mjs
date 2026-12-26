@@ -603,11 +603,26 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
   const page = pagesIn(dist).find(p => /features/.test(p))
   const context = await browser.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion })
   const tab = await context.newPage()
+  // What the page heard and when, printed only with a failure: each key, press and click, and each change of picture.
+  await tab.addInitScript(() => {
+    const steps = (window.closeUpSteps = [])
+    const named = () => [...document.querySelectorAll('.shot.crop img, .lightbox img')].filter(i => i.style.viewTransitionName).length
+    const note = what => steps.push(`${Math.round(performance.now())} ms ${what} (open ${document.querySelector('.lightbox')?.open}, named ${named()}, animations ${document.getAnimations().length})`)
+    for (const kind of ['keydown', 'pointerdown', 'pointerup', 'click', 'close']) addEventListener(kind, e => note(`${kind} on ${e.target.nodeName}`), true)
+    const start = document.startViewTransition?.bind(document)
+    if (start) document.startViewTransition = change => {
+      note('change asked')
+      const transition = start(async () => { note('change starts'); await change(); note('change made') })
+      transition.ready.then(() => note('motion starts'), e => note(`no motion: ${e.message}`))
+      transition.finished.then(() => note('motion over'), e => note(`change failed: ${e.message}`))
+      return transition
+    }
+  })
   await tab.goto(origin + BASE + page, { waitUntil: 'networkidle' })
   const first = tab.locator('.shot.crop').first()
   const becomes = (open, what) => tab.waitForFunction(open => document.querySelector('.lightbox').open === open && document.getAnimations().length === 0, open, { timeout: 3000 }).catch(async () => {
-    // It failed once on GitHub's machine (2026-12-26) and never on demand, so a failure says what the page was doing.
-    const state = await tab.evaluate(() => ({ open: document.querySelector('.lightbox').open, animations: document.getAnimations().length, named: [...document.querySelectorAll('.shot.crop img, .lightbox img')].filter(i => i.style.viewTransitionName).length }))
+    // It failed twice on GitHub's machine (2026-12-26) and never on demand, so a failure says what the page was doing.
+    const state = await tab.evaluate(() => ({ open: document.querySelector('.lightbox').open, animations: document.getAnimations().length, named: [...document.querySelectorAll('.shot.crop img, .lightbox img')].filter(i => i.style.viewTransitionName).length, steps: window.closeUpSteps }))
     problems.push(`${page}, close-ups (${reducedMotion}): ${what} (after 3 s: ${JSON.stringify(state)})`)
   })
   await first.click()
