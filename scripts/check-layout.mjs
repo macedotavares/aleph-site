@@ -6,7 +6,7 @@ import { createServer } from 'node:http'
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright'
-import { BASE } from '../site.config.mjs'
+import { BASE, SITE } from '../site.config.mjs'
 
 const dist = resolve('dist')
 // 704 (44rem) is the narrowest width that holds the name, the menu and the buttons on one line.
@@ -649,6 +649,9 @@ await Promise.all(jobs)
     if (page !== '/' && !guide.includes(`/${name}.md)`)) fail('llms.txt does not name it')
   }
 }
+// GitHub serves the site at the domain in CNAME, so a build without it, or with another, would take the site off its address.
+const domain = existsSync(join(dist, 'CNAME')) ? readFileSync(join(dist, 'CNAME'), 'utf8').trim() : ''
+if (domain !== new URL(SITE).host) problems.push(`CNAME holds "${domain}", and the site's address is ${SITE}`)
 // Every page is reached from at least one other page (the menu, the footer or a link in the text).
 for (const page of pagesIn(dist)) {
   if (page === '/') continue
