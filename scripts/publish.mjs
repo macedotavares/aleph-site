@@ -1,5 +1,5 @@
 // Publishes the site: checks it, then replaces the gh-pages branch of the aleph repository with
-// dist/. GitHub serves that branch at macedotavares.github.io/aleph/. Run it with `pnpm publish-site`.
+// dist/. GitHub serves that branch at alephweb.org. Run it with `pnpm publish-site`.
 // It pushes, so it is run by a person: nothing calls it for you.
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -24,7 +24,7 @@ try {
   } else {
     run('git', ['commit', '--quiet', '-m', 'The site, built from aleph-site'], work)
     run('git', ['push', '--quiet', 'origin', 'gh-pages'], work)
-    console.log('Published: https://macedotavares.github.io/aleph/ (GitHub takes a minute to update).')
+    console.log('Published: https://alephweb.org/ (GitHub takes a minute to update).')
   }
 } finally {
   rmSync(work, { recursive: true, force: true })

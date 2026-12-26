@@ -6,11 +6,11 @@
 // `pnpm dev` never does.
 export const GOATCOUNTER_CODE = 'aleph-website'
 
-// Where the site is published. The site lives under /aleph on GitHub's address, so every link
-// the site writes starts with BASE. Links you write in Markdown, like [Download](/download),
-// get it added for you. Move to a domain of your own and BASE becomes '' with SITE changed.
-export const SITE = 'https://macedotavares.github.io'
-export const BASE = '/aleph'
+// Where the site is published. GitHub Pages serves it at this domain because the build writes the
+// domain into a file called CNAME (src/pages/CNAME.js). BASE is the folder the site lives under, for
+// an address like example.com/folder: on a domain of its own it is empty.
+export const SITE = 'https://alephweb.org'
+export const BASE = ''
 
 // The project's home on GitHub, for the menu and the footer.
 export const REPO = 'https://github.com/macedotavares/aleph'

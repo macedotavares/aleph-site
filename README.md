@@ -32,7 +32,7 @@ The look is `public/style.css`: its first lines hold the colours, the fonts and 
 
 ```
 pnpm install
-pnpm dev        # a live preview at http://localhost:4321/aleph/ (the site lives under /aleph; the bare address is a 404)
+pnpm dev        # a live preview at http://localhost:4321/
 pnpm build      # the finished site, as plain files in dist/
 pnpm check      # builds, then opens every page in a browser at phone to desktop widths, light and dark
 ```
@@ -72,7 +72,7 @@ These are made from the pages at every build, so there's nothing to keep in step
 - `llms.txt`, a guide to the site for language models, and `llms-full.txt`, the whole site as one text;
 - `sitemap.xml` and `robots.txt`.
 
-Crawlers read `robots.txt` only at the root of a domain, and look for `llms.txt` there first, so those two start to count once the site has its own domain. Changing `SITE` and `BASE` in `site.config.mjs` moves every address in these files. `pnpm social` draws the picture for shared links (`public/social.png`): run it when the headline changes. `pnpm check` fails when any of this is missing.
+Crawlers read `robots.txt` only at the root of a domain, and look for `llms.txt` there first, which is where the site is. Changing `SITE` and `BASE` in `site.config.mjs` moves every address in these files. `pnpm social` draws the picture for shared links (`public/social.png`): run it when the headline changes. `pnpm check` fails when any of this is missing.
 
 ## Illustrations
 
@@ -82,7 +82,7 @@ They are made by `pnpm illustrations` (`scripts/illustrations.mjs`) from the app
 
 ## Publish
 
-The site is served at `https://macedotavares.github.io/aleph/`, from the `gh-pages` branch of the `aleph` repository. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`); the `/aleph` in front is added for you, from `site.config.mjs`.
+The site is served at `https://alephweb.org`, from the `gh-pages` branch of the `aleph` repository. The domain is `SITE` in `site.config.mjs`, and the build writes it into the `CNAME` file that GitHub reads. The domain's DNS records are at Porkbun. The old address, `macedotavares.github.io/aleph/`, forwards to the new one. `pnpm publish-site` checks the site, then replaces that branch with the built site. Links you write in Markdown start with `/` (`[Download](/download)`).
 
 ## Links and buttons
 

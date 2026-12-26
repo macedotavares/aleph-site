@@ -1,5 +1,5 @@
 # Builds the site on every push to main and replaces the gh-pages branch of the aleph repository,
-# which GitHub serves at macedotavares.github.io/aleph/. The layout check runs first: a failure stops the deploy.
+# which GitHub serves at alephweb.org (the CNAME file the build writes). The layout check runs first: a failure stops the deploy.
 name: Deploy the site
 on:
   push:
