@@ -6,7 +6,7 @@ import sans from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2
 import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { BASE, DOWNLOAD, GOATCOUNTER_CODE, REPO, SITE } from '../../site.config.mjs'
+import { BASE, CHAT, DOWNLOAD, GOATCOUNTER_CODE, REPO, SITE } from '../../site.config.mjs'
 import { pages as allPages, plain } from '../lib/site.mjs'
 import ContentsList from './ContentsList.astro'
 const { frontmatter, headings = [] } = Astro.props
@@ -27,7 +27,7 @@ const footerPages = Object.values(import.meta.glob('../pages/**/*.md', { eager: 
 const footerColumns = [
   { title: 'Aleph', links: footerPages.filter((p: any) => p.frontmatter.footer < 10).map((p: any) => ({ text: p.frontmatter.title, page: p.url })) },
   { title: 'The project', links: footerPages.filter((p: any) => p.frontmatter.footer >= 10).map((p: any) => ({ text: p.frontmatter.title, page: p.url })) },
-  { title: 'Elsewhere', links: [{ text: 'GitHub', href: REPO }, { text: 'Report a problem', href: REPO + '/issues' }, { text: 'Mastodon', href: 'https://pkm.social/@migueltavares' }] },
+  { title: 'Elsewhere', links: [{ text: 'Come chat with us', href: CHAT }, { text: 'GitHub', href: REPO }, { text: 'Report a problem', href: REPO + '/issues' }, { text: 'Mastodon', href: 'https://pkm.social/@migueltavares' }] },
 ]
 // A page's address as the site is served: the base path, then the page.
 const at = (url: string) => BASE + (url.startsWith(BASE + '/') ? url.slice(BASE.length) : url || '/')

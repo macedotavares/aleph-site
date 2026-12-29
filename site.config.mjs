@@ -15,5 +15,9 @@ export const BASE = ''
 // The project's home on GitHub, for the menu and the footer.
 export const REPO = 'https://github.com/macedotavares/aleph'
 
+// The open invitation to Aleph's chat on Zulip, for the footer. The home page's last band (src/pages/index.md) links
+// to it too: change both when the invitation changes.
+export const CHAT = 'https://alephweb.zulipchat.com/join/ulqw354evysjjc66qwl7k4hh/'
+
 // Where the Mac download is, for the structured data search engines and agents read.
 export const DOWNLOAD = REPO + '/releases/latest/download/Aleph.dmg'
